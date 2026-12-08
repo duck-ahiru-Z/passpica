@@ -15,13 +15,36 @@ const { chapterQuestions, chapterEndLessonIds } = require('../src/data/informati
 const { createPseudoLangRunner } = require('../src/lib/pseudoLangRunner.ts');
 const { comprehensiveProblems } = require('../src/data/information-programming/comprehensive.ts');
 const { compareInformationExtrema, compareInformationSearches, compareInformationSorts } = require('../src/lib/informationSortComparison.ts');
+const { getInformationProgrammingOptionOrder } = require('../src/lib/informationProgrammingOptions.ts');
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function verifyAnswerPositions(questions, label) {
+  const positionCounts = {};
+  for (const question of questions) {
+    const order = getInformationProgrammingOptionOrder(question.id, question.options.length);
+    assert(order.length === question.options.length && new Set(order).size === question.options.length, `${question.id} has an invalid option permutation.`);
+    assert(order.every((index) => Number.isInteger(index) && index >= 0 && index < question.options.length), `${question.id} has an out-of-range option index.`);
+    assert(JSON.stringify(order) === JSON.stringify(getInformationProgrammingOptionOrder(question.id, question.options.length)), `${question.id} option order is unstable.`);
+    const displayAnswerIndex = order.indexOf(question.answerIndex);
+    assert(displayAnswerIndex >= 0 && question.options[order[displayAnswerIndex]] === question.options[question.answerIndex], `${question.id} shuffled away its answer.`);
+    positionCounts[displayAnswerIndex] = (positionCounts[displayAnswerIndex] ?? 0) + 1;
+  }
+  const highestAvailablePosition = Math.max(...questions.map((question) => question.options.length - 1));
+  for (let index = 0; index <= highestAvailablePosition; index += 1) {
+    assert(positionCounts[index] > 0, `${label} never places a correct answer at option ${index + 1}.`);
+  }
+  assert(Math.max(...Object.values(positionCounts)) / questions.length < 0.6, `${label} correct answers are too concentrated in one position.`);
+  return positionCounts;
+}
+
 assert(courseLessons.length === 83, `Expected 83 catalog lessons, found ${courseLessons.length}.`);
 assert(comprehensiveProblems.length === 10, `Expected 10 comprehensive problems, found ${comprehensiveProblems.length}.`);
+const lessonAnswerPositions = verifyAnswerPositions(lessonQuestions, 'Lesson questions');
+const chapterAnswerPositions = verifyAnswerPositions(Object.values(chapterQuestions).flat(), 'Chapter questions');
+const comprehensiveAnswerPositions = verifyAnswerPositions(comprehensiveProblems.flatMap((problem) => problem.questions), 'Comprehensive questions');
 const problemIds = new Set();
 for (const problem of comprehensiveProblems) {
   assert(!problemIds.has(problem.id), `Duplicate comprehensive problem ${problem.id}.`);
@@ -281,3 +304,4 @@ for (const lesson of reviewable) {
 
 const publishedCount = reviewable.filter((lesson) => lesson.status === 'published').length;
 console.log(`Verified ${courseLessons.length} curriculum records, ${publishedCount} published lesson(s), executable examples, and their questions.`);
+console.log(`Correct answer positions verified: lessons ${JSON.stringify(lessonAnswerPositions)}, chapters ${JSON.stringify(chapterAnswerPositions)}, comprehensive ${JSON.stringify(comprehensiveAnswerPositions)}.`);

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import type { ComprehensiveProblem } from '@/src/data/information-programming/comprehensive';
+import { getInformationProgrammingOptionOrder } from '@/src/lib/informationProgrammingOptions';
 import { LessonWorkbench } from './LessonWorkbench';
 
 export function ComprehensivePractice({ problems }: { problems: ComprehensiveProblem[] }) {
@@ -19,11 +20,39 @@ export function ComprehensivePractice({ problems }: { problems: ComprehensivePro
       {problems.map((problem) => <article key={problem.id} className="space-y-4 border-t border-gray-300 pt-5">
         <header><p className="text-xs font-semibold text-slate-600">{problem.id}　目安 {problem.minutes} 分　{problem.focus}</p><h2 className="mt-1 text-lg font-bold">{problem.title}</h2><p className="mt-2 text-sm leading-6">{problem.statement}</p></header>
         <pre className="overflow-x-auto border border-slate-300 bg-slate-50 p-3 text-sm leading-6"><code>{problem.table.join('\n')}</code></pre>
-        <ol className="space-y-4">{problem.questions.map((question, qi) => <li key={question.id} className="border-t border-slate-200 pt-3">
-          <p className="text-sm font-semibold">{qi + 1}. {question.prompt}</p>
-          <fieldset className="mt-2 space-y-1"><legend className="sr-only">{question.prompt}</legend>{question.options.map((option, oi) => <label key={option} className="flex min-h-10 cursor-pointer items-center gap-2 px-2 hover:bg-gray-50"><input type="radio" name={question.id} value={oi} disabled={submitted[problem.id]} checked={answers[question.id] === oi} onChange={() => setAnswers((current) => ({ ...current, [question.id]: oi }))} />{option}</label>)}</fieldset>
-          {submitted[problem.id] && <p className={`mt-2 text-sm leading-6 ${answers[question.id] === question.answerIndex ? 'text-green-800' : 'text-red-800'}`}>{answers[question.id] === question.answerIndex ? '正解。' : `不正解。正答: ${question.options[question.answerIndex]}。`}{question.explanation}</p>}
-        </li>)}</ol>
+        <ol className="space-y-4">
+          {problem.questions.map((question, qi) => {
+            const optionOrder = getInformationProgrammingOptionOrder(question.id, question.options.length);
+            const correctOptionIndex = optionOrder.indexOf(question.answerIndex);
+            return (
+              <li key={question.id} className="border-t border-slate-200 pt-3">
+                <p className="text-sm font-semibold">{qi + 1}. {question.prompt}</p>
+                <fieldset className="mt-2 space-y-1">
+                  <legend className="sr-only">{question.prompt}</legend>
+                  {optionOrder.map((sourceOptionIndex, optionIndex) => (
+                    <label key={question.options[sourceOptionIndex]} className="flex min-h-10 cursor-pointer items-center gap-2 px-2 hover:bg-gray-50">
+                      <input
+                        type="radio"
+                        name={question.id}
+                        value={optionIndex}
+                        disabled={submitted[problem.id]}
+                        checked={answers[question.id] === optionIndex}
+                        onChange={() => setAnswers((current) => ({ ...current, [question.id]: optionIndex }))}
+                      />
+                      {question.options[sourceOptionIndex]}
+                    </label>
+                  ))}
+                </fieldset>
+                {submitted[problem.id] && (
+                  <p className={`mt-2 text-sm leading-6 ${answers[question.id] === correctOptionIndex ? 'text-green-800' : 'text-red-800'}`}>
+                    {answers[question.id] === correctOptionIndex ? '正解。' : `不正解。正答: ${question.options[question.answerIndex]}。`}
+                    {question.explanation}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ol>
         {!submitted[problem.id] && <button type="button" disabled={problem.questions.some((question) => answers[question.id] === undefined)} onClick={() => setSubmitted((current) => ({ ...current, [problem.id]: true }))} className="retro-btn-classic disabled:cursor-not-allowed disabled:opacity-50">この題を提出</button>}
         {submitted[problem.id] && <div className="border-t border-slate-300 pt-4"><button type="button" onClick={() => setShowSolutions((current) => ({ ...current, [problem.id]: !current[problem.id] }))} aria-expanded={Boolean(showSolutions[problem.id])} className="retro-btn-classic">{showSolutions[problem.id] ? '実行例を閉じる' : '提出後に実行例を確認'}</button>{showSolutions[problem.id] && <div className="mt-4"><LessonWorkbench example={problem.example} /></div>}</div>}
       </article>)}
