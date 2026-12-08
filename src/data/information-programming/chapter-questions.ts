@@ -1,6 +1,20 @@
 import type { AssessmentQuestion } from './types';
 
 export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
+  'I-02': [
+    { id: 'I-02-CQ1', prompt: '関数が返す値を何と呼びますか。', options: ['戻り値', '引数', '添字'], answerIndex: 0, explanation: '関数の処理後に呼び出し元へ返る値です。' },
+    { id: 'I-02-CQ2', prompt: '同じ添字で対応する複数の配列を更新するときはどれが必要ですか。', options: ['関連配列を同じ位置で更新', '一方だけ並べ替え', '片方の要素数を0にする'], answerIndex: 0, explanation: '添字で結んだ値の関係を維持します。' },
+    { id: 'I-02-CQ3', prompt: '行別合計を求める初期化位置はどこですか。', options: ['各行の列走査前', '列走査ごと', '全行の走査後'], answerIndex: 0, explanation: '各行で合計を分けるため、行が変わるたびに初期化します。' },
+    { id: 'I-02-CQ4', prompt: '配列を逆順にする交換位置はどれですか。', options: ['左右の両端から', '同じ中央位置だけ', '左端だけ'], answerIndex: 0, explanation: '両端を交換して内側へ進みます。' },
+    { id: 'I-02-CQ5', prompt: '重複文字を漏れなく調べるにはどれですか。', options: ['各位置と後続の位置を比べる', '最初と最後だけ比べる', '文字列を表示するだけ'], answerIndex: 0, explanation: '二重ループで異なる位置の組を一度ずつ調べます。' },
+  ],
+  'I-04': [
+    { id: 'I-04-CQ1', prompt: 'このランナーの乱数関数が返す範囲はどれですか。', options: ['0以上1未満', '0未満1以下', '0以上1以下'], answerIndex: 0, explanation: '乱数関数の範囲は0を含み、1は含みません。' },
+    { id: 'I-04-CQ2', prompt: '反復試行で成功回数が取りうる範囲はどれですか。', options: ['0から試行回数まで', '試行回数より大きい整数', '必ず成功確率と同じ'], answerIndex: 0, explanation: '全て失敗なら0、全て成功なら試行回数です。' },
+    { id: 'I-04-CQ3', prompt: '待ち時間を求める式はどれですか。', options: ['開始時刻−到着時刻', '終了時刻+到着時刻', '到着時刻−開始時刻'], answerIndex: 0, explanation: '開始が到着より後なら、その差が待ち時間です。' },
+    { id: 'I-04-CQ4', prompt: '状態を時系列で更新するモデルで順序が大切な理由はどれですか。', options: ['各処理後の状態が次に使われる', '変数名が変わる', '乱数が必ず一定になる'], answerIndex: 0, explanation: '前の状態と処理順が次の状態を決めます。' },
+    { id: 'I-04-CQ5', prompt: '反復試行の観測割合と成功確率の関係はどれですか。', options: ['観測割合は試行ごとに変わる', '必ず完全一致', '試行回数だけで成功回数も固定'], answerIndex: 0, explanation: '有限回の標本結果は確率と一致するとは限りません。' },
+  ],
   'I-03': [
     { id: 'I-03-CQ1', prompt: '二分探索が成立するための前提はどれですか。', options: ['配列が決めた順序に整列済み', '要素数が奇数', '重複値がない'], answerIndex: 0, explanation: '順序を使って候補の片側を捨てるため、整列が前提です。' },
     { id: 'I-03-CQ2', prompt: 'バブルソートの一巡後に末尾へ移る値はどれですか。', options: ['未整列範囲の最大値', '未整列範囲の最小値', '先頭の値'], answerIndex: 0, explanation: '隣接交換で大きい値が右へ移動します。' },
@@ -42,6 +56,8 @@ export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
 };
 
 export const chapterEndLessonIds: Record<string, string> = {
+  'I-02': 'I16',
+  'I-04': 'I28',
   'I-03': 'I24',
   'I-01': 'I08',
   'B-01': 'B08',

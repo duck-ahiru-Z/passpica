@@ -20,9 +20,12 @@ export type LessonExample = {
   code: string;
   input: string;
   expectedOutput: string[];
+  expectedOutputRanges?: Array<{ min: number; max: number; maxInclusive: boolean }>;
   predictPrompt: string;
   tryPrompt: string;
   indexBase: 0 | 1;
+  executionMode?: 'runnable' | 'read-only';
+  executionNotice?: string;
   testCases?: Array<Pick<LessonExample, 'code' | 'input' | 'expectedOutput' | 'indexBase'>>;
 };
 export type PublishedLessonContent = {

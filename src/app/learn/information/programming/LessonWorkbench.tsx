@@ -119,6 +119,20 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
     ? Object.entries(currentFrame.variables).filter((entry): entry is [string, unknown[]] => Array.isArray(entry[1]))
     : [];
 
+  if (example.executionMode === 'read-only') {
+    return (
+      <section aria-labelledby="example-heading" className="space-y-4 rounded-xl border border-slate-300 bg-white p-4 sm:p-5">
+        <div>
+          <h2 id="example-heading" className="text-lg font-bold text-slate-900">表記を読んで追跡する</h2>
+          <p className="mt-1 text-sm leading-6 text-slate-700">{example.predictPrompt}</p>
+        </div>
+        <p className="rounded border border-amber-400 bg-amber-50 p-3 text-sm leading-6 text-slate-900">読解専用：{example.executionNotice}</p>
+        <pre className="overflow-x-auto rounded border border-slate-300 bg-slate-50 p-4 font-mono text-sm leading-6 text-slate-900"><code>{example.code}</code></pre>
+        <p id="lesson-try-prompt" className="text-sm leading-6 text-slate-700">考えてみよう：{example.tryPrompt}</p>
+      </section>
+    );
+  }
+
   return (
     <section aria-labelledby="example-heading" className="space-y-4 rounded-xl border border-slate-300 bg-white p-4 sm:p-5">
       <div>
