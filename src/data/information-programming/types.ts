@@ -38,3 +38,5 @@ export type LessonQuestion = {
   answerIndex: number;
   explanation: string;
 };
+
+export type AssessmentQuestion = Pick<LessonQuestion, 'id' | 'prompt' | 'options' | 'answerIndex' | 'explanation'>;

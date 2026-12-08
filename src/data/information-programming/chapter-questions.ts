@@ -1,0 +1,35 @@
+import type { AssessmentQuestion } from './types';
+
+export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
+  'B-01': [
+    { id: 'B-01-CQ1', prompt: 'x=3、x=x+2、表示する(x)の順に実行すると表示は何ですか。', options: ['5', '2', '3'], answerIndex: 0, explanation: '最初に3を保存し、次に2を足して5へ更新してから表示します。' },
+    { id: 'B-01-CQ2', prompt: '2 + 3 × 4 の値はどれですか。', options: ['14', '20', '24'], answerIndex: 0, explanation: '掛け算を先に行い、2+12=14です。' },
+    { id: 'B-01-CQ3', prompt: '17を5で割るとき、商と余りの組はどれですか。', options: ['3と2', '2と3', '3と5'], answerIndex: 0, explanation: '5×3+2=17なので、商3、余り2です。' },
+    { id: 'B-01-CQ4', prompt: '複数の入力命令があるとき、入力値を割り当てる順序はどれですか。', options: ['命令が読み取る順', '数の小さい順', '入力欄の末尾から'], answerIndex: 0, explanation: '実行中に入力命令へ到達した順に値を読み取ります。' },
+  ],
+  'B-02': [
+    { id: 'B-02-CQ1', prompt: '点数60で 点数 >= 60 はどの結果ですか。', options: ['真', '偽'], answerIndex: 0, explanation: '以上には60ちょうどが含まれます。' },
+    { id: 'B-02-CQ2', prompt: '点数75を80以上、次に60以上と調べると、先に成立するのはどれですか。', options: ['60以上', '80以上', 'どちらも成立しない'], answerIndex: 0, explanation: '75は最初の条件を満たさず、次の条件を満たします。' },
+    { id: 'B-02-CQ3', prompt: 'AかつBが真となるのはどのときですか。', options: ['AとBが両方真', '少なくとも一方が真', '両方偽'], answerIndex: 0, explanation: 'ANDは両方の条件が真の場合だけ真です。' },
+    { id: 'B-02-CQ4', prompt: '外側の分岐条件が偽なら、内側の条件は通常どうなりますか。', options: ['実行されない', '必ず実行される', '先に評価される'], answerIndex: 0, explanation: '外側のブロックへ入らないため、内側の処理も実行されません。' },
+  ],
+  'B-03': [
+    { id: 'B-03-CQ1', prompt: '1から4までを足す合計の途中値はどれですか。', options: ['1、3、6、10', '1、2、3、4', '4、7、9、10'], answerIndex: 0, explanation: '各回で前の合計に1、2、3、4を加えます。' },
+    { id: 'B-03-CQ2', prompt: '外側が2回、内側が3回の二重ループ本体は何回実行されますか。', options: ['6回', '5回', '3回'], answerIndex: 0, explanation: '外側の各回で内側が3回なので2×3=6回です。' },
+    { id: 'B-03-CQ3', prompt: 'x<3の間xを1ずつ増やす処理が終わるのはいつですか。', options: ['xが3になった後の判定', 'xが1になったとき', '条件を調べずにすぐ'], answerIndex: 0, explanation: 'xが3になると、次の判定でx<3が偽になって終了します。' },
+    { id: 'B-03-CQ4', prompt: '繰り返しのたびに偶数だけ処理するには、どこへ条件を置きますか。', options: ['繰り返しの内側', '繰り返しの前だけ', 'プログラムの最後'], answerIndex: 0, explanation: '各回の値を調べるため、条件分岐を繰り返しの内側に置きます。' },
+  ],
+  'B-04': [
+    { id: 'B-04-CQ1', prompt: '0始まりで3要素の配列の添字範囲はどれですか。', options: ['0〜2', '1〜3', '0〜3'], answerIndex: 0, explanation: '先頭が0なので最後の添字は要素数−1の2です。' },
+    { id: 'B-04-CQ2', prompt: '0始まりの表[1][0]が示す位置はどれですか。', options: ['2行目の1列目', '1行目の2列目', '2行目の2列目'], answerIndex: 0, explanation: '一つ目の添字が行、二つ目が列で、どちらも0始まりです。' },
+    { id: 'B-04-CQ3', prompt: '最大値関数へ渡す値を何と呼びますか。', options: ['引数', '戻り値', '添字'], answerIndex: 0, explanation: '関数を呼ぶときに渡す値が引数です。' },
+    { id: 'B-04-CQ4', prompt: '処理を繰り返す基本構造はどれですか。', options: ['反復', '順次', '入力'], answerIndex: 0, explanation: '反復は同じ処理を回数や条件に従って繰り返す構造です。' },
+  ],
+};
+
+export const chapterEndLessonIds: Record<string, string> = {
+  'B-01': 'B08',
+  'B-02': 'B15',
+  'B-03': 'B21',
+  'B-04': 'B28',
+};

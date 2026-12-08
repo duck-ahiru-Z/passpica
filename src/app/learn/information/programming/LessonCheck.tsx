@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import type { LessonQuestion } from '@/src/data/information-programming/types';
+import type { AssessmentQuestion } from '@/src/data/information-programming/types';
 
-export function LessonCheck({ questions }: { questions: LessonQuestion[] }) {
+export function LessonCheck({ questions, heading = '確認問題' }: { questions: AssessmentQuestion[]; heading?: string }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   if (!questions.length) return null;
   return (
     <section aria-labelledby="check-heading" className="space-y-5 border-t border-slate-300 pt-6">
-      <h2 id="check-heading" className="text-xl font-bold text-slate-900">確認問題</h2>
+      <h2 id="check-heading" className="text-xl font-bold text-slate-900">{heading}</h2>
       {questions.map((question, questionIndex) => {
         const chosen = answers[question.id];
         return (

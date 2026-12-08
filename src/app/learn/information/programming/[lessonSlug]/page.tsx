@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { courseLessons, publishedLessonSlugs } from '@/src/data/information-programming/course';
 import { getLessonContent } from '@/src/data/information-programming/lesson-content';
 import { getLessonQuestions } from '@/src/data/information-programming/questions';
+import { chapterEndLessonIds, chapterQuestions } from '@/src/data/information-programming/chapter-questions';
 import { LessonWorkbench } from '../LessonWorkbench';
 import { LessonCheck } from '../LessonCheck';
 
@@ -18,6 +19,7 @@ export default async function ProgrammingLessonPage({ params }: { params: Promis
   const content = getLessonContent(lesson.id);
   if (!content) notFound();
   const prerequisites = lesson.prerequisiteIds.map((id) => courseLessons.find((item) => item.id === id)).filter((item) => item?.status === 'published');
+  const reviewQuestions = chapterEndLessonIds[lesson.chapterId] === lesson.id ? chapterQuestions[lesson.chapterId] ?? [] : [];
   const siblings = courseLessons.filter((item) => item.level === lesson.level && item.status === 'published');
   const position = siblings.findIndex((item) => item.id === lesson.id);
   const previous = siblings[position - 1];
@@ -39,6 +41,7 @@ export default async function ProgrammingLessonPage({ params }: { params: Promis
           {content.sections.map((section) => <section key={section.heading} className="space-y-2"><h2 className="text-lg font-bold text-slate-900">{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph} className="leading-7 text-slate-800">{paragraph}</p>)}</section>)}
           <LessonWorkbench example={content.example} />
           <LessonCheck questions={getLessonQuestions(lesson.id)} />
+          {reviewQuestions.length > 0 && <LessonCheck questions={reviewQuestions} heading="章末問題" />}
           <section className="border-t border-slate-300 pt-5">
             <h2 className="font-bold">この講のまとめ</h2>
             <p className="mt-2 leading-7">{lesson.objective}。コードを実行する前に予測し、実行行と変数の値を照らし合わせて確認しましょう。</p>
