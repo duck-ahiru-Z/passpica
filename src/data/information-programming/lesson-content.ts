@@ -336,6 +336,22 @@ export const lessonContents: PublishedLessonContent[] = [
     ],
     example: { code: 'values[0] = 5\nvalues[1] = 1\nvalues[2] = 4\nvalues[3] = 2\ncomparison_count = 0\nswap_count = 0\ni を 0 から 要素数(values) - 2 まで 1 ずつ増やしながら繰り返す:\n｜  min_index = i\n｜  j を i + 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  comparison_count = comparison_count + 1\n｜  ｜  もし values[j] < values[min_index] ならば:\n｜  ｜  ｜  min_index = j\n｜  temp = values[i]\n｜  values[i] = values[min_index]\n｜  values[min_index] = temp\n｜  swap_count = swap_count + 1\n表示する(values)\n表示する(comparison_count)\n表示する(swap_count)', input: '', expectedOutput: ['1,2,4,5', '6', '3'], predictPrompt: '各巡回で選ばれる最小値と、確定する位置を予測しましょう。', tryPrompt: '値がすでに整列済みでも交換するこの実装の交換回数を数えます。', indexBase: 0 },
   },
+  {
+    lessonId: 'I21', exampleId: 'I21-EX1',
+    sections: [
+      { heading: '整列済み部分へ一つずつ挿入する', paragraphs: ['挿入ソートは、左側を整列済みとして保ち、次の値を取り出して適切な位置へ挿入します。大きい値を右へずらし、空いた位置へkeyを入れます。', 'keyを先に保存するのは、要素をずらす途中で元の値が上書きされないようにするためです。'] },
+      { heading: 'ずらした回数を数える', paragraphs: ['この例はshift_countを、既存要素を右へ移動した回数として数えます。keyを最後の位置へ置く代入は移動回数に含めません。比較回数とも別の量です。'] },
+    ],
+    example: { code: 'values[0] = 5\nvalues[1] = 2\nvalues[2] = 4\nvalues[3] = 1\nshift_count = 0\ni を 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  key = values[i]\n｜  j = i - 1\n｜  j >= 0 かつ values[j] > key の間繰り返す:\n｜  ｜  values[j + 1] = values[j]\n｜  ｜  shift_count = shift_count + 1\n｜  ｜  j = j - 1\n｜  values[j + 1] = key\n表示する(values)\n表示する(shift_count)', input: '', expectedOutput: ['1,2,4,5', '5'], predictPrompt: 'keyが入るまでに右へ移動する値と、shift_countを追いましょう。', tryPrompt: '整列済み、逆順、重複を含む配列でずらし回数を比べます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I22', exampleId: 'I22-EX1',
+    sections: [
+      { heading: '順序の向きは比較条件で決まる', paragraphs: ['隣接する二値を交換する条件を変えると、昇順と降順を切り替えられます。昇順は左が右より大きいとき、降順は左が右より小さいときに交換します。', '要素数やループ範囲は共通で、変更するのは比較条件です。条件と出力の順序が一致するか確認します。'] },
+      { heading: '降順で一巡を追う', paragraphs: ['例ではascendingをfalseにし、4、1、5、2を降順へ並べます。同じ処理をtrueにすると昇順になります。入力値を先に並べ替える処理はありません。'] },
+    ],
+    example: { code: 'values[0] = 4\nvalues[1] = 1\nvalues[2] = 5\nvalues[3] = 2\nascending = false\ni を 0 から 要素数(values) - 2 まで 1 ずつ増やしながら繰り返す:\n｜  j を 0 から 要素数(values) - i - 2 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  exchange = false\n｜  ｜  もし ascending ならば:\n｜  ｜  ｜  exchange = values[j] > values[j + 1]\n｜  ｜  そうでなければ:\n｜  ｜  ｜  exchange = values[j] < values[j + 1]\n｜  ｜  もし exchange ならば:\n｜  ｜  ｜  temp = values[j]\n｜  ｜  ｜  values[j] = values[j + 1]\n｜  ｜  ｜  values[j + 1] = temp\n表示する(values)', input: '', expectedOutput: ['5,4,2,1'], predictPrompt: 'ascendingがfalseなので、どちら向きの隣接値が交換されるかを追います。', tryPrompt: 'ascendingをtrueへ変えて同じ配列を実行し、比較条件だけで結果が反転することを確認します。', indexBase: 0 },
+  },
 ];
 
 export function getLessonContent(lessonId: string) {

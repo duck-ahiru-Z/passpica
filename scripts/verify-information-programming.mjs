@@ -95,23 +95,28 @@ for (const lesson of reviewable) {
       verifyAdditionalCase(testCase.code, testCase.input, testCase.expectedOutput, testCase.indexBase, `test ${testIndex + 1}`);
     }
   }
-  if (lesson.id === 'I19' || lesson.id === 'I20') {
+  if (['I19', 'I20', 'I21', 'I22'].includes(lesson.id)) {
     for (const [probeIndex, values] of [[1, 2, 3, 4], [4, 3, 2, 1], [2, 2, 1, 1]].entries()) {
-      const code = content.example.code.replace(/values\[(\d+)\] = -?\d+/g, (_, index) => `values[${index}] = ${values[Number(index)]}`);
+      let code = content.example.code.replace(/values\[(\d+)\] = -?\d+/g, (_, index) => `values[${index}] = ${values[Number(index)]}`);
       const sorted = [...values];
       let comparisons = 0;
       let swaps = 0;
-      if (lesson.id === 'I19') {
+      let shifts = 0;
+      let expected;
+      if (lesson.id === 'I19' || lesson.id === 'I22') {
+        const ascending = lesson.id === 'I19' || probeIndex === 1;
+        if (lesson.id === 'I22') code = code.replace('ascending = false', `ascending = ${ascending}`);
         for (let pass = 0; pass < sorted.length - 1; pass += 1) {
           for (let index = 0; index < sorted.length - pass - 1; index += 1) {
             comparisons += 1;
-            if (sorted[index] > sorted[index + 1]) {
+            if (ascending ? sorted[index] > sorted[index + 1] : sorted[index] < sorted[index + 1]) {
               [sorted[index], sorted[index + 1]] = [sorted[index + 1], sorted[index]];
               swaps += 1;
             }
           }
         }
-      } else {
+        expected = lesson.id === 'I19' ? [sorted.join(','), String(comparisons), String(swaps)] : [sorted.join(',')];
+      } else if (lesson.id === 'I20') {
         for (let pass = 0; pass < sorted.length - 1; pass += 1) {
           let minimum = pass;
           for (let index = pass + 1; index < sorted.length; index += 1) {
@@ -121,8 +126,21 @@ for (const lesson of reviewable) {
           [sorted[pass], sorted[minimum]] = [sorted[minimum], sorted[pass]];
           swaps += 1;
         }
+        expected = [sorted.join(','), String(comparisons), String(swaps)];
+      } else {
+        for (let pass = 1; pass < sorted.length; pass += 1) {
+          const key = sorted[pass];
+          let index = pass - 1;
+          while (index >= 0 && sorted[index] > key) {
+            sorted[index + 1] = sorted[index];
+            shifts += 1;
+            index -= 1;
+          }
+          sorted[index + 1] = key;
+        }
+        expected = [sorted.join(','), String(shifts)];
       }
-      verifyAdditionalCase(code, content.example.input, [sorted.join(','), String(comparisons), String(swaps)], content.example.indexBase, `sort probe ${probeIndex + 1}`);
+      verifyAdditionalCase(code, content.example.input, expected, content.example.indexBase, `sort probe ${probeIndex + 1}`);
     }
   }
   for (const [testIndex, testCase] of (content.example.testCases ?? []).entries()) {
