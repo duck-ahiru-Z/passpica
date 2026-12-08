@@ -88,6 +88,21 @@ export const lessonQuestions: LessonQuestion[] = [
   { id: 'I03-Q1', lessonId: 'I03', prompt: '負数だけの配列で最大値を正しく求める初期値はどれですか。', options: ['先頭の要素', '0', '要素数'], answerIndex: 0, explanation: '0で始めると、全要素が負数でも0を最大値としてしまいます。実際の先頭要素を候補にします。' },
   { id: 'I03-Q2', lessonId: 'I03', prompt: '走査中の値が暫定最大値より小さいとき、何をしますか。', options: ['候補をそのままにする', '必ず候補を更新する', '配列を空にする'], answerIndex: 0, explanation: 'より大きい値に出会ったときだけ候補を更新します。' },
   { id: 'I03-Q3', lessonId: 'I03', prompt: '最大値を探すループの前に、空でない配列で確認する初期化はどれですか。', options: ['先頭要素を暫定最大値にする', '0を最大値にする', '最後の値を削除する'], answerIndex: 0, explanation: '先頭要素を基準に残りを比較すれば、正負どちらの値でも扱えます。' },
+  { id: 'I04-Q1', lessonId: 'I04', prompt: '最小値を探すとき、更新する条件はどれですか。', options: ['調べた値が候補より小さい', '調べた値が候補より大きい', '毎回必ず更新する'], answerIndex: 0, explanation: '最小値の候補より小さい値を見つけたときだけ更新します。' },
+  { id: 'I04-Q2', lessonId: 'I04', prompt: '全て負の値の配列で安全な初期候補はどれですか。', options: ['先頭要素', '0', '要素数'], answerIndex: 0, explanation: '0は配列内に存在しない小さな値とは限らないので、先頭要素を使います。' },
+  { id: 'I04-Q3', lessonId: 'I04', prompt: '最小値を求め終えたと判断できるのはいつですか。', options: ['残りの要素を全て調べた後', '最初の比較の直後', '候補が正のときだけ'], answerIndex: 0, explanation: '全要素を比べ終えることで、見落としがないと判断できます。' },
+  { id: 'I05-Q1', lessonId: 'I05', prompt: '最大値を更新したとき同時に更新する値はどれですか。', options: ['その値の添字', '配列の要素数', 'ループの終了条件'], answerIndex: 0, explanation: '最大値と位置を同じ分岐で更新し、対応を保ちます。' },
+  { id: 'I05-Q2', lessonId: 'I05', prompt: '最初に現れる最大値の位置を残す比較はどれですか。', options: ['>', '>=', '!='], answerIndex: 0, explanation: '同値では更新しない > なら、先に見つけた位置が残ります。' },
+  { id: 'I05-Q3', lessonId: 'I05', prompt: '最後に現れる最大値の位置を残したい場合、同値時にも更新する比較はどれですか。', options: ['>=', '>', '<'], answerIndex: 0, explanation: '同じ値でも更新する >= にすると、後の添字へ置き換わります。' },
+  { id: 'I06-Q1', lessonId: 'I06', prompt: '二つの値の交換で一時変数を使う目的はどれですか。', options: ['上書き前の値を保つ', '配列を並べ替える', '比較を省く'], answerIndex: 0, explanation: '先に上書きすると失われる値を一時変数に退避します。' },
+  { id: 'I06-Q2', lessonId: 'I06', prompt: '正しい交換の最初の手順はどれですか。', options: ['一方の値をtempへ保存', '両方へ同じ値を代入', 'tempを0にする'], answerIndex: 0, explanation: '元の値を保存してから、もう一方を移します。' },
+  { id: 'I06-Q3', lessonId: 'I06', prompt: '値の交換を終えた後に成り立つ関係はどれですか。', options: ['二つの値が入れ替わる', '両方が元の左側の値になる', '両方が0になる'], answerIndex: 0, explanation: 'tempに退避した値を最後に戻すと、二値が交換されます。' },
+  { id: 'I07-Q1', lessonId: 'I07', prompt: '度数配列で添字と要素の中身が表すものはどれですか。', options: ['添字が値、要素が出現回数', '添字が回数、要素が位置', 'どちらも配列の長さ'], answerIndex: 0, explanation: '値を添字に対応させ、その値の度数を保存します。' },
+  { id: 'I07-Q2', lessonId: 'I07', prompt: '集計を始める前に度数を0にする理由はどれですか。', options: ['数える前の回数を明確にする', '配列の起点を変える', '値を並べ替える'], answerIndex: 0, explanation: '未集計の状態を0としてから、出現ごとに加算します。' },
+  { id: 'I07-Q3', lessonId: 'I07', prompt: '度数配列へ値を添字として使う前に必要な確認はどれですか。', options: ['値が添字の範囲内にある', '値が全て異なる', '入力が降順である'], answerIndex: 0, explanation: '負数や範囲外の値では、添字アクセスの前に対応方法が必要です。' },
+  { id: 'I08-Q1', lessonId: 'I08', prompt: '探索で「見つかったか」を記録する変数を何と呼ぶことがありますか。', options: ['フラグ', '添字', '戻り値だけ'], answerIndex: 0, explanation: '状態を真偽値で持つ変数をフラグと呼びます。' },
+  { id: 'I08-Q2', lessonId: 'I08', prompt: '未発見を表すflagの初期値はどれですか。', options: ['false', 'true', '要素数'], answerIndex: 0, explanation: '探索前はまだ見つかっていないのでfalseです。' },
+  { id: 'I08-Q3', lessonId: 'I08', prompt: '探索ループのたびにflagをfalseへ戻すと何が起きますか。', options: ['見つけた状態が消えることがある', '配列が必ず整列する', 'ループが一回で終わる'], answerIndex: 0, explanation: '後の反復でfalseに戻るため、発見状態を維持できません。初期化はループの前に置きます。' },
 ];
 
 export function getLessonQuestions(lessonId: string) {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPseudoLangRunner } from '@/src/lib/pseudoLangRunner';
 import type { LessonExample } from '@/src/data/information-programming/types';
 
@@ -27,24 +27,48 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
   const [code, setCode] = useState(example.code);
   const [indexBase, setIndexBase] = useState<0 | 1>(example.indexBase);
   const [frames, setFrames] = useState<TraceFrame[]>([]);
+  const framesRef = useRef<TraceFrame[]>([]);
+  const [cursor, setCursor] = useState(-1);
+  const cursorRef = useRef(-1);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [speed, setSpeed] = useState(500);
   const [output, setOutput] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isFinished, setIsFinished] = useState(false);
+  const finishedRef = useRef(false);
   const generatorRef = useRef<Generator | null>(null);
   const outputBufferRef = useRef<string[]>([]);
-  const currentFrame = frames.at(-1);
+  const currentFrame = frames[cursor];
+
+  function moveTo(index: number) {
+    const nextIndex = Math.max(-1, Math.min(index, framesRef.current.length - 1));
+    cursorRef.current = nextIndex;
+    setCursor(nextIndex);
+    setOutput(nextIndex >= 0 ? [...framesRef.current[nextIndex].output] : []);
+    if (nextIndex < framesRef.current.length - 1) setIsFinished(false);
+    else if (finishedRef.current) setIsFinished(true);
+  }
 
   function reset() {
     generatorRef.current = null;
     outputBufferRef.current = [];
+    framesRef.current = [];
+    cursorRef.current = -1;
+    finishedRef.current = false;
     setFrames([]);
+    setCursor(-1);
     setOutput([]);
     setError(null);
     setIsFinished(false);
   }
 
-  function advance() {
-    if (isFinished || error) return false;
+  const advance = useCallback(() => {
+    if (error) return false;
+    if (cursorRef.current < framesRef.current.length - 1) {
+      moveTo(cursorRef.current + 1);
+      return true;
+    }
+    if (finishedRef.current) return false;
     try {
       if (!generatorRef.current) {
         outputBufferRef.current = [];
@@ -54,28 +78,41 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
       setOutput([...outputBufferRef.current]);
       if (result.done) {
         generatorRef.current = null;
+        finishedRef.current = true;
         setIsFinished(true);
         return false;
       }
       const event = result.value as { line: number; getVars: () => Record<string, unknown> };
-      setFrames((current) => [...current.slice(-199), {
+      const frame = {
         line: event.line,
         variables: copyVariables(event.getVars()),
         output: [...outputBufferRef.current],
-      }]);
+      };
+      framesRef.current = [...framesRef.current.slice(-199), frame];
+      setFrames(framesRef.current);
+      moveTo(framesRef.current.length - 1);
       return true;
     } catch (cause) {
       generatorRef.current = null;
       setError(cause instanceof Error ? cause.message : 'プログラムを実行できませんでした。');
       return false;
     }
-  }
+  }, [code, error, example.input, indexBase]);
 
   function runToEnd() {
+    setIsPlaying(false);
     for (let index = 0; index < 2000 && advance(); index += 1) {
       // Keep a bounded trace so a long-running example cannot flood the page.
     }
   }
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = window.setInterval(() => {
+      if (!advance()) setIsPlaying(false);
+    }, speed);
+    return () => window.clearInterval(timer);
+  }, [advance, isPlaying, speed]);
 
   const lineCount = Math.max(1, code.split('\n').length);
 
@@ -98,10 +135,15 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
       />
       <p id="lesson-try-prompt" className="text-sm leading-6 text-slate-700">試してみよう：{example.tryPrompt}</p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => { reset(); }} className="min-h-11 rounded border border-slate-500 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-100">最初から</button>
-        <button type="button" onClick={advance} disabled={isFinished || Boolean(error)} className="min-h-11 rounded border border-blue-700 bg-blue-700 px-4 py-2 text-sm font-bold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50">1行進む</button>
-        <button type="button" onClick={runToEnd} disabled={isFinished || Boolean(error)} className="min-h-11 rounded border border-slate-500 bg-slate-100 px-4 py-2 text-sm font-bold text-slate-900 hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50">最後まで実行</button>
+        <button type="button" onClick={() => { setIsPlaying(false); reset(); }} className="min-h-11 rounded border border-slate-500 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-100">最初から</button>
+        <button type="button" onClick={() => moveTo(0)} disabled={cursor <= 0} className="min-h-11 rounded border border-slate-500 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-50">先頭へ</button>
+        <button type="button" onClick={() => moveTo(cursor - 1)} disabled={cursor <= 0} className="min-h-11 rounded border border-slate-500 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-50">1行戻る</button>
+        <button type="button" onClick={advance} disabled={(isFinished && cursor >= frames.length - 1) || Boolean(error)} className="min-h-11 rounded border border-blue-700 bg-blue-700 px-4 py-2 text-sm font-bold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50">1行進む</button>
+        <button type="button" onClick={() => setIsPlaying((playing) => !playing)} disabled={isFinished && cursor >= frames.length - 1 || Boolean(error)} className="min-h-11 rounded border border-slate-500 bg-slate-100 px-4 py-2 text-sm font-bold text-slate-900 hover:bg-slate-200 disabled:opacity-50">{isPlaying ? '一時停止' : '再生'}</button>
+        <button type="button" onClick={runToEnd} disabled={(isFinished && cursor >= frames.length - 1) || Boolean(error)} className="min-h-11 rounded border border-slate-500 bg-slate-100 px-4 py-2 text-sm font-bold text-slate-900 hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50">最後まで実行</button>
+        <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">速度<select aria-label="再生速度" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} className="rounded border border-slate-400 bg-white px-2 py-2"><option value={1000}>遅い</option><option value={500}>標準</option><option value={200}>速い</option></select></label>
       </div>
+      <label className="flex items-center gap-3 text-sm" htmlFor="trace-position"><span>履歴</span><input id="trace-position" type="range" min={0} max={Math.max(0, frames.length - 1)} value={Math.max(0, cursor)} disabled={frames.length < 2} onChange={(event) => moveTo(Number(event.target.value))} className="min-w-0 flex-1 accent-blue-700" /><span>{cursor + 1} / {frames.length}</span></label>
       <p aria-live="polite" className="text-sm text-slate-700">{error ? `実行エラー：${error}` : isFinished ? '実行が終わりました。' : currentFrame ? `${currentFrame.line + 1}行目を実行しました。` : 'まだ実行していません。'}</p>
       <div className="grid gap-4 md:grid-cols-2">
         <section aria-label="実行位置" className="min-w-0 rounded border border-slate-300 bg-slate-50 p-3">

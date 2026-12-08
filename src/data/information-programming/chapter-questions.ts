@@ -1,6 +1,13 @@
 import type { AssessmentQuestion } from './types';
 
 export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
+  'I-01': [
+    { id: 'I-01-CQ1', prompt: '最小値を探す候補を初期化する方法はどれですか。', options: ['配列の先頭要素', '0に固定', '要素数'], answerIndex: 0, explanation: '配列が正負どちらでも、配列中の値を初期候補にします。' },
+    { id: 'I-01-CQ2', prompt: '同じ最大値の最初の位置を残す比較はどれですか。', options: ['>', '>=', '<'], answerIndex: 0, explanation: '同値では位置を更新しない > なら最初の位置が残ります。' },
+    { id: 'I-01-CQ3', prompt: '二値の交換で上書きによる消失を防ぐものはどれですか。', options: ['一時変数', 'ループ条件', '度数配列'], answerIndex: 0, explanation: '上書き前の値を一時変数に保存します。' },
+    { id: 'I-01-CQ4', prompt: '値2の出現回数を保存する度数配列の場所はどれですか。', options: ['添字2', '添字0だけ', '要素数の添字'], answerIndex: 0, explanation: '値を添字として対応させる設計では、値2の度数はcount[2]です。' },
+    { id: 'I-01-CQ5', prompt: 'フラグを初期化する位置として適切なのはどこですか。', options: ['探索ループの前', '毎回ループ末尾', '出力の後だけ'], answerIndex: 0, explanation: '探索前に一度だけ未発見状態を設定し、ループ中の発見を保ちます。' },
+  ],
   'B-01': [
     { id: 'B-01-CQ1', prompt: 'x=3、x=x+2、表示する(x)の順に実行すると表示は何ですか。', options: ['5', '2', '3'], answerIndex: 0, explanation: '最初に3を保存し、次に2を足して5へ更新してから表示します。' },
     { id: 'B-01-CQ2', prompt: '2 + 3 × 4 の値はどれですか。', options: ['14', '20', '24'], answerIndex: 0, explanation: '掛け算を先に行い、2+12=14です。' },
@@ -28,6 +35,7 @@ export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
 };
 
 export const chapterEndLessonIds: Record<string, string> = {
+  'I-01': 'I08',
   'B-01': 'B08',
   'B-02': 'B15',
   'B-03': 'B21',

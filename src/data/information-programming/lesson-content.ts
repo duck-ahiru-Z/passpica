@@ -256,6 +256,46 @@ export const lessonContents: PublishedLessonContent[] = [
       ],
     },
   },
+  {
+    lessonId: 'I04', exampleId: 'I04-EX1',
+    sections: [
+      { heading: '最小値は比較の向きを反転する', paragraphs: ['配列が空でないことを前提に、先頭を暫定最小値にします。残りの値が候補より小さいときに更新します。', '最大値の例と変わるのは比較演算子です。全て正の値でも負の値でも、実データから初期候補を取るため正しく処理できます。'] },
+      { heading: '各回の候補を記録する', paragraphs: ['例では8を候補にし、3で更新し、6では更新せず、-2で再び更新します。配列を最後まで調べた時点の候補が最小値です。'] },
+    ],
+    example: { code: 'values[0] = 8\nvalues[1] = 3\nvalues[2] = 6\nvalues[3] = -2\nmin_value = values[0]\ni を 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] < min_value ならば:\n｜  ｜  min_value = values[i]\n表示する(min_value)', input: '', expectedOutput: ['-2'], predictPrompt: '比較のたびにmin_valueが更新されるか予測しましょう。', tryPrompt: '配列を全て正、全て負、同じ値に変え、初期値を0にする方法との違いを調べます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I05', exampleId: 'I05-EX1',
+    sections: [
+      { heading: '値と位置を一緒に記録する', paragraphs: ['最大値そのものに加えて、その値がある添字も保存します。先頭を候補にする時点で、値と添字の両方を初期化します。', '新しい最大値を見つけたら、候補の値と位置を同じ分岐内で更新します。片方だけ更新すると、値と位置が対応しなくなります。'] },
+      { heading: '同じ値が複数ある場合', paragraphs: ['比較に > を使うと、同じ値では添字を更新しないため最初の最大値の位置が残ります。最後の位置を求める仕様なら、問題文に応じて >= を使います。'] },
+    ],
+    example: { code: 'values[0] = 5\nvalues[1] = 9\nvalues[2] = 9\nvalues[3] = 2\nmax_value = values[0]\nmax_index = 0\ni を 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] > max_value ならば:\n｜  ｜  max_value = values[i]\n｜  ｜  max_index = i\n表示する(max_value)\n表示する(max_index)', input: '', expectedOutput: ['9', '1'], predictPrompt: '最大値と、その最初の位置として残る添字を予測しましょう。', tryPrompt: '比較を >= に変え、同じ最大値が続くとき位置がどう変わるか確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I06', exampleId: 'I06-EX1',
+    sections: [
+      { heading: '一時変数で値を退避する', paragraphs: ['二つの値を直接入れ替えると、先に代入した値で元の値が失われます。一時変数に片方を保存してから、もう片方を移します。', '入れ替え前がa=12、b=4なら、tempに12を保存し、aに4を入れ、bにtempの12を戻します。'] },
+      { heading: '代入順を追う', paragraphs: ['一時変数を使う3つの代入は順番が決まっています。最初の退避を省いたり、最後にtempではなくaを代入したりすると、二つの元の値を保てません。'] },
+    ],
+    example: { code: 'values[0] = 12\nvalues[1] = 4\ntemp = values[0]\nvalues[0] = values[1]\nvalues[1] = temp\n表示する(values[0])\n表示する(values[1])', input: '', expectedOutput: ['4', '12'], predictPrompt: '一時変数がなければ値が失われる行はどれでしょうか。実行後の二要素も予測します。', tryPrompt: '初期値を同じ値にした場合と負数にした場合も交換後を確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I07', exampleId: 'I07-EX1',
+    sections: [
+      { heading: '値を添字にして個数を数える', paragraphs: ['度数配列の添字を値、要素の中身をその値が現れた回数として使います。値の範囲が0〜3なら、度数配列の添字も0〜3を用意します。', '各値を読むたびに対応する度数を1増やします。数え始める前に、全ての度数を0にしておく必要があります。'] },
+      { heading: '値の範囲と配列起点', paragraphs: ['この例のデータは0〜3の整数だけです。負数や範囲外の値を含む場合は、添字へそのまま使えないため、範囲確認やずらし方を別途決めます。'] },
+    ],
+    example: { code: 'values[0] = 1\nvalues[1] = 2\nvalues[2] = 1\nvalues[3] = 3\nvalues[4] = 2\nvalues[5] = 1\ncount[0] = 0\ncount[1] = 0\ncount[2] = 0\ncount[3] = 0\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  count[values[i]] = count[values[i]] + 1\n表示する(count[1])\n表示する(count[2])\n表示する(count[3])', input: '', expectedOutput: ['3', '2', '1'], predictPrompt: '1、2、3がそれぞれ何回現れるか、配列更新後の度数を予測しましょう。', tryPrompt: '同じ値を複数追加し、対応する度数だけが増えることを確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I08', exampleId: 'I08-EX1',
+    sections: [
+      { heading: '見つかったかを状態として持つ', paragraphs: ['フラグは、条件を満たす値を見つけたかなど、状態を真偽値で記録する変数です。探索前にfalseにし、一致したらtrueに変えます。', 'ループの中で毎回falseに戻すと、見つけた状態が次の回で消えてしまいます。初期化は探索の前に一度だけ行います。'] },
+      { heading: '見つかった位置を表示する', paragraphs: ['例は値7を見つけるたびに位置を保存します。最後にflagがtrueなら見つかった位置を表示し、最後までfalseなら未発見と表示します。'] },
+    ],
+    example: { code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nflag = false\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 7 ならば:\n｜  ｜  flag = true\n｜  ｜  found_index = i\nもし flag ならば:\n｜  表示する(found_index)\nそうでなければ:\n｜  表示する("未発見")', input: '', expectedOutput: ['3'], predictPrompt: '重複する7を全て調べた後、flagとfound_indexに残る値を予測しましょう。', tryPrompt: '一致する値がない配列に変え、flagの初期値と未発見時の出力を確認します。', indexBase: 0 },
+  },
 ];
 
 export function getLessonContent(lessonId: string) {
