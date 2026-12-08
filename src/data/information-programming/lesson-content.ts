@@ -480,6 +480,144 @@ export const lessonContents: PublishedLessonContent[] = [
     ],
     example: { code: 'stock = 5\narrival[0] = 3\nsales[0] = 4\narrival[1] = 0\nsales[1] = 2\ni を 0 から 1 まで 1 ずつ増やしながら繰り返す:\n｜  stock = stock + arrival[i]\n｜  stock = stock - sales[i]\n表示する(stock)', input: '', expectedOutput: ['2'], predictPrompt: '各日の入荷と販売を反映した後の在庫を予測しましょう。', tryPrompt: '入荷と販売の処理順を逆にした場合、現実のどの条件を別に表す必要があるか考えます。', indexBase: 0 },
   },
+  {
+    lessonId: 'A01', exampleId: 'A01-EX1',
+    sections: [
+      { heading: '反復回数は各条件から数える', paragraphs: ['外側が3回、内側が4回なら本体は12回です。ただし内側の範囲が外側変数で変わる場合、各回の範囲を列挙します。', '対象組を一度ずつ数えるコードでは、添字の開始関係が重複や漏れを決めます。'] },
+      { heading: 'ループ本体の実行数', paragraphs: ['例は二つのカウンタの組を調べ、組ごとにpair_countを増やします。'] },
+    ],
+    example: { code: 'pair_count = 0\ni を 1 から 3 まで 1 ずつ増やしながら繰り返す:\n｜  j を 1 から 4 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  pair_count = pair_count + 1\n表示する(pair_count)', input: '', expectedOutput: ['12'], predictPrompt: '内側本体が何回動き、合計何組になるか予測します。', tryPrompt: '内側の終点をiに連動させ、単純な積で数えられない場合を表にします。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A02', exampleId: 'A02-EX1',
+    sections: [
+      { heading: '境界を含む条件を検証する', paragraphs: ['複合条件では各比較の真偽と、かつ/またはの結合結果を分けて記録します。境界値では不等号の向きが結果を変えます。', '短絡評価が仕様で決まっていない場合、右側条件が必ず実行されるとは仮定しません。'] },
+      { heading: '端点を代入する', paragraphs: ['対象範囲は60以上80未満です。59、60、79、80を調べれば、含む端と含まない端を確認できます。'] },
+    ],
+    example: { code: 'score = 60\naccepted = score >= 60 かつ score < 80\n表示する(accepted)', input: '', expectedOutput: ['true'], predictPrompt: '60と80が範囲に含まれるか、比較に分けて確認します。', tryPrompt: 'scoreを59、79、80へ変え、各境界での真偽を確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A03', exampleId: 'A03-EX1',
+    sections: [
+      { heading: '状態遷移は更新順まで含めて読む', paragraphs: ['状態変数は現在値とイベントの順で次の値が決まります。同じイベントでも更新順が違えば結果が異なります。', '例では入荷を加えてから注文数を引きます。処理後の在庫を次の日へ渡します。'] },
+      { heading: '制約をモデルの外に置かない', paragraphs: ['この例は在庫不足を許す簡略モデルで、負の在庫もそのまま表します。現実の在庫制約を扱うなら、販売拒否や欠品を仕様へ追加します。'] },
+    ],
+    example: { code: 'stock = 4\narrival[0] = 1\norders[0] = 3\narrival[1] = 0\norders[1] = 5\ni を 0 から 1 まで 1 ずつ増やしながら繰り返す:\n｜  stock = stock + arrival[i]\n｜  stock = stock - orders[i]\n表示する(stock)', input: '', expectedOutput: ['-3'], predictPrompt: '各イベント後の在庫を追い、最後の状態を求めます。', tryPrompt: '負在庫を認めない条件を加えるなら、注文をどう扱うか仕様を決めます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A04', exampleId: 'A04-EX1',
+    sections: [
+      { heading: '複数関数を呼び出し順に追う', paragraphs: ['関数を入れ子で呼ぶと、内側の引数と戻り値が確定してから外側の関数へ渡ります。関数名だけでなく値の受け渡しを順に記録します。', 'このランナーはユーザー定義関数を実行しません。下の関係図は問題文で与えられた関数仕様を読むためのもので、実行コードではありません。'] },
+      { heading: '内側から値を確定する', paragraphs: ['加算する関数が2と3から5を返し、その値を二倍する関数へ渡して10になります。'] },
+    ],
+    example: { code: '問題で与えられた関数仕様\n加算する(a, b) は a + b を返す\n二倍する(x) は x × 2 を返す\n\n呼び出し: 二倍する(加算する(2, 3))\n内側の戻り値: 5\n外側の戻り値: 10', input: '', expectedOutput: [], predictPrompt: '内側と外側の関数が何を受け取り、何を返すか追います。', tryPrompt: '引数を3と4へ変え、内側の戻り値が外側へ渡る順で結果を書きます。', indexBase: 0, executionMode: 'read-only', executionNotice: '関数呼び出し関係の読解例です。ユーザー定義関数を含むため、このランナーでは動かせません。' },
+  },
+  {
+    lessonId: 'A05', exampleId: 'A05-EX1',
+    sections: [
+      { heading: '空範囲と一要素を分ける', paragraphs: ['0からn−1までのループはn=0なら本体を実行せず、n=1なら添字0を一度処理します。', '先頭要素へアクセスする前に長さを調べます。空配列では有効な添字が一つもありません。'] },
+      { heading: '空の場合の結果を決める', paragraphs: ['例ではn=0なのでsumは0のままです。空集合の合計を0とするモデルです。最大値のように初期値が定まらない処理では別の仕様が必要です。'] },
+    ],
+    example: { code: 'n = 0\nsum = 0\ni を 0 から n - 1 まで 1 ずつ増やしながら繰り返す:\n｜  sum = sum + 1\n表示する(sum)', input: '', expectedOutput: ['0'], predictPrompt: 'nが0のときループ範囲とsumがどうなるか確認します。', tryPrompt: 'nを1に変え、ループがちょうど一回動くことを確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A06', exampleId: 'A06-EX1',
+    sections: [
+      { heading: '整数除算の丸め方向を確認する', paragraphs: ['このランナーの整数除算は商を0方向へ切り捨てます。負数では床関数の切り捨てと異なり、−17÷5は−3です。', '余りは元の数−商×除数で確かめられます。−17−(−3×5)=−2です。問題で別の丸め規則が定義された場合はそちらに従います。'] },
+      { heading: '小数除算と区別する', paragraphs: ['小数除算では−17/5は−3.4です。演算記号から整数除算か小数除算かを判定します。'] },
+    ],
+    example: { code: 'quotient = -17 ÷ 5\nremainder = -17 % 5\ndecimal = -17 / 5\n表示する(quotient)\n表示する(remainder)\n表示する(decimal)', input: '', expectedOutput: ['-3', '-2', '-3.4'], predictPrompt: '商・余り・小数の三つの結果を予測しましょう。', tryPrompt: '17と−17を比べ、商と余りの符号を確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A07', exampleId: 'A07-EX1',
+    sections: [
+      { heading: '候補範囲と条件を分けて列挙する', paragraphs: ['全探索は条件を満たす候補を重複や漏れなく調べる方法です。候補の範囲と採用条件を別々に確認します。', '例では異なる二位置の値の合計が10になる組を数えます。jをi+1から始めるため、同じ組の逆順や同じ要素同士を含めません。'] },
+      { heading: '候補数と採用数を区別する', paragraphs: ['全候補の組を検査した数と、条件を満たした組の数は別です。条件が一つも成立しない場合も探索自体は全範囲を調べます。'] },
+    ],
+    example: { code: 'values[0] = 2\nvalues[1] = 4\nvalues[2] = 6\nvalues[3] = 8\nmatch_count = 0\ni を 0 から 要素数(values) - 2 まで 1 ずつ増やしながら繰り返す:\n｜  j を i + 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  もし values[i] + values[j] == 10 ならば:\n｜  ｜  ｜  match_count = match_count + 1\n表示する(match_count)', input: '', expectedOutput: ['2'], predictPrompt: '条件を満たす異なる位置の組がいくつあるか列挙します。', tryPrompt: '条件を11へ変え、候補数は同じでも採用数が変わることを確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A08', exampleId: 'A08-EX1',
+    sections: [
+      { heading: '順序のない組を一度ずつ数える', paragraphs: ['組合せでは(A,B)と(B,A)を同じ組と扱います。j=i+1から始めれば、対角線と逆順の重複を除けます。', 'n個から二つ選ぶ候補数はn(n−1)/2です。二重ループの実行数と式が一致するか小さなnで検算します。'] },
+      { heading: '対角線を含めない', paragraphs: ['iとjを同じ範囲から始めると、自分自身との組も含みます。開始値を一つずらす意味を実際の添字の組で説明できます。'] },
+    ],
+    example: { code: 'pair_count = 0\ni を 0 から 3 まで 1 ずつ増やしながら繰り返す:\n｜  j を i + 1 から 3 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  pair_count = pair_count + 1\n表示する(pair_count)', input: '', expectedOutput: ['6'], predictPrompt: '4個から選ぶ異なる位置の組が重複なしで何組あるか数えます。', tryPrompt: 'jをiから始めた場合に余分に含まれる組を列挙します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A09', exampleId: 'A09-EX1',
+    sections: [
+      { heading: '順位の同点規則を式にする', paragraphs: ['競技順位は、自分より高い値の個数に1を足して求められます。同点なら高い値の個数が等しいため同じ順位になり、次の順位は飛びます。', '同順位を詰める順位付けでは別の式になります。問題文の同点規則を確認してから順位を計算します。'] },
+      { heading: '同点と次順位を検算する', paragraphs: ['90、80、80、70の競技順位は1、2、2、4です。3位を飛ばすのは、80点より高い値が一つだけだからです。'] },
+    ],
+    example: { code: 'score[0] = 90\nscore[1] = 80\nscore[2] = 80\nscore[3] = 70\ni を 0 から 3 まで 1 ずつ増やしながら繰り返す:\n｜  rank[i] = 1\n｜  j を 0 から 3 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  もし score[j] > score[i] ならば:\n｜  ｜  ｜  rank[i] = rank[i] + 1\n表示する(rank[0])\n表示する(rank[1])\n表示する(rank[2])\n表示する(rank[3])', input: '', expectedOutput: ['1', '2', '2', '4'], predictPrompt: '各点数より高い人の数を数えて、同点順位を求めます。', tryPrompt: '比較を>=にすると順位がどう崩れるか、同点の値で調べます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A10', exampleId: 'A10-EX1',
+    sections: [
+      { heading: '結果を保ちながら不要な比較を止める', paragraphs: ['線形探索は先頭から調べ、最初の一致を見つけたら終了できます。停止後に必要な処理が残っていないか確認してから早期終了を入れます。', '一度だけ見つかるかを判定するなら、最初の一致で止めても結果は変わりません。最後の一致や重複数が必要なら停止できません。'] },
+      { heading: '位置と比較数を記録する', paragraphs: ['例は検索値7の最初の位置を返します。先頭にあると比較1回、末尾にあると4回です。'] },
+    ],
+    example: { code: 'values[0] = 7\nvalues[1] = 4\nvalues[2] = 7\nvalues[3] = 2\nsearch_value = 7\nfound_index = -1\ncomparison_count = 0\ni = 0\ni < 要素数(values) かつ found_index == -1 の間繰り返す:\n｜  comparison_count = comparison_count + 1\n｜  もし values[i] == search_value ならば:\n｜  ｜  found_index = i\n｜  i = i + 1\n表示する(found_index)\n表示する(comparison_count)', input: '', expectedOutput: ['0', '1'], predictPrompt: '最初の一致で止まるとき、後続要素を何回比較するか予測します。', tryPrompt: '検索値を4へ変え、早期終了しても最初の一致位置が返ることを確かめます。', indexBase: 0,
+      testCases: [{ code: 'values[0] = 7\nvalues[1] = 4\nvalues[2] = 7\nvalues[3] = 2\nsearch_value = 4\nfound_index = -1\ncomparison_count = 0\ni = 0\ni < 要素数(values) かつ found_index == -1 の間繰り返す:\n｜  comparison_count = comparison_count + 1\n｜  もし values[i] == search_value ならば:\n｜  ｜  found_index = i\n｜  i = i + 1\n表示する(found_index)\n表示する(comparison_count)', input: '', expectedOutput: ['1', '2'], indexBase: 0 }],
+    },
+  },
+  {
+    lessonId: 'A11', exampleId: 'A11-EX1',
+    sections: [
+      { heading: '入力サイズと比較回数の増え方を見る', paragraphs: ['線形走査の比較は要素数nに比例します。全ての異なる組を調べる二重ループはn(n−1)/2回で、nが増えるとより速く増えます。', '実行時間は環境にも左右されます。小さな入力の秒数だけではなく、比較回数の増え方を比べます。'] },
+      { heading: '同じnで数える', paragraphs: ['n=8では一回走査が8回、全組列挙が28回です。これはそれぞれの処理対象が異なる例なので、比較する際は何を求めているかも確認します。'] },
+    ],
+    example: { code: 'n = 8\nlinear_checks = 0\nall_pairs = 0\ni を 0 から n - 1 まで 1 ずつ増やしながら繰り返す:\n｜  linear_checks = linear_checks + 1\ni を 0 から n - 2 まで 1 ずつ増やしながら繰り返す:\n｜  j を i + 1 から n - 1 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  all_pairs = all_pairs + 1\n表示する(linear_checks)\n表示する(all_pairs)', input: '', expectedOutput: ['8', '28'], predictPrompt: '一回走査と異なる組の列挙の比較回数を予測しましょう。', tryPrompt: 'nを16へ変え、二つの回数が何倍になるか比べます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A12', exampleId: 'A12-EX1',
+    sections: [
+      { heading: '増加傾向を大づかみに表す', paragraphs: ['O(n)は処理回数が入力サイズにおおむね比例して増えること、O(n²)は二重ループなどでおおむね二乗に比例して増えることを表します。定数倍や小さな項を省き、増加の主な傾向を示します。', 'これは実行時間の秒数そのものではなく、入力サイズに対する増え方の分類です。'] },
+      { heading: '入力を倍にしたときの目安', paragraphs: ['nが2倍ならO(n)は約2倍、O(n²)は約4倍の処理量になります。実際のコードでは境界やデータによる差があるため、構造を確認します。'] },
+    ],
+    example: { code: 'O(n): n が2倍なら処理量は約2倍\nO(n^2): n が2倍なら処理量は約4倍\nこれは傾向の比較で、実行秒数ではない', input: '', expectedOutput: [], predictPrompt: '入力サイズを2倍にしたとき、それぞれの増加倍率を比べます。', tryPrompt: 'n=100からn=200にした場合の比較回数の目安を計算します。', indexBase: 0, executionMode: 'read-only', executionNotice: '計算量の増加傾向を説明する記述です。擬似言語コードではありません。' },
+  },
+  {
+    lessonId: 'A13', exampleId: 'A13-EX1',
+    sections: [
+      { heading: '局所的に最善の選択でも全体最適とは限らない', paragraphs: ['貪欲法は各段階でその場の基準に合う選択をします。常に最適解になるとは限らず、対象の問題に対して正しさの根拠が必要です。', '額面1、3、4の硬貨で6を作る例では、最大額面を先に選ぶと4+1+1の3枚です。3+3なら2枚で済みます。'] },
+      { heading: '反例で最適性を検査する', paragraphs: ['一つの反例で「常に最適」という主張は否定できます。問題全体の最適性を示すには、全ての入力で成り立つ証明や仕様が必要です。'] },
+    ],
+    example: { code: 'amount = 6\ncoin_count = 0\nもし amount >= 4 ならば:\n｜  amount = amount - 4\n｜  coin_count = coin_count + 1\nもし amount >= 3 ならば:\n｜  amount = amount - 3\n｜  coin_count = coin_count + 1\namount >= 1 の間繰り返す:\n｜  amount = amount - 1\n｜  coin_count = coin_count + 1\n表示する(coin_count)\n表示する(2)', input: '', expectedOutput: ['3', '2'], predictPrompt: '最大額面から選ぶ方法の枚数と、示された別の組合せを比べます。', tryPrompt: '額面や金額を変え、局所選択が最適とは限らない例を探します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A14', exampleId: 'A14-EX1',
+    sections: [
+      { heading: '条件付きの試行結果を分類する', paragraphs: ['各試行で乱数を一つ生成し、条件を満たしたかを分類します。成功回数と試行回数を別に持ち、比率を推定値として扱います。', '乱数が独立で一様という仮定や成功条件を明示し、有限回の観測値を理論確率そのものと混同しません。'] },
+      { heading: '出力範囲から誤りを見つける', paragraphs: ['10試行の成功数は0から10の整数です。成功数が試行数を超えたら、初期化や増加条件に誤りがあります。'] },
+    ],
+    example: { code: 'trials = 10\nsuccesses = 0\ni を 1 から trials まで 1 ずつ増やしながら繰り返す:\n｜  first = 乱数()\n｜  second = 乱数()\n｜  もし first < 0.5 かつ second < 0.5 ならば:\n｜  ｜  successes = successes + 1\n表示する(successes)', input: '', expectedOutput: [], expectedOutputRanges: [{ min: 0, max: 10, maxInclusive: true }], predictPrompt: '二つの条件が同時に成立する回数の範囲を予測します。', tryPrompt: '一方の条件をまたはへ変え、成功条件と成功数が変わることを確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A15', exampleId: 'A15-EX1',
+    sections: [
+      { heading: '面積比を乱数で近似する', paragraphs: ['単位正方形内で一様な点を生成し、x²+y²≤1を満たす点を数えると、四分円の面積比から円周率を近似できます。推定値は4×内側の点数÷全試行数です。', '有限回の結果は乱数列で変動します。試行数を増やすと一般にばらつきは小さくなりますが、個々の実行で必ず近づくとは限りません。'] },
+      { heading: '幾何条件と標本数を確認する', paragraphs: ['x,yはいずれも0以上1未満です。判定対象は四分円なので、推定値の上限は4です。実行検査では固定の近似値でなく内側の点数と推定範囲を確認します。'] },
+    ],
+    example: { code: 'trials = 100\ninside = 0\ni を 1 から trials まで 1 ずつ増やしながら繰り返す:\n｜  x = 乱数()\n｜  y = 乱数()\n｜  もし x * x + y * y <= 1 ならば:\n｜  ｜  inside = inside + 1\nestimate = 4 * inside / trials\n表示する(inside)\n表示する(estimate)', input: '', expectedOutput: [], expectedOutputRanges: [{ min: 0, max: 100, maxInclusive: true }, { min: 0, max: 4, maxInclusive: true }], predictPrompt: '内側の点数の範囲と推定値の意味を確認しましょう。', tryPrompt: '試行数を1000へ増やし、異なる実行の推定値の変動を比べます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A16', exampleId: 'A16-EX1',
+    sections: [
+      { heading: '到着時刻と処理時間から待ちを求める', paragraphs: ['一つの窓口へ順に到着する客を扱います。開始は到着時刻と直前の終了時刻の大きい方、待ち時間は開始から到着を引いた値です。', '同時刻に到着した客の順序は入力順とするモデルです。並べ替えが必要なら、その規則も仕様に含めます。'] },
+      { heading: '合計待ち時間を更新する', paragraphs: ['各客の待ちを積算し、処理後の終了時刻を次の客へ渡します。到着順に処理する前提と、複数窓口を扱わない制限を読み取ります。'] },
+    ],
+    example: { code: 'arrival[0] = 0\narrival[1] = 1\narrival[2] = 2\nduration[0] = 3\nduration[1] = 2\nduration[2] = 1\nfinish = 0\ntotal_wait = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  start = 最大値(arrival[i], finish)\n｜  total_wait = total_wait + start - arrival[i]\n｜  finish = start + duration[i]\n表示する(finish)\n表示する(total_wait)', input: '', expectedOutput: ['6', '5'], predictPrompt: '到着・開始・終了と客ごとの待ち時間を順に求めます。', tryPrompt: '到着時刻を0,3,5へ変え、待ち時間が0になる客を確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A17', exampleId: 'A17-EX1',
+    sections: [
+      { heading: '容量制約を守りながら割り当てる', paragraphs: ['資源配分では、候補を順に確認し、条件を満たすものへ限られた資源を割り当てます。accepted_countを更新し、容量を超えない条件を毎回確認します。', 'この例は申込順に優先し、得点が70以上なら座席を割り当てる単純な規則です。最適化や公平性は別の要件として扱います。'] },
+      { heading: '割り当て済み状態を保つ', paragraphs: ['座席数が2に達した後は、それ以上割り当てません。拒否された候補を再検討するかどうかは、このモデルでは行いません。'] },
+    ],
+    example: { code: 'score[0] = 80\nscore[1] = 65\nscore[2] = 90\nscore[3] = 75\naccepted = 0\ni を 0 から 3 まで 1 ずつ増やしながら繰り返す:\n｜  もし accepted < 2 かつ score[i] >= 70 ならば:\n｜  ｜  accepted = accepted + 1\n｜  ｜  seat[i] = 1\n｜  そうでなければ:\n｜  ｜  seat[i] = 0\n表示する(accepted)\n表示する(seat)', input: '', expectedOutput: ['2', '1,0,1,0'], predictPrompt: '申込順と容量2の制約で、誰に資源が割り当てられるか追います。', tryPrompt: '申込順を入れ替え、同じ基準でも割当対象が変わるかを比べます。', indexBase: 0 },
+  },
 ];
 
 export function getLessonContent(lessonId: string) {
