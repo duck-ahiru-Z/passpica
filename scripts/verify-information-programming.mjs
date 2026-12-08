@@ -95,6 +95,36 @@ for (const lesson of reviewable) {
       verifyAdditionalCase(testCase.code, testCase.input, testCase.expectedOutput, testCase.indexBase, `test ${testIndex + 1}`);
     }
   }
+  if (lesson.id === 'I19' || lesson.id === 'I20') {
+    for (const [probeIndex, values] of [[1, 2, 3, 4], [4, 3, 2, 1], [2, 2, 1, 1]].entries()) {
+      const code = content.example.code.replace(/values\[(\d+)\] = -?\d+/g, (_, index) => `values[${index}] = ${values[Number(index)]}`);
+      const sorted = [...values];
+      let comparisons = 0;
+      let swaps = 0;
+      if (lesson.id === 'I19') {
+        for (let pass = 0; pass < sorted.length - 1; pass += 1) {
+          for (let index = 0; index < sorted.length - pass - 1; index += 1) {
+            comparisons += 1;
+            if (sorted[index] > sorted[index + 1]) {
+              [sorted[index], sorted[index + 1]] = [sorted[index + 1], sorted[index]];
+              swaps += 1;
+            }
+          }
+        }
+      } else {
+        for (let pass = 0; pass < sorted.length - 1; pass += 1) {
+          let minimum = pass;
+          for (let index = pass + 1; index < sorted.length; index += 1) {
+            comparisons += 1;
+            if (sorted[index] < sorted[minimum]) minimum = index;
+          }
+          [sorted[pass], sorted[minimum]] = [sorted[minimum], sorted[pass]];
+          swaps += 1;
+        }
+      }
+      verifyAdditionalCase(code, content.example.input, [sorted.join(','), String(comparisons), String(swaps)], content.example.indexBase, `sort probe ${probeIndex + 1}`);
+    }
+  }
   for (const [testIndex, testCase] of (content.example.testCases ?? []).entries()) {
     const testOutput = [];
     const testRunner = createPseudoLangRunner(testCase.code, testCase.input ?? '', testCase.indexBase === 1, { current: testOutput });
