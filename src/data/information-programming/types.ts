@@ -26,6 +26,7 @@ export type LessonExample = {
   indexBase: 0 | 1;
   executionMode?: 'runnable' | 'read-only';
   executionNotice?: string;
+  functionTrace?: Array<{ call: string; depth: number; arguments: string; localWork: string; returnValue: string }>;
   testCases?: Array<Pick<LessonExample, 'code' | 'input' | 'expectedOutput' | 'indexBase'>>;
 };
 export type PublishedLessonContent = {

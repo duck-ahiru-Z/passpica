@@ -137,6 +137,38 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
         </div>
         <p className="border border-amber-400 bg-amber-50 p-3 text-sm leading-6 text-slate-900">読解専用：{example.executionNotice}</p>
         <pre className="overflow-x-auto border border-slate-300 bg-slate-50 p-4 font-mono text-sm leading-6 text-slate-900"><code>{example.code}</code></pre>
+        {example.functionTrace && example.functionTrace.length > 0 && (
+          <section aria-label="関数呼び出しの読み取り表" className="space-y-2 border-t border-slate-300 pt-4">
+            <h3 className="font-bold text-slate-900">関数呼び出しの読み取り</h3>
+            <p className="text-sm leading-6 text-slate-700">問題文の仕様から整理した読解用の表です。ランナーの実行履歴ではありません。</p>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead className="bg-slate-100">
+                  <tr>
+                    <th scope="col" className="border border-slate-300 p-2">呼び出し順</th>
+                    <th scope="col" className="border border-slate-300 p-2">関数</th>
+                    <th scope="col" className="border border-slate-300 p-2">引数</th>
+                    <th scope="col" className="border border-slate-300 p-2">関数内の処理</th>
+                    <th scope="col" className="border border-slate-300 p-2">戻り値</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {example.functionTrace.map((frame, index) => (
+                    <tr key={`${frame.call}-${index}`}>
+                      <td className="border border-slate-300 p-2">{index + 1}</td>
+                      <th scope="row" className="border border-slate-300 p-2 font-mono">
+                        <span className={frame.depth > 0 ? 'ml-4 inline-block' : undefined}>{frame.call}</span>
+                      </th>
+                      <td className="border border-slate-300 p-2">{frame.arguments}</td>
+                      <td className="border border-slate-300 p-2">{frame.localWork}</td>
+                      <td className="border border-slate-300 p-2 font-mono">{frame.returnValue}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
         <p id={promptId} className="text-sm leading-6 text-slate-700">考えてみよう：{example.tryPrompt}</p>
       </section>
     );
