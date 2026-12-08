@@ -48,7 +48,7 @@ export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
     { id: 'I-03-CQ2', prompt: 'バブルソートの一巡後に末尾へ移る値はどれですか。', options: ['未整列範囲の最大値', '未整列範囲の最小値', '先頭の値'], answerIndex: 0, explanation: '隣接交換で大きい値が右へ移動します。' },
     { id: 'I-03-CQ3', prompt: '選択ソートで一巡中に記録するものはどれですか。', options: ['最小値の添字', '比較した値の合計', '配列の要素数'], answerIndex: 0, explanation: '未整列部分の最小値がある位置を記録して最後に交換します。' },
     { id: 'I-03-CQ4', prompt: '線形探索が二分探索より優先される場合があるのはどれですか。', options: ['未整列の配列を調べる', '整列済み配列で比較を減らす', '必ず一定回数で終える'], answerIndex: 0, explanation: '線形探索は整列を前提にしないため、未整列配列にも使えます。' },
-    { id: 'I-03-CQ5', prompt: '4要素の単純な隣接比較ソートの比較回数はどれですか。', options: ['6回', '4回', '16回'], answerIndex: 0, explanation: '3+2+1回の比較で全ての隣接組を確認します。' },
+    { id: 'I-03-CQ5', prompt: '未整列部分の隣接組を全て比較する4要素のバブルソートで、比較回数はいくつですか。', options: ['6回', '4回', '16回'], answerIndex: 0, explanation: '最初の巡回で3組、次に2組、最後に1組を比較するので3+2+1=6回です。' },
   ],
   'I-01': [
     { id: 'I-01-CQ1', prompt: '最小値を探す候補を初期化する方法はどれですか。', options: ['配列の先頭要素', '0に固定', '要素数'], answerIndex: 0, explanation: '配列が正負どちらでも、配列中の値を初期候補にします。' },
