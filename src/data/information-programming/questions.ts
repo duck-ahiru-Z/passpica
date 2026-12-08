@@ -115,6 +115,12 @@ export const lessonQuestions: LessonQuestion[] = [
   { id: 'I20-Q1', lessonId: 'I20', prompt: '選択ソートの一巡で未整列部分から行うことはどれですか。', options: ['最小値の位置を探す', '全要素を逆順にする', '末尾二つだけ比べる'], answerIndex: 0, explanation: '未整列範囲を調べて最小値の添字を記録します。' },
   { id: 'I20-Q2', lessonId: 'I20', prompt: '4要素の選択ソートで比較を行う回数はどれですか。', options: ['6回', '3回', '12回'], answerIndex: 0, explanation: '先頭から3、2、1個の候補を調べ、合計6回比較します。' },
   { id: 'I20-Q3', lessonId: 'I20', prompt: 'この教材の実装で交換回数が3回になる理由はどれですか。', options: ['各巡回で必ず1回交換する', '値が異なるたび交換する', '比較ごとに交換する'], answerIndex: 0, explanation: '4要素では外側の巡回が3回あり、位置が同じでも交換する実装です。' },
+  { id: 'I21-Q1', lessonId: 'I21', prompt: '挿入ソートで右へずらした値の数をこの例では何と呼びますか。', options: ['shift_count', 'comparison_count', '配列の長さ'], answerIndex: 0, explanation: 'shift_countは既存要素を右へ移した回数です。' },
+  { id: 'I21-Q2', lessonId: 'I21', prompt: 'keyを一時変数に保存する理由はどれですか。', options: ['ずらす代入で値を失わないため', '配列を縮めるため', '添字を1始まりにするため'], answerIndex: 0, explanation: '値をずらす前に退避し、後で空いた位置へ戻します。' },
+  { id: 'I21-Q3', lessonId: 'I21', prompt: '挿入ソートの各段階で左側に保つものはどれですか。', options: ['整列済みの部分配列', '常に空の領域', '未整列部分だけ'], answerIndex: 0, explanation: '既に整列した左側へ次のkeyを挿入して範囲を広げます。' },
+  { id: 'I22-Q1', lessonId: 'I22', prompt: '昇順の隣接交換条件はどれですか。', options: ['左 > 右', '左 < 右', '常に交換'], answerIndex: 0, explanation: '左が右より大きい隣接組を交換すると小さい順になります。' },
+  { id: 'I22-Q2', lessonId: 'I22', prompt: '降順へ切り替えるとき変えるものはどれですか。', options: ['比較条件', '配列の添字起点', '要素数'], answerIndex: 0, explanation: '隣接値の比較方向を反転します。' },
+  { id: 'I22-Q3', lessonId: 'I22', prompt: '入力を事前に並べ替えず、教材コードで順序を変える方法はどれですか。', options: ['実行中の比較・交換', '表示命令の変更だけ', '要素数を減らす'], answerIndex: 0, explanation: '比較結果に応じて配列要素を交換し、順序を作ります。' },
 ];
 
 export function getLessonQuestions(lessonId: string) {
