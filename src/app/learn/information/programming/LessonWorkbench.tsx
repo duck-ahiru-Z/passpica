@@ -25,6 +25,7 @@ function displayValue(value: unknown) {
 
 export function LessonWorkbench({ example }: { example: LessonExample }) {
   const [code, setCode] = useState(example.code);
+  const [indexBase, setIndexBase] = useState<0 | 1>(example.indexBase);
   const [frames, setFrames] = useState<TraceFrame[]>([]);
   const [output, setOutput] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -47,7 +48,7 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
     try {
       if (!generatorRef.current) {
         outputBufferRef.current = [];
-        generatorRef.current = createPseudoLangRunner(code, example.input, example.indexBase === 1, outputBufferRef);
+        generatorRef.current = createPseudoLangRunner(code, example.input, indexBase === 1, outputBufferRef);
       }
       const result = generatorRef.current.next();
       setOutput([...outputBufferRef.current]);
@@ -85,6 +86,7 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
         <p className="mt-1 text-sm leading-6 text-slate-700">{example.predictPrompt}</p>
       </div>
       <label className="block text-sm font-semibold text-slate-800" htmlFor="lesson-code">擬似言語コード</label>
+      {(example.indexBase === 1 || code.includes('[')) && <fieldset className="rounded border border-slate-300 bg-slate-50 p-3"><legend className="px-1 text-sm font-semibold">配列の添字起点</legend><div className="flex flex-wrap gap-4 text-sm"><label className="flex min-h-11 items-center gap-2"><input type="radio" name="lesson-index-base" checked={indexBase === 0} onChange={() => { setIndexBase(0); reset(); }} />0から数える</label><label className="flex min-h-11 items-center gap-2"><input type="radio" name="lesson-index-base" checked={indexBase === 1} onChange={() => { setIndexBase(1); reset(); }} />1から数える</label></div></fieldset>}
       <textarea
         id="lesson-code"
         value={code}

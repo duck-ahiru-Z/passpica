@@ -85,6 +85,9 @@ export const lessonQuestions: LessonQuestion[] = [
   { id: 'B28-Q1', lessonId: 'B28', prompt: '条件によって進む道を選ぶ基本構造はどれですか。', options: ['分岐', '順次', '反復'], answerIndex: 0, explanation: '条件の真偽に応じて経路を選ぶのが分岐です。' },
   { id: 'B28-Q2', lessonId: 'B28', prompt: '同じ処理を繰り返す基本構造はどれですか。', options: ['反復', '順次', '入力'], answerIndex: 0, explanation: '反復は条件や回数に従って処理を繰り返します。' },
   { id: 'B28-Q3', lessonId: 'B28', prompt: 'フローチャートで条件を表す一般的な図形はどれですか。', options: ['ひし形', '四角形', '円だけ'], answerIndex: 0, explanation: '一般に処理は四角形、条件判断はひし形で表します。' },
+  { id: 'I03-Q1', lessonId: 'I03', prompt: '負数だけの配列で最大値を正しく求める初期値はどれですか。', options: ['先頭の要素', '0', '要素数'], answerIndex: 0, explanation: '0で始めると、全要素が負数でも0を最大値としてしまいます。実際の先頭要素を候補にします。' },
+  { id: 'I03-Q2', lessonId: 'I03', prompt: '走査中の値が暫定最大値より小さいとき、何をしますか。', options: ['候補をそのままにする', '必ず候補を更新する', '配列を空にする'], answerIndex: 0, explanation: 'より大きい値に出会ったときだけ候補を更新します。' },
+  { id: 'I03-Q3', lessonId: 'I03', prompt: '最大値を探すループの前に、空でない配列で確認する初期化はどれですか。', options: ['先頭要素を暫定最大値にする', '0を最大値にする', '最後の値を削除する'], answerIndex: 0, explanation: '先頭要素を基準に残りを比較すれば、正負どちらの値でも扱えます。' },
 ];
 
 export function getLessonQuestions(lessonId: string) {

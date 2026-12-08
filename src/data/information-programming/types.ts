@@ -23,6 +23,7 @@ export type LessonExample = {
   predictPrompt: string;
   tryPrompt: string;
   indexBase: 0 | 1;
+  testCases?: Array<Pick<LessonExample, 'code' | 'input' | 'expectedOutput' | 'indexBase'>>;
 };
 export type PublishedLessonContent = {
   lessonId: string;

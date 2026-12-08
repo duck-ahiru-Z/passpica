@@ -31,7 +31,7 @@ export const courseLessons: CourseLesson[] = [
   { id: "B28", slug: "b28", title: "フローチャート", level: "B", chapterId: "B-04", prerequisiteIds: ["B10", "B16"], objective: "基本3構造とコードを対応", visualizer: "分岐", estimatedMinutes: 10, extension: false, status: "published" },
   { id: "I01", slug: "i01", title: "合計と平均", level: "I", chapterId: "I-01", prerequisiteIds: [], objective: "初期値と分母を決める", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "draft" },
   { id: "I02", slug: "i02", title: "条件付き集計", level: "I", chapterId: "I-01", prerequisiteIds: [], objective: "合計とカウントを区別", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "I03", slug: "i03", title: "最大値", level: "I", chapterId: "I-01", prerequisiteIds: [], objective: "負数を含む場合も処理", visualizer: "配列", estimatedMinutes: 10, extension: false, status: "draft" },
+  { id: "I03", slug: "i03", title: "最大値", level: "I", chapterId: "I-01", prerequisiteIds: ["B25"], objective: "負数を含む場合も処理", visualizer: "配列", estimatedMinutes: 12, extension: false, status: "published" },
   { id: "I04", slug: "i04", title: "最小値", level: "I", chapterId: "I-01", prerequisiteIds: [], objective: "比較条件を選ぶ", visualizer: "配列", estimatedMinutes: 10, extension: false, status: "draft" },
   { id: "I05", slug: "i05", title: "最大・最小の位置", level: "I", chapterId: "I-01", prerequisiteIds: [], objective: "値と添字を同時に保持", visualizer: "配列", estimatedMinutes: 10, extension: false, status: "draft" },
   { id: "I06", slug: "i06", title: "値の交換", level: "I", chapterId: "I-01", prerequisiteIds: [], objective: "一時変数の役割を理解", visualizer: "配列", estimatedMinutes: 10, extension: false, status: "draft" },

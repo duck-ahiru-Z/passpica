@@ -40,10 +40,14 @@ export default function InformationProgrammingPage() {
 
         <section className="border border-slate-300 bg-white p-4 sm:p-5">
           <h2 className="font-bold text-slate-900">実験室・演習</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-700">既存の擬似言語エディタでは、試作問題・2026年本試験・追試験の学習用コードを選んで実行できます。</p>
+          <p className="mt-2 text-sm leading-6 text-slate-700">既存の擬似言語エディタでは、試作問題・2026年度本試験・追試験をもとにしたコードを実行できます。追試験第3問の193件のうち公式冊子で省略された中間データは、エディタ内で明示した学習用の例データです。</p>
           <Link href="/learn/information/pseudo-lang" className="mt-3 inline-flex min-h-11 items-center rounded border border-blue-800 px-4 py-2 font-bold text-blue-800 hover:bg-blue-50">擬似言語エディタを開く →</Link>
+          <p className="mt-3 text-sm leading-6"><a href="https://www.dnc.ac.jp/kyotsu/kakomondai/r8/r8_tuisaishiken_mondai.html" target="_blank" rel="noreferrer" className="text-blue-800 underline">大学入試センター：令和8年度追・再試験の問題 ↗</a></p>
         </section>
-        <p className="text-xs leading-5 text-slate-600">この教材は独自の学習用説明・例題です。実際の試験問題と表記が異なる場合は、問題冊子の指示に従ってください。</p>
+        <section aria-label="公式の参考資料" className="border-t border-slate-300 pt-4 text-sm leading-6 text-slate-700">
+          <p>公式資料：<a href="https://www.dnc.ac.jp/kyotsu/faq.html" target="_blank" rel="noreferrer" className="text-blue-800 underline">大学入試センターQ&amp;A</a> ／ <a href="https://www.dnc.ac.jp/albums/abm.php?d=744&amp;f=abm00003141.pdf&amp;n=6-1_%E6%A6%82%E8%A6%81%E3%80%8C%E6%83%85%E5%A0%B1%E3%80%8D.pdf" target="_blank" rel="noreferrer" className="text-blue-800 underline">共通テスト用プログラム表記の例示（PDF）</a></p>
+          <p className="mt-2 text-xs text-slate-600">例題・確認問題・解説は独自作成です。エディタで動かすため制御ブロックなどの表示は一部異なります。実際の問題では冊子の指示と添字の起点を優先してください。</p>
+        </section>
       </div>
     </main>
   );
