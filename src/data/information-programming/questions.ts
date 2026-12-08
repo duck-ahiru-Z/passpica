@@ -103,6 +103,12 @@ export const lessonQuestions: LessonQuestion[] = [
   { id: 'I08-Q1', lessonId: 'I08', prompt: '探索で「見つかったか」を記録する変数を何と呼ぶことがありますか。', options: ['フラグ', '添字', '戻り値だけ'], answerIndex: 0, explanation: '状態を真偽値で持つ変数をフラグと呼びます。' },
   { id: 'I08-Q2', lessonId: 'I08', prompt: '未発見を表すflagの初期値はどれですか。', options: ['false', 'true', '要素数'], answerIndex: 0, explanation: '探索前はまだ見つかっていないのでfalseです。' },
   { id: 'I08-Q3', lessonId: 'I08', prompt: '探索ループのたびにflagをfalseへ戻すと何が起きますか。', options: ['見つけた状態が消えることがある', '配列が必ず整列する', 'ループが一回で終わる'], answerIndex: 0, explanation: '後の反復でfalseに戻るため、発見状態を維持できません。初期化はループの前に置きます。' },
+  { id: 'I17-Q1', lessonId: 'I17', prompt: '線形探索が使える配列の条件はどれですか。', options: ['整列していなくてもよい', '必ず昇順', '必ず重複なし'], answerIndex: 0, explanation: '先頭から順に調べるので、値の順序は問いません。' },
+  { id: 'I17-Q2', lessonId: 'I17', prompt: 'この例で一致した最後の位置を得る理由はどれですか。', options: ['一致後も走査を続けて位置を更新する', '最初に一致した時点で止まる', '位置を初期化しない'], answerIndex: 0, explanation: '最後まで調べ、一致するたびに位置を書き換えます。' },
+  { id: 'I17-Q3', lessonId: 'I17', prompt: 'found_indexが最後まで-1のとき表す状態はどれですか。', options: ['検索値が見つからない', '先頭で見つかった', '配列が整列済み'], answerIndex: 0, explanation: '有効な添字へ一度も更新されなかったため未発見です。' },
+  { id: 'I18-Q1', lessonId: 'I18', prompt: '二分探索を始める前に必要な配列の条件はどれですか。', options: ['昇順など決めた順に整列済み', '全要素が異なる', '要素数が偶数'], answerIndex: 0, explanation: '大小比較で片側を除くため、配列が同じ順序に整列されている必要があります。' },
+  { id: 'I18-Q2', lessonId: 'I18', prompt: '検索値が中央より大きいとき、昇順配列で残す側はどれですか。', options: ['中央より右', '中央より左', '全範囲'], answerIndex: 0, explanation: '中央以下の値は候補から外せるため、右側へ絞ります。' },
+  { id: 'I18-Q3', lessonId: 'I18', prompt: 'leftがrightを越えたとき表す状態はどれですか。', options: ['候補範囲が空になった', '中央が未計算', '配列が自動で整列した'], answerIndex: 0, explanation: '範囲内に調べる要素が残っていないので未発見です。' },
 ];
 
 export function getLessonQuestions(lessonId: string) {

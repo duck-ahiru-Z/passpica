@@ -115,6 +115,9 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
   }, [advance, isPlaying, speed]);
 
   const lineCount = Math.max(1, code.split('\n').length);
+  const arrayVariables = currentFrame
+    ? Object.entries(currentFrame.variables).filter((entry): entry is [string, unknown[]] => Array.isArray(entry[1]))
+    : [];
 
   return (
     <section aria-labelledby="example-heading" className="space-y-4 rounded-xl border border-slate-300 bg-white p-4 sm:p-5">
@@ -165,6 +168,7 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
           ) : <p className="mt-2 text-sm text-slate-600">変数はまだありません。</p>}
         </section>
       </div>
+      {arrayVariables.length > 0 && <section aria-label="配列の値" className="rounded border border-slate-300 bg-slate-50 p-3"><h3 className="font-bold text-slate-900">配列</h3><div className="mt-3 space-y-3">{arrayVariables.map(([name, values]) => <div key={name}><p className="font-mono text-sm font-semibold">{name}</p><ol className="mt-1 flex max-w-full gap-1 overflow-x-auto pb-1">{values.map((value, index) => <li key={index} className="min-w-16 rounded border border-slate-400 bg-white text-center"><span className="block border-b border-slate-300 bg-slate-100 px-2 py-1 text-xs text-slate-700">添字 {index + indexBase}</span><span className="block px-3 py-2 font-mono text-sm font-bold text-slate-900">{displayValue(value)}</span></li>)}</ol></div>)}</div></section>}
       <section aria-label="実行結果" className="rounded border border-slate-300 bg-slate-50 p-3">
         <h3 className="font-bold text-slate-900">表示結果</h3>
         {output.length ? <ol aria-live="polite" className="mt-2 space-y-1 font-mono text-sm">{output.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol> : <p className="mt-2 text-sm text-slate-600">表示結果はまだありません。</p>}
