@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:pseudo-lang": "node --experimental-strip-types scripts/verify-pseudo-lang-runner.mjs",
+    "test:information-programming": "node --experimental-strip-types scripts/verify-information-programming.mjs",
     "test:random": "node --experimental-strip-types scripts/verify-balanced-random.mjs",
     "test:symmetric-polynomial": "node --experimental-strip-types scripts/verify-symmetric-polynomial.mjs",
     "test:completing-square": "node --experimental-strip-types scripts/verify-completing-square.mjs",

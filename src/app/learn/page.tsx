@@ -11,7 +11,7 @@ interface LearningContent {
   title: string;
   description: string;
   difficulty: '基礎' | '標準' | '応用';
-  type: 'ビジュアル図解' | '実験シミュレータ' | '製法フロー' | '系統分析' | '無限計算ドリル';
+  type: 'ビジュアル図解' | '実験シミュレータ' | '製法フロー' | '系統分析' | '無限計算ドリル' | 'プログラミング講座';
   link: string;
   practiceLink?: string;
 }
@@ -514,6 +514,17 @@ const CONTENTS: LearningContent[] = [
     practiceLink: '/learn/physics/ac-circuit-drill'
   },
   // 情報
+  {
+    slug: 'information-programming',
+    subject: 'information',
+    subjectJp: '情報I',
+    field: 'プログラミング講座',
+    title: '共通テスト情報Ⅰ プログラミング講座',
+    description: '初級・中級・上級に分けて、問題文の読解から擬似言語のトレースまで段階的に学びます。',
+    difficulty: '基礎',
+    type: 'プログラミング講座',
+    link: '/learn/information/programming'
+  },
   {
     slug: 'pseudo-lang',
     subject: 'information',
