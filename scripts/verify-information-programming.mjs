@@ -1,0 +1,74 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import ts from 'typescript';
+
+const require = createRequire(import.meta.url);
+require.extensions['.ts'] = (module, filename) => {
+  const source = readFileSync(filename, 'utf8');
+  module._compile(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, filename);
+};
+
+const { courseLessons } = require('../src/data/information-programming/course.ts');
+const { lessonContents } = require('../src/data/information-programming/lesson-content.ts');
+const { lessonQuestions } = require('../src/data/information-programming/questions.ts');
+const { createPseudoLangRunner } = require('../src/lib/pseudoLangRunner.ts');
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+assert(courseLessons.length === 83, `Expected 83 catalog lessons, found ${courseLessons.length}.`);
+assert(['B', 'I', 'A'].every((level) => courseLessons.filter((lesson) => lesson.level === level).length === ({ B: 28, I: 28, A: 27 })[level]), 'Lesson counts must match the curriculum by level.');
+assert(new Set(courseLessons.map((lesson) => lesson.id)).size === courseLessons.length, 'Lesson IDs must be unique.');
+assert(new Set(courseLessons.map((lesson) => lesson.slug)).size === courseLessons.length, 'Lesson slugs must be unique.');
+const lessonById = new Map(courseLessons.map((lesson) => [lesson.id, lesson]));
+for (const lesson of courseLessons) {
+  assert(lesson.chapterId.startsWith(`${lesson.level}-`), `${lesson.id} has a chapter from another level.`);
+  assert(lesson.objective.trim() && lesson.title.trim() && lesson.visualizer.trim(), `${lesson.id} has missing curriculum metadata.`);
+  assert(Number.isInteger(lesson.estimatedMinutes) && lesson.estimatedMinutes > 0, `${lesson.id} has invalid reading time.`);
+  assert(typeof lesson.extension === 'boolean', `${lesson.id} has no extension classification.`);
+  assert(new Set(lesson.prerequisiteIds).size === lesson.prerequisiteIds.length, `${lesson.id} repeats a prerequisite.`);
+  for (const prerequisiteId of lesson.prerequisiteIds) {
+    assert(prerequisiteId !== lesson.id && lessonById.has(prerequisiteId), `${lesson.id} has an invalid prerequisite ${prerequisiteId}.`);
+  }
+}
+const visiting = new Set();
+const visited = new Set();
+function visitPrerequisites(id) {
+  if (visiting.has(id)) throw new Error(`Prerequisite cycle includes ${id}.`);
+  if (visited.has(id)) return;
+  visiting.add(id);
+  for (const prerequisiteId of lessonById.get(id).prerequisiteIds) visitPrerequisites(prerequisiteId);
+  visiting.delete(id);
+  visited.add(id);
+}
+for (const lesson of courseLessons) visitPrerequisites(lesson.id);
+assert(new Set(lessonQuestions.map((question) => question.id)).size === lessonQuestions.length, 'Question IDs must be unique.');
+assert(new Set(lessonContents.map((content) => content.exampleId)).size === lessonContents.length, 'Example IDs must be unique.');
+
+const reviewable = courseLessons.filter((lesson) => lesson.status === 'reviewed' || lesson.status === 'published');
+for (const lesson of reviewable) {
+  const content = lessonContents.find((item) => item.lessonId === lesson.id);
+  assert(content?.sections.length, `${lesson.id} is marked reviewed without lesson text.`);
+  assert(content.exampleId && content.example.code.trim(), `${lesson.id} is missing a named runnable example.`);
+  assert(content.example.code.trim().length > 0, `${lesson.id} has an empty example.`);
+  const questions = lessonQuestions.filter((question) => question.lessonId === lesson.id);
+  assert(questions.length === 3, `${lesson.id} needs three checked questions.`);
+  for (const question of questions) {
+    assert(question.options.length >= 2 && question.answerIndex >= 0 && question.answerIndex < question.options.length, `${question.id} has an invalid answer.`);
+    assert(question.explanation.trim().length > 0, `${question.id} has no explanation.`);
+  }
+  const output = [];
+  const generator = createPseudoLangRunner(content.example.code, content.example.input, content.example.indexBase === 1, { current: output });
+  let execution = generator.next();
+  let steps = 0;
+  while (!execution.done) {
+    assert(Number.isInteger(execution.value.line) && execution.value.line >= 0 && execution.value.line < content.example.code.split('\n').length, `${lesson.id} emitted an invalid zero-based source line.`);
+    if (++steps > 10000) throw new Error(`${lesson.id} exceeded the verification step cap.`);
+    execution = generator.next();
+  }
+  assert(JSON.stringify(output) === JSON.stringify(content.example.expectedOutput), `${lesson.id} expected ${JSON.stringify(content.example.expectedOutput)} but produced ${JSON.stringify(output)}.`);
+}
+
+const publishedCount = reviewable.filter((lesson) => lesson.status === 'published').length;
+console.log(`Verified ${courseLessons.length} curriculum records, ${publishedCount} published lesson(s), executable examples, and their questions.`);

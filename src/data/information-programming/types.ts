@@ -1,0 +1,40 @@
+export type CourseLevel = 'B' | 'I' | 'A';
+export type PublicationStatus = 'draft' | 'reviewed' | 'published';
+
+export type CourseLesson = {
+  id: string;
+  slug: string;
+  title: string;
+  level: CourseLevel;
+  chapterId: string;
+  prerequisiteIds: string[];
+  objective: string;
+  visualizer: string;
+  estimatedMinutes: number;
+  extension: boolean;
+  status: PublicationStatus;
+};
+
+export type LessonSection = { heading: string; paragraphs: string[] };
+export type LessonExample = {
+  code: string;
+  input: string;
+  expectedOutput: string[];
+  predictPrompt: string;
+  tryPrompt: string;
+  indexBase: 0 | 1;
+};
+export type PublishedLessonContent = {
+  lessonId: string;
+  exampleId: string;
+  sections: LessonSection[];
+  example: LessonExample;
+};
+export type LessonQuestion = {
+  id: string;
+  lessonId: string;
+  prompt: string;
+  options: string[];
+  answerIndex: number;
+  explanation: string;
+};
