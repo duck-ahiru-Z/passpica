@@ -296,6 +296,30 @@ export const lessonContents: PublishedLessonContent[] = [
     ],
     example: { code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nflag = false\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 7 ならば:\n｜  ｜  flag = true\n｜  ｜  found_index = i\nもし flag ならば:\n｜  表示する(found_index)\nそうでなければ:\n｜  表示する("未発見")', input: '', expectedOutput: ['3'], predictPrompt: '重複する7を全て調べた後、flagとfound_indexに残る値を予測しましょう。', tryPrompt: '一致する値がない配列に変え、flagの初期値と未発見時の出力を確認します。', indexBase: 0 },
   },
+  {
+    lessonId: 'I17', exampleId: 'I17-EX1',
+    sections: [
+      { heading: '先頭から順番に一致を調べる', paragraphs: ['線形探索は、配列の先頭から一つずつ検索値と比べる方法です。配列が整列していなくても使えます。', 'この例は検索値と一致する最後の位置を保存します。最初の一致を返す問題なら、未発見の間だけ位置を記録するなど仕様に合わせます。'] },
+      { heading: '未発見と添字を分けて扱う', paragraphs: ['found_indexを-1で初期化し、最後まで-1なら未発見と判断します。配列の値が負数でも誤解しにくいよう、要素の値ではなく位置を記録しています。'] },
+    ],
+    example: { code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 7 ならば:\n｜  ｜  found_index = i\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['3'], predictPrompt: '一致を見つけても探索を続けるため、最後に残る位置を予測しましょう。', tryPrompt: '検索値を配列にない値、先頭だけにある値へ変えて結果を確かめます。', indexBase: 0,
+      testCases: [{ code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 9 ならば:\n｜  ｜  found_index = i\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['未発見'], indexBase: 0 }],
+    },
+  },
+  {
+    lessonId: 'I18', exampleId: 'I18-EX1',
+    sections: [
+      { heading: '整列済み配列の中央を調べる', paragraphs: ['二分探索は、昇順に整列済みの配列で中央の値を調べ、候補範囲を半分に絞る方法です。未整列の配列には使えません。', '中央値が検索値より小さければ左側を除き、大きければ右側を除きます。等しいときは位置を記録して探索を終えられます。'] },
+      { heading: '候補範囲を狭めていく', paragraphs: ['leftとrightは候補の両端です。中央を調べるごとに、中央を含まない側へ端を移します。leftがrightを越えたら候補はなく、未発見です。'] },
+      { heading: '計算量の比較', paragraphs: ['線形探索は最大で全要素を調べます。二分探索は一度の比較で候補を半分にできますが、その速さは整列済みという前提に依存します。'] },
+    ],
+    example: { code: 'values[0] = 2\nvalues[1] = 5\nvalues[2] = 8\nvalues[3] = 12\nvalues[4] = 16\nvalues[5] = 23\nvalues[6] = 38\nsearch_value = 16\nleft = 0\nright = 要素数(values) - 1\nfound_index = -1\nleft <= right の間繰り返す:\n｜  mid = (left + right) ÷ 2\n｜  もし values[mid] == search_value ならば:\n｜  ｜  found_index = mid\n｜  ｜  left = right + 1\n｜  そうでなくもし values[mid] < search_value ならば:\n｜  ｜  left = mid + 1\n｜  そうでなければ:\n｜  ｜  right = mid - 1\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['4'], predictPrompt: '中央の添字と、比較ごとに残る範囲を追って検索値の位置を予測しましょう。', tryPrompt: '先頭・末尾・範囲外の値で実行し、未発見時に候補範囲がどう空になるか確認します。', indexBase: 0,
+      testCases: [
+        { code: 'values[0] = 2\nvalues[1] = 5\nvalues[2] = 8\nvalues[3] = 12\nvalues[4] = 16\nvalues[5] = 23\nvalues[6] = 38\nsearch_value = 2\nleft = 0\nright = 要素数(values) - 1\nfound_index = -1\nleft <= right の間繰り返す:\n｜  mid = (left + right) ÷ 2\n｜  もし values[mid] == search_value ならば:\n｜  ｜  found_index = mid\n｜  ｜  left = right + 1\n｜  そうでなくもし values[mid] < search_value ならば:\n｜  ｜  left = mid + 1\n｜  そうでなければ:\n｜  ｜  right = mid - 1\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['0'], indexBase: 0 },
+        { code: 'values[0] = 2\nvalues[1] = 5\nvalues[2] = 8\nvalues[3] = 12\nvalues[4] = 16\nvalues[5] = 23\nvalues[6] = 38\nsearch_value = 39\nleft = 0\nright = 要素数(values) - 1\nfound_index = -1\nleft <= right の間繰り返す:\n｜  mid = (left + right) ÷ 2\n｜  もし values[mid] == search_value ならば:\n｜  ｜  found_index = mid\n｜  ｜  left = right + 1\n｜  そうでなくもし values[mid] < search_value ならば:\n｜  ｜  left = mid + 1\n｜  そうでなければ:\n｜  ｜  right = mid - 1\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['未発見'], indexBase: 0 },
+      ],
+    },
+  },
 ];
 
 export function getLessonContent(lessonId: string) {
