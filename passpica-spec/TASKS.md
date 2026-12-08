@@ -38,3 +38,17 @@ P0：既存エディタ回帰、3コースとレベル別文体、教材/問題�
 
 ## 各作業後の記録
 日付、タスクID、変更ファイル、実装内容、実行した検査と結果、未検証・不具合、次のタスクを記載。失敗したコマンドも隠さない。教材はID単位で draft / reviewed / published を追跡。目標83講、確認問題249問、章末12章×4～6問、総合10題×4～6小問。数は目標であり、品質確認済みの件数を別に報告する。
+
+## 実施ログ
+
+### 2026-12-09 — T01 既存構造・文法・ライセンス・テスト調査
+- 変更ファイル: `AGENTS.md`、`passpica-spec/README.md`、`OVERVIEW.md`、`CURRICULUM.md`、`CONTENT_GUIDELINES.md`、`ARCHITECTURE.md`、`VISUALIZATION.md`、`DESIGN.md`、`TESTING.md`、`TASKS.md`（仕様を配置・開始指示を追加。commit `3647954`）。
+- 既存構造: Next.js App Router 16.2.4。学習ポータルは `src/app/learn/page.tsx`、情報I教材は `src/app/learn/information/`、擬似言語プリセットは `src/data/pseudo-lang/`、専用検査は `scripts/verify-pseudo-lang-runner.mjs`。入口カード定義を追加すればポータルに載せられる。
+- 実行器: 既存 `/learn/information/pseudo-lang` のクライアントページ内に `createRunner` があり、ジェネレーターが実行行と変数取得関数を返す。配列起点、入力・出力、制限、エラー等もこのページ内で扱う。専用検査はページから実行器を抽出して14プリセットと境界動作を実行する。別実行器は作らず、このコードを共通モジュールへ最小限切り出して既存画面からも共有する方向。
+- UI: 既存ポータルは分野・難易度による教材カード一覧、教材と実験ツールが同じ一覧にある。既存エディタはretro系の枠・ボタンとSlate/Blue系配色。新講座も現サイト部品・余白を踏襲する。
+- ルート: `/learn/information/pseudo-lang` は維持。仕様候補の `/learn/information/programming` を新入口にし、講座slugの動的ルートを検討。Next 16のローカル文書 `01-app/01-getting-started/03-layouts-and-pages.md` と `03-api-reference/03-file-conventions/dynamic-routes.md` を確認（`params` はPromise）。
+- 文法・内容根拠: 大学入試センターの令和9年度Q&Aは共通テスト独自のプログラム表記を使うと説明。独自教材を作成し、公式問題冊子・図版・解説の転載は避け、公式ページへリンクする。公式Q&A: https://www.dnc.ac.jp/kyotsu/faq.html 。試作問題・過去問は公式配布元の公開情報に照らし、実際の表記と当ランタイムの差を明記する。
+- 配備・費用: リポジトリREADMEにVercelの設定説明、`.gitignore` に`.vercel`がある。新しい有料依存・外部実行サービスは不要。公開デプロイは仕様どおり行わない。
+- 検査: `npm run test:pseudo-lang` 成功（14プリセット＋実行器エッジ検査）。対象ESLint成功。`npx tsc --noEmit` は実行したが、このログ時点で長時間出力がなく終了コード未取得のため未確認。
+- 未確認: 本番設定と現行公開内容との同期、ライセンスの一元方針（明示的なコードライセンス文書は見つからず）、ブラウザでの現行エディタ視覚回帰、型検査完了。公式表記は教材個別にレビューする。
+- 次: T02で回帰基準を記録・補強し、T03で型付き教材・問題データ、slug検査、入口と教材ルートの基盤を追加。
