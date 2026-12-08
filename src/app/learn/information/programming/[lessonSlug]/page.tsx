@@ -27,17 +27,17 @@ export default async function ProgrammingLessonPage({ params }: { params: Promis
   const levelName = lesson.level === 'B' ? '初級' : lesson.level === 'I' ? '中級' : '上級';
 
   return (
-    <main className="min-h-screen bg-[#f4f7fb] px-4 py-8 text-slate-800 sm:px-8">
-      <article className="mx-auto max-w-4xl space-y-6">
-        <nav aria-label="パンくずリスト" className="flex flex-wrap gap-2 text-sm text-blue-800"><Link href="/learn">学習室</Link><span aria-hidden="true">/</span><Link href="/learn/information/programming">情報I プログラミング</Link><span aria-hidden="true">/</span><span className="text-slate-700">{lesson.id}</span></nav>
-        <header className="border-b-2 border-blue-800 bg-white px-5 py-6 sm:px-7">
-          <p className="text-sm font-bold text-blue-800">{levelName}・{lesson.id}</p>
-          <h1 className="mt-2 text-2xl font-black sm:text-3xl">{lesson.title}</h1>
-          <p className="mt-3 leading-7 text-slate-700">この講の目標：{lesson.objective}。</p>
-          <p className="mt-2 text-sm text-slate-600">目安 {lesson.estimatedMinutes} 分</p>
+    <main className="max-w-6xl mx-auto px-4 py-8 space-y-6 text-slate-800 font-sans">
+      <article className="space-y-5">
+        <nav aria-label="パンくずリスト" className="text-xs text-slate-600"><Link href="/">トップ</Link> &gt; <Link href="/learn">学習室</Link> &gt; <Link href="/learn/information/programming">情報I プログラミング</Link> &gt; {lesson.id}</nav>
+        <header className="border-b border-gray-300 pb-3">
+          <p className="text-xs font-semibold text-slate-600">{levelName}・{lesson.id}</p>
+          <h1 className="my-2 text-xl font-bold sm:text-2xl">{lesson.title}</h1>
+          <p className="text-sm leading-6 text-slate-700">この講の目標：{lesson.objective}。</p>
+          <p className="mt-2 text-xs text-slate-600">目安 {lesson.estimatedMinutes} 分</p>
           {prerequisites.length > 0 && <p className="mt-2 text-sm text-slate-700">前提：{prerequisites.map((item) => <span key={item!.id} className="mr-3"><Link className="text-blue-800 underline" href={`/learn/information/programming/${item!.slug}`}>{item!.id} {item!.title}</Link></span>)}</p>}
         </header>
-        <div className="space-y-5 bg-white p-5 sm:p-7">
+        <div className="space-y-6">
           {content.sections.map((section) => <section key={section.heading} className="space-y-2"><h2 className="text-lg font-bold text-slate-900">{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph} className="leading-7 text-slate-800">{paragraph}</p>)}</section>)}
           <LessonWorkbench example={content.example} />
           <LessonCheck questions={getLessonQuestions(lesson.id)} />
@@ -48,9 +48,9 @@ export default async function ProgrammingLessonPage({ params }: { params: Promis
           </section>
         </div>
         <nav aria-label="講座の移動" className="flex flex-wrap justify-between gap-3">
-          {previous ? <Link href={`/learn/information/programming/${previous.slug}`} className="min-h-11 rounded border border-slate-400 bg-white px-4 py-2 font-semibold text-blue-800 underline">← {previous.id} {previous.title}</Link> : <span />}
-          <Link href="/learn/information/programming" className="min-h-11 rounded border border-slate-400 bg-white px-4 py-2 font-semibold text-blue-800 underline">講座一覧</Link>
-          {next ? <Link href={`/learn/information/programming/${next.slug}`} className="min-h-11 rounded border border-slate-400 bg-white px-4 py-2 font-semibold text-blue-800 underline">{next.id} {next.title} →</Link> : <span />}
+          {previous ? <Link href={`/learn/information/programming/${previous.slug}`} className="retro-btn-classic">← {previous.id} {previous.title}</Link> : <span />}
+          <Link href="/learn/information/programming" className="retro-btn-classic">講座一覧</Link>
+          {next ? <Link href={`/learn/information/programming/${next.slug}`} className="retro-btn-classic">{next.id} {next.title} →</Link> : <span />}
         </nav>
       </article>
     </main>

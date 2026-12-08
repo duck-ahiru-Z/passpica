@@ -13,12 +13,36 @@ const { lessonContents } = require('../src/data/information-programming/lesson-c
 const { lessonQuestions } = require('../src/data/information-programming/questions.ts');
 const { chapterQuestions, chapterEndLessonIds } = require('../src/data/information-programming/chapter-questions.ts');
 const { createPseudoLangRunner } = require('../src/lib/pseudoLangRunner.ts');
+const { comprehensiveProblems } = require('../src/data/information-programming/comprehensive.ts');
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
 assert(courseLessons.length === 83, `Expected 83 catalog lessons, found ${courseLessons.length}.`);
+assert(comprehensiveProblems.length === 10, `Expected 10 comprehensive problems, found ${comprehensiveProblems.length}.`);
+const problemIds = new Set();
+for (const problem of comprehensiveProblems) {
+  assert(!problemIds.has(problem.id), `Duplicate comprehensive problem ${problem.id}.`);
+  problemIds.add(problem.id);
+  assert(problem.questions.length >= 4 && problem.questions.length <= 6, `${problem.id} must have 4–6 questions.`);
+  const output = [];
+  const runner = createPseudoLangRunner(problem.example.code, problem.example.input, problem.example.indexBase === 1, { current: output });
+  let frame = runner.next();
+  let steps = 0;
+  while (!frame.done) {
+    if (++steps > 10000) throw new Error(`${problem.id} exceeded the step cap.`);
+    frame = runner.next();
+  }
+  assert(JSON.stringify(output) === JSON.stringify(problem.example.expectedOutput), `${problem.id} example output mismatch: ${JSON.stringify(output)}.`);
+  const questionIds = new Set();
+  for (const question of problem.questions) {
+    assert(!questionIds.has(question.id), `Duplicate question ${question.id} in ${problem.id}.`);
+    questionIds.add(question.id);
+    assert(question.options.length >= 2 && question.answerIndex >= 0 && question.answerIndex < question.options.length, `${question.id} has an invalid answer.`);
+    assert(question.explanation.trim().length > 0, `${question.id} has no rationale.`);
+  }
+}
 assert(['B', 'I', 'A'].every((level) => courseLessons.filter((lesson) => lesson.level === level).length === ({ B: 28, I: 28, A: 27 })[level]), 'Lesson counts must match the curriculum by level.');
 assert(new Set(courseLessons.map((lesson) => lesson.id)).size === courseLessons.length, 'Lesson IDs must be unique.');
 assert(new Set(courseLessons.map((lesson) => lesson.slug)).size === courseLessons.length, 'Lesson slugs must be unique.');
