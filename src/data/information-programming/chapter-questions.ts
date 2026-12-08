@@ -1,6 +1,27 @@
 import type { AssessmentQuestion } from './types';
 
 export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
+  'A-03': [
+    { id: 'A-03-CQ1', prompt: '二条件がともに必要な乱数試行の判定はどれですか。', options: ['AかつB', 'AまたはB', 'Aだけ'], answerIndex: 0, explanation: '二つの判定が両方成立したとき成功です。' },
+    { id: 'A-03-CQ2', prompt: 'モンテカルロ推定値が試行ごとに変わる主な理由はどれですか。', options: ['乱数標本が異なる', '円の面積が変わる', '計算式が毎回違う'], answerIndex: 0, explanation: '有限回の乱数サンプルが実行ごとに異なります。' },
+    { id: 'A-03-CQ3', prompt: '単一窓口の次の開始時刻に必要な情報はどれですか。', options: ['到着時刻と現在の終了時刻', '点数と順位', '乱数の最大値'], answerIndex: 0, explanation: '到着と窓口が空く時刻の両方が必要です。' },
+    { id: 'A-03-CQ4', prompt: '限られた資源の配分で先に明確にすべきものはどれですか。', options: ['容量と優先ルール', '画面の配色', '変数名の順番'], answerIndex: 0, explanation: '制約と優先規則が割当結果を決めます。' },
+    { id: 'A-03-CQ5', prompt: '状態遷移を追うとき次の処理へ渡すものはどれですか。', options: ['更新後の状態', '初期値だけ', 'コメント行数'], answerIndex: 0, explanation: '処理後の状態が後続イベントの入力になります。' },
+  ],
+  'A-02': [
+    { id: 'A-02-CQ1', prompt: '全探索で異なる位置の組を一度ずつ調べる条件はどれですか。', options: ['jをi+1から始める', 'jを常に0にする', 'iとjを同じ値にする'], answerIndex: 0, explanation: '同一要素と逆順の重複を避けられます。' },
+    { id: 'A-02-CQ2', prompt: '競技順位で同点者の次の順位が飛ぶ理由はどれですか。', options: ['自分より高い人数で順位を決める', '同点者数を順位へ足す', '添字を飛ばす'], answerIndex: 0, explanation: '順位は高い値の個数+1で決まります。' },
+    { id: 'A-02-CQ3', prompt: '最初の一致で早期終了できるのはどの要求ですか。', options: ['最初の一致位置を返す', '最後の一致位置を返す', '一致数を数える'], answerIndex: 0, explanation: '他の一致を調べる必要がない場合だけ止められます。' },
+    { id: 'A-02-CQ4', prompt: 'nが2倍になったときO(n²)の処理量の目安はどれですか。', options: ['約4倍', '約2倍', '約8倍'], answerIndex: 0, explanation: 'n²では入力を倍にすると二乗で約4倍です。' },
+    { id: 'A-02-CQ5', prompt: '貪欲法の常時最適という主張を否定する方法はどれですか。', options: ['反例を一つ示す', '成功例を一つ示す', '処理時間を測らない'], answerIndex: 0, explanation: '普遍的な主張は一つの反例で否定できます。' },
+  ],
+  'A-01': [
+    { id: 'A-01-CQ1', prompt: '外側範囲によって内側の回数が変わるとき、総実行数を求めるにはどれですか。', options: ['外側の各回で内側の回数を合計', '最大回数を外側回数に掛ける', '最終カウンタだけ見る'], answerIndex: 0, explanation: '内側の範囲を各外側回で確認します。' },
+    { id: 'A-01-CQ2', prompt: '60以上80未満に含まれる最大の整数はどれですか。', options: ['79', '80', '60'], answerIndex: 0, explanation: '80は含まれず、その直前の整数79が最大です。' },
+    { id: 'A-01-CQ3', prompt: '状態管理で更新順を明示する理由はどれですか。', options: ['次の状態の値が順序に依存するため', '変数名が変わるため', '出力を減らすため'], answerIndex: 0, explanation: '各処理の結果が次の処理の入力状態になります。' },
+    { id: 'A-01-CQ4', prompt: '空範囲のループと最大値探索で異なる点はどれですか。', options: ['最大値は空の場合の結果を別に決める必要がある', 'どちらも必ず0を返す', 'ループ本体は必ず一度動く'], answerIndex: 0, explanation: '最大値は比較候補がないため、空入力時の仕様が必要です。' },
+    { id: 'A-01-CQ5', prompt: '整数除算の丸め規則を決めるものはどれですか。', options: ['実行環境または問題文の仕様', '数値の見た目', '変数の名前'], answerIndex: 0, explanation: '記号と問題で定められた丸め方を確認します。' },
+  ],
   'I-02': [
     { id: 'I-02-CQ1', prompt: '関数が返す値を何と呼びますか。', options: ['戻り値', '引数', '添字'], answerIndex: 0, explanation: '関数の処理後に呼び出し元へ返る値です。' },
     { id: 'I-02-CQ2', prompt: '同じ添字で対応する複数の配列を更新するときはどれが必要ですか。', options: ['関連配列を同じ位置で更新', '一方だけ並べ替え', '片方の要素数を0にする'], answerIndex: 0, explanation: '添字で結んだ値の関係を維持します。' },
@@ -56,6 +77,9 @@ export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
 };
 
 export const chapterEndLessonIds: Record<string, string> = {
+  'A-03': 'A19',
+  'A-02': 'A13',
+  'A-01': 'A06',
   'I-02': 'I16',
   'I-04': 'I28',
   'I-03': 'I24',
