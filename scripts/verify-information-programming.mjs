@@ -11,6 +11,7 @@ require.extensions['.ts'] = (module, filename) => {
 const { courseLessons } = require('../src/data/information-programming/course.ts');
 const { lessonContents } = require('../src/data/information-programming/lesson-content.ts');
 const { lessonQuestions } = require('../src/data/information-programming/questions.ts');
+const { chapterQuestions, chapterEndLessonIds } = require('../src/data/information-programming/chapter-questions.ts');
 const { createPseudoLangRunner } = require('../src/lib/pseudoLangRunner.ts');
 
 function assert(condition, message) {
@@ -44,6 +45,15 @@ function visitPrerequisites(id) {
 }
 for (const lesson of courseLessons) visitPrerequisites(lesson.id);
 assert(new Set(lessonQuestions.map((question) => question.id)).size === lessonQuestions.length, 'Question IDs must be unique.');
+for (const [chapterId, questions] of Object.entries(chapterQuestions)) {
+  assert(questions.length >= 4 && questions.length <= 6, chapterId + ' needs four to six chapter-check questions.');
+  assert(lessonById.has(chapterEndLessonIds[chapterId]), chapterId + ' has no chapter end.');
+  assert(lessonById.get(chapterEndLessonIds[chapterId]).chapterId === chapterId, chapterId + ' points to a lesson from another chapter.');
+  for (const question of questions) {
+    assert(question.options.length >= 2 && question.answerIndex >= 0 && question.answerIndex < question.options.length, question.id + ' has an invalid answer.');
+    assert(question.explanation.trim().length > 0, question.id + ' has no explanation.');
+  }
+}
 assert(new Set(lessonContents.map((content) => content.exampleId)).size === lessonContents.length, 'Example IDs must be unique.');
 
 const reviewable = courseLessons.filter((lesson) => lesson.status === 'reviewed' || lesson.status === 'published');
