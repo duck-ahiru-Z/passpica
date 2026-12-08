@@ -10,14 +10,14 @@ const levels = [
 export default function InformationProgrammingPage() {
   const publishedCount = courseLessons.filter((lesson) => lesson.status === 'published').length;
   return (
-    <main className="min-h-screen bg-[#f4f7fb] px-4 py-8 text-slate-800 sm:px-8">
-      <div className="mx-auto max-w-4xl space-y-6">
-        <Link href="/learn" className="text-sm font-semibold text-blue-700 underline">← 学習室ポータルへ</Link>
-        <header className="border-b-2 border-blue-800 bg-white px-5 py-6 sm:px-7">
-          <p className="text-sm font-bold text-blue-800">情報I・プログラミング</p>
-          <h1 className="mt-2 text-2xl font-black sm:text-3xl">共通テスト情報Ⅰのプログラミング講座</h1>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-700">問題文の条件を読み、プログラムの動きを追い、答えの根拠を説明する練習をします。初級から上級まで、説明の量と問題の複雑さを段階的に変えています。</p>
-          <p className="mt-3 text-sm text-slate-600">教材の公開状況：{publishedCount} / {courseLessons.length} 講を内容確認済みとして公開中</p>
+    <main className="max-w-6xl mx-auto px-4 py-8 space-y-6 text-slate-800 font-sans">
+      <div className="space-y-5">
+        <nav aria-label="パンくずリスト" className="text-xs text-slate-600"><Link href="/">トップ</Link> &gt; <Link href="/learn">学習室</Link> &gt; 情報I</nav>
+        <header className="border-b border-gray-300 pb-3">
+          <p className="text-xs font-semibold text-slate-600">情報I・プログラミング</p>
+          <h1 className="text-xl font-bold my-2 sm:text-2xl">共通テスト情報Ⅰのプログラミング講座</h1>
+          <p className="max-w-4xl text-sm leading-6 text-slate-700">問題文の条件を読み、プログラムの動きと答えの根拠を確かめます。初級から上級へ、説明と問題を段階的に深めます。</p>
+          <p className="mt-2 text-xs text-slate-600">公開中 {publishedCount} / {courseLessons.length} 講</p>
         </header>
 
         <section aria-labelledby="levels-heading" className="space-y-3">
@@ -26,22 +26,28 @@ export default function InformationProgrammingPage() {
             const lessons = courseLessons.filter((lesson) => lesson.level === level.id && lesson.status === 'published');
             const total = courseLessons.filter((lesson) => lesson.level === level.id).length;
             return (
-              <section key={level.id} className="border border-slate-300 bg-white p-4 sm:p-5">
+              <section key={level.id} className="border border-gray-300 bg-gray-50 p-4 sm:p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-bold text-slate-900">{level.label} <span className="text-sm font-medium text-slate-600">{level.id === 'B' ? 'B' : level.id === 'I' ? 'I' : 'A'}編</span></h3>
-                  <span className="text-sm text-slate-600">公開中 {lessons.length} / {total} 講</span>
+                  <h3 className="text-base font-bold text-slate-900">{level.label}編</h3>
+                  <span className="text-xs text-slate-600">{lessons.length} / {total} 講</span>
                 </div>
                 <p className="mt-2 text-sm leading-6 text-slate-700">{level.description}</p>
-                {lessons.length ? <ol className="mt-3 flex flex-wrap gap-x-5 gap-y-2">{lessons.map((lesson) => <li key={lesson.id}><Link href={`/learn/information/programming/${lesson.slug}`} className="font-semibold text-blue-800 underline underline-offset-2">{lesson.id} {lesson.title}</Link></li>)}</ol> : <p className="mt-3 text-sm text-slate-600">教材を準備中です。</p>}
+                {lessons.length ? <ol className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">{lessons.map((lesson) => <li key={lesson.id}><Link href={`/learn/information/programming/${lesson.slug}`} className="text-sm text-blue-800 underline underline-offset-2">{lesson.id}　{lesson.title}</Link></li>)}</ol> : <p className="mt-3 text-sm text-slate-600">教材を準備中です。</p>}
               </section>
             );
           })}
         </section>
 
-        <section className="border border-slate-300 bg-white p-4 sm:p-5">
+        <section className="border-t border-gray-300 pt-4">
+          <h2 className="font-bold text-slate-900">総合演習</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-700">独自作成の10題で、集計・探索・整列・シミュレーションなどを組み合わせて練習できます。</p>
+          <Link href="/learn/information/programming/practice" className="retro-btn-classic mt-3 inline-flex items-center">総合問題を解く →</Link>
+        </section>
+
+        <section className="border-t border-gray-300 pt-4">
           <h2 className="font-bold text-slate-900">実験室・演習</h2>
           <p className="mt-2 text-sm leading-6 text-slate-700">既存の擬似言語エディタでは、試作問題・2026年度本試験・追試験をもとにしたコードを実行できます。追試験第3問の193件のうち公式冊子で省略された中間データは、エディタ内で明示した学習用の例データです。</p>
-          <Link href="/learn/information/pseudo-lang" className="mt-3 inline-flex min-h-11 items-center rounded border border-blue-800 px-4 py-2 font-bold text-blue-800 hover:bg-blue-50">擬似言語エディタを開く →</Link>
+          <Link href="/learn/information/pseudo-lang" className="retro-btn-classic mt-3 inline-flex items-center">擬似言語エディタを開く →</Link>
           <p className="mt-3 text-sm leading-6"><a href="https://www.dnc.ac.jp/kyotsu/kakomondai/r8/r8_tuisaishiken_mondai.html" target="_blank" rel="noreferrer" className="text-blue-800 underline">大学入試センター：令和8年度追・再試験の問題 ↗</a></p>
         </section>
         <section aria-label="公式の参考資料" className="border-t border-slate-300 pt-4 text-sm leading-6 text-slate-700">

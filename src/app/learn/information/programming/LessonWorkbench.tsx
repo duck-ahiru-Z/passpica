@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPseudoLangRunner } from '@/src/lib/pseudoLangRunner';
 import type { LessonExample } from '@/src/data/information-programming/types';
 
@@ -24,6 +24,11 @@ function displayValue(value: unknown) {
 }
 
 export function LessonWorkbench({ example }: { example: LessonExample }) {
+  const id = useId();
+  const headingId = `example-heading-${id}`;
+  const promptId = `lesson-try-prompt-${id}`;
+  const codeId = `lesson-code-${id}`;
+  const tracePositionId = `trace-position-${id}`;
   const [code, setCode] = useState(example.code);
   const [indexBase, setIndexBase] = useState<0 | 1>(example.indexBase);
   const [frames, setFrames] = useState<TraceFrame[]>([]);
@@ -121,49 +126,49 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
 
   if (example.executionMode === 'read-only') {
     return (
-      <section aria-labelledby="example-heading" className="space-y-4 rounded-xl border border-slate-300 bg-white p-4 sm:p-5">
+      <section aria-labelledby={headingId} className="space-y-4 border border-slate-300 bg-white p-4 sm:p-5">
         <div>
-          <h2 id="example-heading" className="text-lg font-bold text-slate-900">表記を読んで追跡する</h2>
+          <h2 id={headingId} className="text-lg font-bold text-slate-900">表記を読んで追跡する</h2>
           <p className="mt-1 text-sm leading-6 text-slate-700">{example.predictPrompt}</p>
         </div>
-        <p className="rounded border border-amber-400 bg-amber-50 p-3 text-sm leading-6 text-slate-900">読解専用：{example.executionNotice}</p>
-        <pre className="overflow-x-auto rounded border border-slate-300 bg-slate-50 p-4 font-mono text-sm leading-6 text-slate-900"><code>{example.code}</code></pre>
-        <p id="lesson-try-prompt" className="text-sm leading-6 text-slate-700">考えてみよう：{example.tryPrompt}</p>
+        <p className="border border-amber-400 bg-amber-50 p-3 text-sm leading-6 text-slate-900">読解専用：{example.executionNotice}</p>
+        <pre className="overflow-x-auto border border-slate-300 bg-slate-50 p-4 font-mono text-sm leading-6 text-slate-900"><code>{example.code}</code></pre>
+        <p id={promptId} className="text-sm leading-6 text-slate-700">考えてみよう：{example.tryPrompt}</p>
       </section>
     );
   }
 
   return (
-    <section aria-labelledby="example-heading" className="space-y-4 rounded-xl border border-slate-300 bg-white p-4 sm:p-5">
+    <section aria-labelledby={headingId} className="space-y-4 border border-slate-300 bg-white p-4 sm:p-5">
       <div>
-        <h2 id="example-heading" className="text-lg font-bold text-slate-900">動かして確かめる</h2>
+        <h2 id={headingId} className="text-lg font-bold text-slate-900">動かして確かめる</h2>
         <p className="mt-1 text-sm leading-6 text-slate-700">{example.predictPrompt}</p>
       </div>
-      <label className="block text-sm font-semibold text-slate-800" htmlFor="lesson-code">擬似言語コード</label>
-      {(example.indexBase === 1 || code.includes('[')) && <fieldset className="rounded border border-slate-300 bg-slate-50 p-3"><legend className="px-1 text-sm font-semibold">配列の添字起点</legend><div className="flex flex-wrap gap-4 text-sm"><label className="flex min-h-11 items-center gap-2"><input type="radio" name="lesson-index-base" checked={indexBase === 0} onChange={() => { setIndexBase(0); reset(); }} />0から数える</label><label className="flex min-h-11 items-center gap-2"><input type="radio" name="lesson-index-base" checked={indexBase === 1} onChange={() => { setIndexBase(1); reset(); }} />1から数える</label></div></fieldset>}
+      <label className="block text-sm font-semibold text-slate-800" htmlFor={codeId}>擬似言語コード</label>
+      {(example.indexBase === 1 || code.includes('[')) && <fieldset className="border border-slate-300 bg-slate-50 p-3"><legend className="px-1 text-sm font-semibold">配列の添字起点</legend><div className="flex flex-wrap gap-4 text-sm"><label className="flex min-h-11 items-center gap-2"><input type="radio" name={`lesson-index-base-${id}`} checked={indexBase === 0} onChange={() => { setIndexBase(0); reset(); }} />0から数える</label><label className="flex min-h-11 items-center gap-2"><input type="radio" name={`lesson-index-base-${id}`} checked={indexBase === 1} onChange={() => { setIndexBase(1); reset(); }} />1から数える</label></div></fieldset>}
       <textarea
-        id="lesson-code"
+        id={codeId}
         value={code}
         onChange={(event) => { setCode(event.target.value); reset(); }}
         spellCheck={false}
         rows={Math.min(12, Math.max(4, lineCount))}
-        className="block w-full resize-y rounded border border-slate-400 bg-slate-50 p-3 font-mono text-sm leading-6 text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-700"
-        aria-describedby="lesson-try-prompt"
+        className="block w-full resize-y border border-slate-400 bg-slate-50 p-3 font-mono text-sm leading-6 text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-700"
+        aria-describedby={promptId}
       />
-      <p id="lesson-try-prompt" className="text-sm leading-6 text-slate-700">試してみよう：{example.tryPrompt}</p>
+      <p id={promptId} className="text-sm leading-6 text-slate-700">試してみよう：{example.tryPrompt}</p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => { setIsPlaying(false); reset(); }} className="min-h-11 rounded border border-slate-500 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-100">最初から</button>
-        <button type="button" onClick={() => moveTo(0)} disabled={cursor <= 0} className="min-h-11 rounded border border-slate-500 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-50">先頭へ</button>
-        <button type="button" onClick={() => moveTo(cursor - 1)} disabled={cursor <= 0} className="min-h-11 rounded border border-slate-500 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-50">1行戻る</button>
-        <button type="button" onClick={advance} disabled={(isFinished && cursor >= frames.length - 1) || Boolean(error)} className="min-h-11 rounded border border-blue-700 bg-blue-700 px-4 py-2 text-sm font-bold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50">1行進む</button>
-        <button type="button" onClick={() => setIsPlaying((playing) => !playing)} disabled={isFinished && cursor >= frames.length - 1 || Boolean(error)} className="min-h-11 rounded border border-slate-500 bg-slate-100 px-4 py-2 text-sm font-bold text-slate-900 hover:bg-slate-200 disabled:opacity-50">{isPlaying ? '一時停止' : '再生'}</button>
-        <button type="button" onClick={runToEnd} disabled={(isFinished && cursor >= frames.length - 1) || Boolean(error)} className="min-h-11 rounded border border-slate-500 bg-slate-100 px-4 py-2 text-sm font-bold text-slate-900 hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50">最後まで実行</button>
-        <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">速度<select aria-label="再生速度" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} className="rounded border border-slate-400 bg-white px-2 py-2"><option value={1000}>遅い</option><option value={500}>標準</option><option value={200}>速い</option></select></label>
+        <button type="button" onClick={() => { setIsPlaying(false); reset(); }} className="retro-btn-classic">最初から</button>
+        <button type="button" onClick={() => moveTo(0)} disabled={cursor <= 0} className="retro-btn-classic disabled:opacity-50">先頭へ</button>
+        <button type="button" onClick={() => moveTo(cursor - 1)} disabled={cursor <= 0} className="retro-btn-classic disabled:opacity-50">1行戻る</button>
+        <button type="button" onClick={advance} disabled={(isFinished && cursor >= frames.length - 1) || Boolean(error)} className="retro-btn-classic disabled:cursor-not-allowed disabled:opacity-50">1行進む</button>
+        <button type="button" onClick={() => setIsPlaying((playing) => !playing)} disabled={isFinished && cursor >= frames.length - 1 || Boolean(error)} className="retro-btn-classic disabled:opacity-50">{isPlaying ? '一時停止' : '再生'}</button>
+        <button type="button" onClick={runToEnd} disabled={(isFinished && cursor >= frames.length - 1) || Boolean(error)} className="retro-btn-classic disabled:cursor-not-allowed disabled:opacity-50">最後まで実行</button>
+        <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">速度<select aria-label="再生速度" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} className="border border-slate-400 bg-white px-2 py-2"><option value={1000}>遅い</option><option value={500}>標準</option><option value={200}>速い</option></select></label>
       </div>
-      <label className="flex items-center gap-3 text-sm" htmlFor="trace-position"><span>履歴</span><input id="trace-position" type="range" min={0} max={Math.max(0, frames.length - 1)} value={Math.max(0, cursor)} disabled={frames.length < 2} onChange={(event) => moveTo(Number(event.target.value))} className="min-w-0 flex-1 accent-blue-700" /><span>{cursor + 1} / {frames.length}</span></label>
+      <label className="flex items-center gap-3 text-sm" htmlFor={tracePositionId}><span>履歴</span><input id={tracePositionId} type="range" min={0} max={Math.max(0, frames.length - 1)} value={Math.max(0, cursor)} disabled={frames.length < 2} onChange={(event) => moveTo(Number(event.target.value))} className="min-w-0 flex-1 accent-blue-700" /><span>{cursor + 1} / {frames.length}</span></label>
       <p aria-live="polite" className="text-sm text-slate-700">{error ? `実行エラー：${error}` : isFinished ? '実行が終わりました。' : currentFrame ? `${currentFrame.line + 1}行目を実行しました。` : 'まだ実行していません。'}</p>
       <div className="grid gap-4 md:grid-cols-2">
-        <section aria-label="実行位置" className="min-w-0 rounded border border-slate-300 bg-slate-50 p-3">
+        <section aria-label="実行位置" className="min-w-0 border border-slate-300 bg-slate-50 p-3">
           <h3 className="font-bold text-slate-900">実行行</h3>
           <ol className="mt-2 space-y-1 overflow-x-auto font-mono text-sm">
             {code.split('\n').map((line, index) => (
@@ -173,7 +178,7 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
             ))}
           </ol>
         </section>
-        <section aria-label="変数の値" className="min-w-0 rounded border border-slate-300 bg-slate-50 p-3">
+        <section aria-label="変数の値" className="min-w-0 border border-slate-300 bg-slate-50 p-3">
           <h3 className="font-bold text-slate-900">変数</h3>
           {currentFrame && Object.keys(currentFrame.variables).length > 0 ? (
             <dl className="mt-2 space-y-1 text-sm">
@@ -182,8 +187,8 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
           ) : <p className="mt-2 text-sm text-slate-600">変数はまだありません。</p>}
         </section>
       </div>
-      {arrayVariables.length > 0 && <section aria-label="配列の値" className="rounded border border-slate-300 bg-slate-50 p-3"><h3 className="font-bold text-slate-900">配列</h3><div className="mt-3 space-y-3">{arrayVariables.map(([name, values]) => <div key={name}><p className="font-mono text-sm font-semibold">{name}</p><ol className="mt-1 flex max-w-full gap-1 overflow-x-auto pb-1">{values.map((value, index) => <li key={index} className="min-w-16 rounded border border-slate-400 bg-white text-center"><span className="block border-b border-slate-300 bg-slate-100 px-2 py-1 text-xs text-slate-700">添字 {index + indexBase}</span><span className="block px-3 py-2 font-mono text-sm font-bold text-slate-900">{displayValue(value)}</span></li>)}</ol></div>)}</div></section>}
-      <section aria-label="実行結果" className="rounded border border-slate-300 bg-slate-50 p-3">
+      {arrayVariables.length > 0 && <section aria-label="配列の値" className="border border-slate-300 bg-slate-50 p-3"><h3 className="font-bold text-slate-900">配列</h3><div className="mt-3 space-y-3">{arrayVariables.map(([name, values]) => <div key={name}><p className="font-mono text-sm font-semibold">{name}</p><ol className="mt-1 flex max-w-full gap-1 overflow-x-auto pb-1">{values.map((value, index) => <li key={index} className="min-w-16 border border-slate-400 bg-white text-center"><span className="block border-b border-slate-300 bg-slate-100 px-2 py-1 text-xs text-slate-700">添字 {index + indexBase}</span><span className="block px-3 py-2 font-mono text-sm font-bold text-slate-900">{displayValue(value)}</span></li>)}</ol></div>)}</div></section>}
+      <section aria-label="実行結果" className="border border-slate-300 bg-slate-50 p-3">
         <h3 className="font-bold text-slate-900">表示結果</h3>
         {output.length ? <ol aria-live="polite" className="mt-2 space-y-1 font-mono text-sm">{output.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol> : <p className="mt-2 text-sm text-slate-600">表示結果はまだありません。</p>}
       </section>
