@@ -149,6 +149,13 @@ for (const lesson of reviewable) {
   }
   if (content.example.executionMode === 'read-only') {
     assert(content.example.executionNotice?.trim(), `${lesson.id} needs a clear read-only execution notice.`);
+    if (content.example.functionTrace) {
+      assert(content.example.functionTrace.length > 0, `${lesson.id} has an empty function trace.`);
+      for (const [index, frame] of content.example.functionTrace.entries()) {
+        assert(frame.call.trim() && frame.arguments.trim() && frame.localWork.trim() && frame.returnValue.trim(), `${lesson.id} function trace ${index + 1} is incomplete.`);
+        assert(Number.isInteger(frame.depth) && frame.depth >= 0 && frame.depth <= 4, `${lesson.id} function trace ${index + 1} has invalid depth.`);
+      }
+    }
     continue;
   }
   const output = [];

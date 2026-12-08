@@ -270,7 +270,7 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '問題文で与えられた関数仕様を読む', paragraphs: ['関数は名前、引数、処理、戻り値を持ちます。問題冊子に定義が載る場合は、その本文を読み、呼び出し時に引数の値がどこへ渡るか追います。', 'このページの擬似言語ランナーはユーザー定義関数の宣言・呼び出し構文を実行しません。公式表記を推測して実行可能と見せないため、下の仕様例は読解専用です。'] },
       { heading: '呼び出し元へ戻る順序', paragraphs: ['関数を呼ぶと、引数を使って関数の処理を行い、戻り値を呼び出し元へ返します。返った値を代入する行は、呼び出しが完了した後に実行されます。'] },
     ],
-    example: { code: '問題で与えられた関数仕様\n関数名: 倍にする\n引数: x（整数）\n処理: x を 2 倍する\n戻り値: 計算した値\n\n呼び出し: 倍にする(5)\n戻り値: 10\n呼び出し元の代入: answer ← 10', input: '', expectedOutput: [], predictPrompt: '引数5が関数の中でどう使われ、呼び出し元へ何が返るか追います。', tryPrompt: '引数を8に変えたときの戻り値と、代入先に保存される値を書き出します。', indexBase: 0, executionMode: 'read-only', executionNotice: '関数定義の読み方を示す仕様例です。実行可能な擬似言語コードではなく、このランナーでは動かせません。' },
+    example: { code: '問題で与えられた関数仕様\n関数名: 倍にする\n引数: x（整数）\n処理: x を 2 倍する\n戻り値: 計算した値\n\n呼び出し: 倍にする(5)\n戻り値: 10\n呼び出し元の代入: answer ← 10', input: '', expectedOutput: [], predictPrompt: '引数5が関数の中でどう使われ、呼び出し元へ何が返るか追います。', tryPrompt: '引数を8に変えたときの戻り値と、代入先に保存される値を書き出します。', indexBase: 0, executionMode: 'read-only', executionNotice: '関数定義の読み方を示す仕様例です。実行可能な擬似言語コードではなく、このランナーでは動かせません。', functionTrace: [{ call: '倍にする(5)', depth: 0, arguments: 'x = 5', localWork: '5 × 2', returnValue: '10' }] },
   },
   {
     lessonId: 'I11', exampleId: 'I11-EX1',
@@ -510,7 +510,7 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '複数関数を呼び出し順に追う', paragraphs: ['関数を入れ子で呼ぶと、内側の引数と戻り値が確定してから外側の関数へ渡ります。関数名だけでなく値の受け渡しを順に記録します。', 'このランナーはユーザー定義関数を実行しません。下の関係図は問題文で与えられた関数仕様を読むためのもので、実行コードではありません。'] },
       { heading: '内側から値を確定する', paragraphs: ['加算する関数が2と3から5を返し、その値を二倍する関数へ渡して10になります。'] },
     ],
-    example: { code: '問題で与えられた関数仕様\n加算する(a, b) は a + b を返す\n二倍する(x) は x × 2 を返す\n\n呼び出し: 二倍する(加算する(2, 3))\n内側の戻り値: 5\n外側の戻り値: 10', input: '', expectedOutput: [], predictPrompt: '内側と外側の関数が何を受け取り、何を返すか追います。', tryPrompt: '引数を3と4へ変え、内側の戻り値が外側へ渡る順で結果を書きます。', indexBase: 0, executionMode: 'read-only', executionNotice: '関数呼び出し関係の読解例です。ユーザー定義関数を含むため、このランナーでは動かせません。' },
+    example: { code: '問題で与えられた関数仕様\n加算する(a, b) は a + b を返す\n二倍する(x) は x × 2 を返す\n\n呼び出し: 二倍する(加算する(2, 3))\n内側の戻り値: 5\n外側の戻り値: 10', input: '', expectedOutput: [], predictPrompt: '内側と外側の関数が何を受け取り、何を返すか追います。', tryPrompt: '引数を3と4へ変え、内側の戻り値が外側へ渡る順で結果を書きます。', indexBase: 0, executionMode: 'read-only', executionNotice: '関数呼び出し関係の読解例です。ユーザー定義関数を含むため、このランナーでは動かせません。', functionTrace: [{ call: '加算する(2, 3)', depth: 1, arguments: 'a = 2、b = 3', localWork: '2 + 3', returnValue: '5' }, { call: '二倍する(5)', depth: 0, arguments: 'x = 5（内側の戻り値）', localWork: '5 × 2', returnValue: '10' }] },
   },
   {
     lessonId: 'A05', exampleId: 'A05-EX1',
