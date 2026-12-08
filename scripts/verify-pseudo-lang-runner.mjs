@@ -725,6 +725,26 @@ for (const runtimeName of ['Array', 'Number', 'Object', 'Proxy', 'Infinity']) {
     if (!String(error).includes('使用できない変数名です')) throw error;
   }
 }
+try {
+  runCode('__pseudo_branch = true\n');
+  throw new Error('Reserved branch-state name was accepted as a pseudocode variable.');
+} catch (error) {
+  if (!String(error).includes('使用できない変数名です')) throw error;
+}
+
+const traceCode = 'state = 0\nもし state == 0 ならば:\n｜  state = 1\nそうでなければ:\n｜  state = 2\nstate < 3 の間繰り返す:\n｜  state = state + 1\ni を 0 から 1 まで 1 ずつ増やしながら繰り返す:\n｜  表示する(i)\n';
+const traceGenerator = makeRunner(traceCode, '', false, { current: [] }, parseStrictInteger);
+const traceEvents = [];
+let traceStep = traceGenerator.next();
+while (!traceStep.done) { traceEvents.push(traceStep.value); traceStep = traceGenerator.next(); }
+const traceLines = traceCode.split('\n');
+const decisionOutcomes = (source) => {
+  const lineIndex = traceLines.indexOf(source);
+  return traceEvents.filter((event) => event.line === lineIndex).map((event) => event.branch);
+};
+if (JSON.stringify(decisionOutcomes('もし state == 0 ならば:')) !== '[true]') throw new Error('If condition outcome was not attached to the executed source line.');
+if (JSON.stringify(decisionOutcomes('state < 3 の間繰り返す:')) !== '[true,true,false]') throw new Error('While condition outcomes did not include loop termination.');
+if (JSON.stringify(decisionOutcomes('i を 0 から 1 まで 1 ずつ増やしながら繰り返す:')) !== '[true,true,false]') throw new Error('For-loop condition outcomes did not include loop termination.');
 
 function runCode(code, input = '', isOneBased = false, outputBufferRef = { current: [] }) {
   const generator = makeRunner(code, input, isOneBased, outputBufferRef, parseStrictInteger);
