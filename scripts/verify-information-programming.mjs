@@ -95,7 +95,7 @@ for (const lesson of reviewable) {
       verifyAdditionalCase(testCase.code, testCase.input, testCase.expectedOutput, testCase.indexBase, `test ${testIndex + 1}`);
     }
   }
-  if (['I19', 'I20', 'I21', 'I22'].includes(lesson.id)) {
+  if (['I19', 'I20', 'I21', 'I22', 'I23'].includes(lesson.id)) {
     for (const [probeIndex, values] of [[1, 2, 3, 4], [4, 3, 2, 1], [2, 2, 1, 1]].entries()) {
       let code = content.example.code.replace(/values\[(\d+)\] = -?\d+/g, (_, index) => `values[${index}] = ${values[Number(index)]}`);
       const sorted = [...values];
@@ -103,8 +103,8 @@ for (const lesson of reviewable) {
       let swaps = 0;
       let shifts = 0;
       let expected;
-      if (lesson.id === 'I19' || lesson.id === 'I22') {
-        const ascending = lesson.id === 'I19' || probeIndex === 1;
+      if (lesson.id === 'I19' || lesson.id === 'I22' || lesson.id === 'I23') {
+        const ascending = lesson.id !== 'I22' || probeIndex === 1;
         if (lesson.id === 'I22') code = code.replace('ascending = false', `ascending = ${ascending}`);
         for (let pass = 0; pass < sorted.length - 1; pass += 1) {
           for (let index = 0; index < sorted.length - pass - 1; index += 1) {
@@ -115,7 +115,7 @@ for (const lesson of reviewable) {
             }
           }
         }
-        expected = lesson.id === 'I19' ? [sorted.join(','), String(comparisons), String(swaps)] : [sorted.join(',')];
+        expected = lesson.id === 'I19' || lesson.id === 'I23' ? [sorted.join(','), String(comparisons), String(swaps)] : [sorted.join(',')];
       } else if (lesson.id === 'I20') {
         for (let pass = 0; pass < sorted.length - 1; pass += 1) {
           let minimum = pass;
@@ -141,6 +141,15 @@ for (const lesson of reviewable) {
         expected = [sorted.join(','), String(shifts)];
       }
       verifyAdditionalCase(code, content.example.input, expected, content.example.indexBase, `sort probe ${probeIndex + 1}`);
+    }
+  }
+  if (lesson.id === 'I24') {
+    for (const [probeIndex, searchValue] of [2, 39].entries()) {
+      const code = content.example.code.replace('search_value = 16', `search_value = ${searchValue}`);
+      const found = searchValue === 2 ? '0' : '-1';
+      const linearCount = searchValue === 2 ? '1' : '7';
+      const binaryCount = '3';
+      verifyAdditionalCase(code, content.example.input, [found, linearCount, found, binaryCount], content.example.indexBase, `search comparison probe ${probeIndex + 1}`);
     }
   }
   for (const [testIndex, testCase] of (content.example.testCases ?? []).entries()) {

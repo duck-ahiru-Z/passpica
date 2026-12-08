@@ -121,6 +121,12 @@ export const lessonQuestions: LessonQuestion[] = [
   { id: 'I22-Q1', lessonId: 'I22', prompt: '昇順の隣接交換条件はどれですか。', options: ['左 > 右', '左 < 右', '常に交換'], answerIndex: 0, explanation: '左が右より大きい隣接組を交換すると小さい順になります。' },
   { id: 'I22-Q2', lessonId: 'I22', prompt: '降順へ切り替えるとき変えるものはどれですか。', options: ['比較条件', '配列の添字起点', '要素数'], answerIndex: 0, explanation: '隣接値の比較方向を反転します。' },
   { id: 'I22-Q3', lessonId: 'I22', prompt: '入力を事前に並べ替えず、教材コードで順序を変える方法はどれですか。', options: ['実行中の比較・交換', '表示命令の変更だけ', '要素数を減らす'], answerIndex: 0, explanation: '比較結果に応じて配列要素を交換し、順序を作ります。' },
+  { id: 'I23-Q1', lessonId: 'I23', prompt: '比較回数として数える処理はどれですか。', options: ['大小を判定した回数', '値を入れ替えた回数', '代入文の文字数'], answerIndex: 0, explanation: '比較回数は二値の順序を判定した回数です。' },
+  { id: 'I23-Q2', lessonId: 'I23', prompt: '比較を行っても交換しないのはどのときですか。', options: ['順序が既に正しい', '比較結果が真', '配列が空'], answerIndex: 0, explanation: '隣接順が正しければ値を入れ替える必要はありません。' },
+  { id: 'I23-Q3', lessonId: 'I23', prompt: '交換回数の違いに影響するものはどれですか。', options: ['入力配列の並び', '変数名', '表示する文字数'], answerIndex: 0, explanation: '同じ手法でも初期の並び方で必要な交換数が変わります。' },
+  { id: 'I24-Q1', lessonId: 'I24', prompt: '未整列配列にもそのまま使える探索はどれですか。', options: ['線形探索', '二分探索', 'どちらも使えない'], answerIndex: 0, explanation: '線形探索は順に比較し、配列の並び順を前提にしません。' },
+  { id: 'I24-Q2', lessonId: 'I24', prompt: '二分探索の比較回数を減らす仕組みはどれですか。', options: ['一度の比較で候補の片側を除く', '一致するまで配列を並べ替える', '全要素を同時に調べる'], answerIndex: 0, explanation: '整列順を使って不要な半分を候補から除きます。' },
+  { id: 'I24-Q3', lessonId: 'I24', prompt: '探索方法を選ぶとき確認する条件はどれですか。', options: ['配列が整列済みか', '配列変数の名前', '表示命令の数だけ'], answerIndex: 0, explanation: '二分探索を使えるかどうかは配列が整列済みかに依存します。' },
 ];
 
 export function getLessonQuestions(lessonId: string) {
