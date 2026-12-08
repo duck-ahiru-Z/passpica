@@ -45,6 +45,15 @@ assert(comprehensiveProblems.length === 10, `Expected 10 comprehensive problems,
 const lessonAnswerPositions = verifyAnswerPositions(lessonQuestions, 'Lesson questions');
 const chapterAnswerPositions = verifyAnswerPositions(Object.values(chapterQuestions).flat(), 'Chapter questions');
 const comprehensiveAnswerPositions = verifyAnswerPositions(comprehensiveProblems.flatMap((problem) => problem.questions), 'Comprehensive questions');
+const allQuestions = [...lessonQuestions, ...Object.values(chapterQuestions).flat(), ...comprehensiveProblems.flatMap((problem) => problem.questions)];
+assert(new Set(allQuestions.map((question) => question.id)).size === allQuestions.length, 'Question IDs must be unique across the complete course.');
+for (const question of allQuestions) {
+  assert(question.prompt.trim().length > 0, `${question.id} has no question text.`);
+  assert(question.options.length >= 2 && Number.isInteger(question.answerIndex) && question.answerIndex >= 0 && question.answerIndex < question.options.length, `${question.id} has an invalid answer.`);
+  assert(question.options.every((option) => option.trim().length > 0), `${question.id} has an empty answer choice.`);
+  assert(new Set(question.options.map((option) => option.trim())).size === question.options.length, `${question.id} has duplicate answer choices.`);
+  assert(question.explanation.trim().length > 0, `${question.id} has no rationale.`);
+}
 const problemIds = new Set();
 for (const problem of comprehensiveProblems) {
   assert(!problemIds.has(problem.id), `Duplicate comprehensive problem ${problem.id}.`);
