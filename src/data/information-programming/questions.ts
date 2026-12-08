@@ -109,6 +109,12 @@ export const lessonQuestions: LessonQuestion[] = [
   { id: 'I18-Q1', lessonId: 'I18', prompt: '二分探索を始める前に必要な配列の条件はどれですか。', options: ['昇順など決めた順に整列済み', '全要素が異なる', '要素数が偶数'], answerIndex: 0, explanation: '大小比較で片側を除くため、配列が同じ順序に整列されている必要があります。' },
   { id: 'I18-Q2', lessonId: 'I18', prompt: '検索値が中央より大きいとき、昇順配列で残す側はどれですか。', options: ['中央より右', '中央より左', '全範囲'], answerIndex: 0, explanation: '中央以下の値は候補から外せるため、右側へ絞ります。' },
   { id: 'I18-Q3', lessonId: 'I18', prompt: 'leftがrightを越えたとき表す状態はどれですか。', options: ['候補範囲が空になった', '中央が未計算', '配列が自動で整列した'], answerIndex: 0, explanation: '範囲内に調べる要素が残っていないので未発見です。' },
+  { id: 'I19-Q1', lessonId: 'I19', prompt: 'バブルソートの一巡で昇順配列の末尾へ移るのはどの値ですか。', options: ['未整列部分の最大値', '未整列部分の最小値', '中央の値'], answerIndex: 0, explanation: '隣接交換を続けると、大きい値が右端へ移動します。' },
+  { id: 'I19-Q2', lessonId: 'I19', prompt: '4要素を最適化なしでバブルソートすると、比較回数はいくつですか。', options: ['6回', '4回', '12回'], answerIndex: 0, explanation: '比較回数は3+2+1で6回です。' },
+  { id: 'I19-Q3', lessonId: 'I19', prompt: '昇順にするため交換する条件はどれですか。', options: ['左が右より大きい', '左が右より小さい', '値が0である'], answerIndex: 0, explanation: '隣接する左の値が大きい場合に入れ替えます。' },
+  { id: 'I20-Q1', lessonId: 'I20', prompt: '選択ソートの一巡で未整列部分から行うことはどれですか。', options: ['最小値の位置を探す', '全要素を逆順にする', '末尾二つだけ比べる'], answerIndex: 0, explanation: '未整列範囲を調べて最小値の添字を記録します。' },
+  { id: 'I20-Q2', lessonId: 'I20', prompt: '4要素の選択ソートで比較を行う回数はどれですか。', options: ['6回', '3回', '12回'], answerIndex: 0, explanation: '先頭から3、2、1個の候補を調べ、合計6回比較します。' },
+  { id: 'I20-Q3', lessonId: 'I20', prompt: 'この教材の実装で交換回数が3回になる理由はどれですか。', options: ['各巡回で必ず1回交換する', '値が異なるたび交換する', '比較ごとに交換する'], answerIndex: 0, explanation: '4要素では外側の巡回が3回あり、位置が同じでも交換する実装です。' },
 ];
 
 export function getLessonQuestions(lessonId: string) {

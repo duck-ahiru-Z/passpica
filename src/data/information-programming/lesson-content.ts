@@ -320,6 +320,22 @@ export const lessonContents: PublishedLessonContent[] = [
       ],
     },
   },
+  {
+    lessonId: 'I19', exampleId: 'I19-EX1',
+    sections: [
+      { heading: '隣同士を比べて大きい値を送る', paragraphs: ['バブルソートは隣り合う二つを比べ、昇順に逆なら交換します。一巡すると、その時点で最大の値が未整列部分の末尾へ移ります。', '外側の反復ごとに末尾の確定範囲が一つ広がるため、内側は最後の添字まで比較しません。'] },
+      { heading: '比較と交換を区別する', paragraphs: ['隣接する組を調べた回数が比較回数、順序を直すため一時変数を使って値を入れ替えた回数が交換回数です。値が逆順のときだけ交換します。'] },
+    ],
+    example: { code: 'values[0] = 5\nvalues[1] = 1\nvalues[2] = 4\nvalues[3] = 2\ncomparison_count = 0\nswap_count = 0\ni を 0 から 要素数(values) - 2 まで 1 ずつ増やしながら繰り返す:\n｜  j を 0 から 要素数(values) - i - 2 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  comparison_count = comparison_count + 1\n｜  ｜  もし values[j] > values[j + 1] ならば:\n｜  ｜  ｜  temp = values[j]\n｜  ｜  ｜  values[j] = values[j + 1]\n｜  ｜  ｜  values[j + 1] = temp\n｜  ｜  ｜  swap_count = swap_count + 1\n表示する(values)\n表示する(comparison_count)\n表示する(swap_count)', input: '', expectedOutput: ['1,2,4,5', '6', '4'], predictPrompt: '一巡ごとに末尾へ移る値と、全体の比較・交換回数を予測しましょう。', tryPrompt: '既に整列済み、逆順、重複を含む配列にして結果と回数を比べます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I20', exampleId: 'I20-EX1',
+    sections: [
+      { heading: '未整列部分から最小位置を探す', paragraphs: ['選択ソートは、未整列部分を走査して最小値の添字を探し、その位置を未整列部分の先頭と交換します。', '一巡で確定するのは一つの位置です。内側の走査中は候補の添字を更新し、走査が終わってから交換します。'] },
+      { heading: '比較回数と交換回数', paragraphs: ['4要素なら比較回数は3+2+1で6回です。各巡回後に一度交換する実装では、位置が同じ場合に交換を省くかどうかで交換回数が変わります。この例は必ず交換を実行します。'] },
+    ],
+    example: { code: 'values[0] = 5\nvalues[1] = 1\nvalues[2] = 4\nvalues[3] = 2\ncomparison_count = 0\nswap_count = 0\ni を 0 から 要素数(values) - 2 まで 1 ずつ増やしながら繰り返す:\n｜  min_index = i\n｜  j を i + 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  comparison_count = comparison_count + 1\n｜  ｜  もし values[j] < values[min_index] ならば:\n｜  ｜  ｜  min_index = j\n｜  temp = values[i]\n｜  values[i] = values[min_index]\n｜  values[min_index] = temp\n｜  swap_count = swap_count + 1\n表示する(values)\n表示する(comparison_count)\n表示する(swap_count)', input: '', expectedOutput: ['1,2,4,5', '6', '3'], predictPrompt: '各巡回で選ばれる最小値と、確定する位置を予測しましょう。', tryPrompt: '値がすでに整列済みでも交換するこの実装の交換回数を数えます。', indexBase: 0 },
+  },
 ];
 
 export function getLessonContent(lessonId: string) {
