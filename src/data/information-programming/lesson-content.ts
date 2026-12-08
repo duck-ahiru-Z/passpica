@@ -241,6 +241,86 @@ export const lessonContents: PublishedLessonContent[] = [
     example: { code: 'goukei = 0\nもし goukei == 0 ならば:\n｜  goukei = goukei + 1\ni を 1 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  goukei = goukei + i\n表示する(goukei)', input: '', expectedOutput: ['4'], predictPrompt: '順次・分岐・反復がどの行に当たるかを見つけ、最後の合計を予測しましょう。', tryPrompt: '分岐条件を偽にした場合の実行経路と合計を追い直します。', indexBase: 0 },
   },
   {
+    lessonId: 'I01', exampleId: 'I01-EX1',
+    sections: [
+      { heading: '合計は0から積み上げる', paragraphs: ['合計は、まだ何も足していない状態を0にし、配列の各要素を順に加えます。配列の要素数を分母にすれば平均を計算できます。', '平均では、合計と件数を混同しないようにします。配列の長さが変わる場合も、分母を固定値にせず要素数から求めます。'] },
+      { heading: '途中の合計を追う', paragraphs: ['例では合計が3、8、12、16と変化します。4要素なので平均は16÷4=4です。整数除算を使うため、割り切れるデータを用いています。'] },
+    ],
+    example: { code: 'values[0] = 3\nvalues[1] = 5\nvalues[2] = 4\nvalues[3] = 4\ntotal = 0\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  total = total + values[i]\naverage = total ÷ 要素数(values)\n表示する(total)\n表示する(average)', input: '', expectedOutput: ['16', '4'], predictPrompt: '各回の合計と最後に割る件数を計算しましょう。', tryPrompt: '値の個数を増減し、分母が要素数に追従することを確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I02', exampleId: 'I02-EX1',
+    sections: [
+      { heading: '条件に合う値だけ合計する', paragraphs: ['条件付き集計では、全体の合計ではなく条件を満たした要素だけを足します。平均も求めるなら、条件を満たした件数を別に数えます。', '合計だけを更新して件数を増やし忘れると、平均の分母が合いません。合計と件数を同じ条件分岐の中で更新します。'] },
+      { heading: '該当がない場合も考える', paragraphs: ['条件に合う値がないと件数は0です。この例では平均を計算せず、合計と件数だけを表示します。平均を求める問題では、0で割らないための分岐が必要です。'] },
+    ],
+    example: { code: 'values[0] = 12\nvalues[1] = 18\nvalues[2] = 7\nvalues[3] = 15\nvalues[4] = 8\ntotal = 0\ncount = 0\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] >= 10 ならば:\n｜  ｜  total = total + values[i]\n｜  ｜  count = count + 1\n表示する(total)\n表示する(count)', input: '', expectedOutput: ['45', '3'], predictPrompt: '10以上の値だけを足す合計と、該当する件数を予測しましょう。', tryPrompt: '条件を20以上に変え、該当数が0のとき平均を計算しない設計も考えます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I09', exampleId: 'I09-EX1',
+    sections: [
+      { heading: '入力と戻り値を対応させる', paragraphs: ['関数へ渡す値を引数、処理の結果として呼び出し元へ返す値を戻り値といいます。問題で関数の仕様が示されたら、引数の意味と戻り値の範囲を確認します。', '関数名から処理を推測せず、与えられた仕様に従って値を追います。'] },
+      { heading: '戻り値を変数へ保存する', paragraphs: ['例では最大値関数へ7と12を渡し、戻り値12をresultへ代入します。既存ランナーが実行できる組込み関数を使った例です。'] },
+    ],
+    example: { code: 'first_value = 7\nsecond_value = 12\nresult = 最大値(first_value, second_value)\n表示する(result)', input: '', expectedOutput: ['12'], predictPrompt: '二つの引数のどちらが戻り値となり、どこへ保存されるか予測します。', tryPrompt: '二つの引数を入れ替え、戻り値の意味が変わらないか確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I10', exampleId: 'I10-EX1',
+    sections: [
+      { heading: '問題文で与えられた関数仕様を読む', paragraphs: ['関数は名前、引数、処理、戻り値を持ちます。問題冊子に定義が載る場合は、その本文を読み、呼び出し時に引数の値がどこへ渡るか追います。', 'このページの擬似言語ランナーはユーザー定義関数の宣言・呼び出し構文を実行しません。公式表記を推測して実行可能と見せないため、下の仕様例は読解専用です。'] },
+      { heading: '呼び出し元へ戻る順序', paragraphs: ['関数を呼ぶと、引数を使って関数の処理を行い、戻り値を呼び出し元へ返します。返った値を代入する行は、呼び出しが完了した後に実行されます。'] },
+    ],
+    example: { code: '問題で与えられた関数仕様\n関数名: 倍にする\n引数: x（整数）\n処理: x を 2 倍する\n戻り値: 計算した値\n\n呼び出し: 倍にする(5)\n戻り値: 10\n呼び出し元の代入: answer ← 10', input: '', expectedOutput: [], predictPrompt: '引数5が関数の中でどう使われ、呼び出し元へ何が返るか追います。', tryPrompt: '引数を8に変えたときの戻り値と、代入先に保存される値を書き出します。', indexBase: 0, executionMode: 'read-only', executionNotice: '関数定義の読み方を示す仕様例です。実行可能な擬似言語コードではなく、このランナーでは動かせません。' },
+  },
+  {
+    lessonId: 'I11', exampleId: 'I11-EX1',
+    sections: [
+      { heading: '組込み関数の仕様も確認する', paragraphs: ['組込み関数は実行環境にあらかじめ用意されています。関数名だけでなく、引数の個数・型と戻り値の意味を確かめます。', '共通テストの問題に独自の関数仕様が書かれている場合は、組込み関数の一般的な動作より問題の説明が優先です。'] },
+      { heading: '引数の数と戻り値を追う', paragraphs: ['例では要素数が3、最大値が9です。いずれも実際にサポートされているランナーの関数で確かめられます。'] },
+    ],
+    example: { code: 'values[0] = 4\nvalues[1] = 9\nvalues[2] = 2\nlength = 要素数(values)\nmaximum = 最大値(values[0], values[1], values[2])\n表示する(length)\n表示する(maximum)', input: '', expectedOutput: ['3', '9'], predictPrompt: '各関数が受け取る値と返す結果を予測します。', tryPrompt: '値の個数を変え、要素数と最大値が別の情報であることを確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I12', exampleId: 'I12-EX1',
+    sections: [
+      { heading: '関数内の名前と呼び出し元の名前', paragraphs: ['関数の局所変数は、その関数の処理の中で使う名前です。呼び出し元に同じ綴りの変数があっても、関数仕様が共有を示さない限り別の値として追います。', 'このランナーはユーザー定義関数や局所スコープを実行しません。関数内外の変数の対応は、問題で与えられた仕様に従って読解します。'] },
+      { heading: '呼び出し前後を表にする', paragraphs: ['呼び出し元の値、引数として渡す値、関数内の計算、戻り値を列に分けます。どの名前がどの範囲で有効かを混ぜずに記録します。'] },
+    ],
+    example: { code: '呼び出し元の変数 total: 20\n関数の引数 amount: 5\n関数内の局所変数 result: amount × 2 = 10\n関数の戻り値: result = 10\n呼び出し元で受け取った後の total: 20\n呼び出し元で受け取った値: answer = 10', input: '', expectedOutput: [], predictPrompt: '関数の呼び出し前後で、どの変数が変わり、どの変数が変わらないか整理します。', tryPrompt: '引数を7に変えたとき、局所変数と戻り値だけを更新して表を完成させます。', indexBase: 0, executionMode: 'read-only', executionNotice: '局所変数の対応表です。関数スコープを含むコードではなく、このランナーでは動かせません。' },
+  },
+  {
+    lessonId: 'I13', exampleId: 'I13-EX1',
+    sections: [
+      { heading: '同じ添字で対応する値を読む', paragraphs: ['複数の配列に同じ添字の値を保存すると、位置ごとに関連する情報を対応させられます。片方だけ並べ替えると、値どうしの対応が崩れます。', 'この例では科目と点数を別配列にし、同じ位置の組を読みます。'] },
+      { heading: '更新時は組として考える', paragraphs: ['一人の記録を交換・移動するときは、関連する全配列を同じ添字操作で更新します。変更後も氏名と点数の組が正しいか確認します。'] },
+    ],
+    example: { code: 'subjects[0] = 1\nsubjects[1] = 2\nscores[0] = 78\nscores[1] = 91\ni = 1\n表示する(subjects[i])\n表示する(scores[i])', input: '', expectedOutput: ['2', '91'], predictPrompt: '同じ添字1から取り出される科目番号と点数を予測します。', tryPrompt: '一方の配列だけ添字を変えたとき、対応がどう崩れるか確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I14', exampleId: 'I14-EX1',
+    sections: [
+      { heading: '二つの添字で行と列を示す', paragraphs: ['二次元配列は行と列の位置を二つの添字で指定します。外側と内側の繰り返しを分けると、各セルを一度ずつ走査できます。', '行ごとの合計は、外側の行を一つ決め、その内側で列を合計します。'] },
+      { heading: '行別の合計を出す', paragraphs: ['例の表は2行3列です。行が変わるたびにrow_totalを0へ戻し、内側ループでその行の値を加えます。初期化を外側ループの前に置くと行をまたいだ累計になります。'] },
+    ],
+    example: { code: 'grid = [[2, 3, 4], [5, 1, 6]]\nr を 0 から 1 まで 1 ずつ増やしながら繰り返す:\n｜  row_total = 0\n｜  c を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  row_total = row_total + grid[r][c]\n｜  表示する(row_total)', input: '', expectedOutput: ['9', '12'], predictPrompt: '行ごとに合計が初期化される位置と、二つの出力を予測しましょう。', tryPrompt: 'row_totalの初期化を外側ループより前に移し、累計との違いを見ます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I15', exampleId: 'I15-EX1',
+    sections: [
+      { heading: '両端から内側へ向かって交換する', paragraphs: ['配列を逆順にするときは、左端と右端を交換し、添字を内側へ進めます。比較が中央へ達したら終了します。', '端から同じ方向へ値を移す方法では上書きが起きやすいため、交換用の一時変数で両方の値を保ちます。'] },
+      { heading: '交換回数を数える', paragraphs: ['4要素なら必要な交換は2回です。中央の要素は相手がいないため交換しません。'] },
+    ],
+    example: { code: 'values[0] = 3\nvalues[1] = 8\nvalues[2] = 1\nvalues[3] = 6\nleft = 0\nright = 要素数(values) - 1\nleft < right の間繰り返す:\n｜  temp = values[left]\n｜  values[left] = values[right]\n｜  values[right] = temp\n｜  left = left + 1\n｜  right = right - 1\n表示する(values)', input: '', expectedOutput: ['6,1,8,3'], predictPrompt: '何回交換したら左右が中央で交差するか追いましょう。', tryPrompt: '要素数を奇数へ変えて中央の要素がどうなるか確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I16', exampleId: 'I16-EX1',
+    sections: [
+      { heading: '全ての組を比べて重複を探す', paragraphs: ['同じ値が複数あるか調べるには、各要素を後続の要素と比較します。外側の添字より後だけを調べれば、同じ組を二度比べずに済みます。', '文字列の添字は文字位置を示します。ランナーの例は文字を一つずつ取り出して等値判定します。'] },
+      { heading: '空文字や1文字も考える', paragraphs: ['長さが0または1なら比較する組がなく、重複はありません。二重ループの範囲が空になるため、特別な比較を行わずfalseのままです。'] },
+    ],
+    example: { code: 'text = "level"\nhas_duplicate = false\ni を 0 から 要素数(text) - 2 まで 1 ずつ増やしながら繰り返す:\n｜  j を i + 1 から 要素数(text) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  もし text[i] == text[j] ならば:\n｜  ｜  ｜  has_duplicate = true\n表示する(has_duplicate)', input: '', expectedOutput: ['true'], predictPrompt: '同じ文字の組が一つでもあるか判定しましょう。', tryPrompt: '文字列を"lamp"や1文字に変え、重複の有無と空範囲を確認します。', indexBase: 0 },
+  },
+  {
     lessonId: 'I03', exampleId: 'I03-EX1',
     sections: [
       { heading: '最大値は先頭から更新して求める', paragraphs: ['配列の先頭を暫定最大値にし、残りの要素を一つずつ比べます。より大きい値に出会ったときだけ候補を更新すれば、最後に残る値が最大値です。', '最大値を0で初期化すると、配列がすべて負数のときに誤ります。配列が空でない条件を確認し、先頭要素から始めます。'] },
@@ -367,6 +447,38 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '同じ入力で二つの探索を比べる', paragraphs: ['例では昇順配列と検索値を共通にし、両方の探索が返す位置と要素比較数を表示します。実行トレースで候補の絞り方も比べられます。'] },
     ],
     example: { code: 'values[0] = 2\nvalues[1] = 5\nvalues[2] = 8\nvalues[3] = 12\nvalues[4] = 16\nvalues[5] = 23\nvalues[6] = 38\nsearch_value = 16\nlinear_count = 0\nlinear_index = -1\ni = 0\ni < 要素数(values) かつ linear_index == -1 の間繰り返す:\n｜  linear_count = linear_count + 1\n｜  もし values[i] == search_value ならば:\n｜  ｜  linear_index = i\n｜  i = i + 1\nbinary_count = 0\nleft = 0\nright = 要素数(values) - 1\nbinary_index = -1\nleft <= right の間繰り返す:\n｜  mid = (left + right) ÷ 2\n｜  binary_count = binary_count + 1\n｜  もし values[mid] == search_value ならば:\n｜  ｜  binary_index = mid\n｜  ｜  left = right + 1\n｜  そうでなくもし values[mid] < search_value ならば:\n｜  ｜  left = mid + 1\n｜  そうでなければ:\n｜  ｜  right = mid - 1\n表示する(linear_index)\n表示する(linear_count)\n表示する(binary_index)\n表示する(binary_count)', input: '', expectedOutput: ['4', '5', '4', '3'], predictPrompt: '同じ検索値の位置に加え、それぞれが比較する要素数を予測しましょう。', tryPrompt: '先頭や末尾の値を探し、比較回数が位置によって変わることを確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I25', exampleId: 'I25-EX1',
+    sections: [
+      { heading: '乱数は決めた範囲から値を選ぶ', paragraphs: ['乱数は、実行のたびに変わる値を生成します。このランナーの乱数関数は0以上1未満の小数を返します。', '同じコードでも出力が毎回同じとは限りません。教材検査では決め打ちの値と比較せず、仕様で定めた範囲に入ることを繰り返し確認します。'] },
+      { heading: '範囲を変換して使う', paragraphs: ['0以上1未満の値に定数を掛けると、範囲も同じ倍率で変わります。整数範囲へ変換する場合は、問題中の端点の含み方と切り捨て方法を確認します。'] },
+    ],
+    example: { code: 'sample = 乱数()\n表示する(sample)', input: '', expectedOutput: [], expectedOutputRanges: [{ min: 0, max: 1, maxInclusive: false }], predictPrompt: '出力が取りうる下端と上端を確認しましょう。', tryPrompt: '何度か実行し、毎回0以上1未満に収まるか確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I26', exampleId: 'I26-EX1',
+    sections: [
+      { heading: '試行回数と成功回数を分けて数える', paragraphs: ['反復試行では、決めた回数だけ乱数を生成します。成功条件を満たした回だけsuccess_countを増やし、試行回数とは別に管理します。', 'このモデルは乱数が0.3未満なら成功と定義します。連続値の一様乱数を仮定すれば成功確率は0.3ですが、有限回の結果は毎回変動します。'] },
+      { heading: '結果を確率そのものと混同しない', paragraphs: ['10回中の成功回数は0〜10の整数です。成功割合success_count÷trial_countは観測値で、0.3と必ず一致するわけではありません。'] },
+    ],
+    example: { code: 'trial_count = 10\nsuccess_count = 0\ni を 1 から trial_count まで 1 ずつ増やしながら繰り返す:\n｜  sample = 乱数()\n｜  もし sample < 0.3 ならば:\n｜  ｜  success_count = success_count + 1\n表示する(trial_count)\n表示する(success_count)', input: '', expectedOutput: [], expectedOutputRanges: [{ min: 10, max: 10, maxInclusive: true }, { min: 0, max: 10, maxInclusive: true }], predictPrompt: '固定される試行回数と変動する成功回数の範囲を予測します。', tryPrompt: '繰り返し回数を100に変え、成功割合が0.3付近でも毎回異なることを確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I27', exampleId: 'I27-EX1',
+    sections: [
+      { heading: '到着時刻・開始時刻・終了時刻', paragraphs: ['処理を一つの窓口で順に行うとき、開始時刻は到着時刻と窓口が空く時刻の遅い方です。終了時刻は開始時刻に処理時間を加えます。', '待ち時間は開始時刻から到着時刻を引いた値です。時刻そのものと、時刻どうしの差である経過時間を区別します。'] },
+      { heading: '直前の終了状態を次へ渡す', paragraphs: ['finishを更新しながら次の到着を処理します。新しい客が到着する前に窓口が空いていれば待ち時間は0、まだ処理中なら終了まで待ちます。'] },
+    ],
+    example: { code: 'arrival[0] = 0\narrival[1] = 2\narrival[2] = 5\nduration[0] = 3\nduration[1] = 2\nduration[2] = 1\nfinish = 0\ntotal_wait = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  start = 最大値(arrival[i], finish)\n｜  total_wait = total_wait + start - arrival[i]\n｜  finish = start + duration[i]\n表示する(finish)\n表示する(total_wait)', input: '', expectedOutput: ['6', '1'], predictPrompt: '各客の開始・終了時刻と待ち時間を順に追いましょう。', tryPrompt: '2人目の到着を4へ変え、窓口が空いて待ち時間がなくなるケースと比べます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I28', exampleId: 'I28-EX1',
+    sections: [
+      { heading: '現実の条件を変数と規則へ置き換える', paragraphs: ['モデル化では、対象・状態・時間単位・更新規則を決め、必要な情報を変数にします。現実の全てを表すのではなく、問いに必要な条件を選びます。', '在庫モデルでは、初期在庫に入荷を加え、販売数を引きます。在庫が負にならない制約を入れるかどうかも仕様として決めます。'] },
+      { heading: '日ごとの状態遷移を追う', paragraphs: ['例では毎日、朝の入荷を加えてから販売します。更新の順序が逆なら、その日の販売に使える在庫が変わります。'] },
+    ],
+    example: { code: 'stock = 5\narrival[0] = 3\nsales[0] = 4\narrival[1] = 0\nsales[1] = 2\ni を 0 から 1 まで 1 ずつ増やしながら繰り返す:\n｜  stock = stock + arrival[i]\n｜  stock = stock - sales[i]\n表示する(stock)', input: '', expectedOutput: ['2'], predictPrompt: '各日の入荷と販売を反映した後の在庫を予測しましょう。', tryPrompt: '入荷と販売の処理順を逆にした場合、現実のどの条件を別に表す必要があるか考えます。', indexBase: 0 },
   },
 ];
 

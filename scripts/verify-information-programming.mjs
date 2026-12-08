@@ -62,11 +62,16 @@ for (const lesson of reviewable) {
   assert(content?.sections.length, `${lesson.id} is marked reviewed without lesson text.`);
   assert(content.exampleId && content.example.code.trim(), `${lesson.id} is missing a named runnable example.`);
   assert(content.example.code.trim().length > 0, `${lesson.id} has an empty example.`);
+  assert(content.example.executionMode === undefined || content.example.executionMode === 'runnable' || content.example.executionMode === 'read-only', `${lesson.id} has an unknown execution mode.`);
   const questions = lessonQuestions.filter((question) => question.lessonId === lesson.id);
   assert(questions.length === 3, `${lesson.id} needs three checked questions.`);
   for (const question of questions) {
     assert(question.options.length >= 2 && question.answerIndex >= 0 && question.answerIndex < question.options.length, `${question.id} has an invalid answer.`);
     assert(question.explanation.trim().length > 0, `${question.id} has no explanation.`);
+  }
+  if (content.example.executionMode === 'read-only') {
+    assert(content.example.executionNotice?.trim(), `${lesson.id} needs a clear read-only execution notice.`);
+    continue;
   }
   const output = [];
   const generator = createPseudoLangRunner(content.example.code, content.example.input, content.example.indexBase === 1, { current: output });
@@ -77,7 +82,30 @@ for (const lesson of reviewable) {
     if (++steps > 10000) throw new Error(`${lesson.id} exceeded the verification step cap.`);
     execution = generator.next();
   }
-  assert(JSON.stringify(output) === JSON.stringify(content.example.expectedOutput), `${lesson.id} expected ${JSON.stringify(content.example.expectedOutput)} but produced ${JSON.stringify(output)}.`);
+  if (content.example.expectedOutputRanges) {
+    assert(output.length === content.example.expectedOutputRanges.length, `${lesson.id} produced an unexpected number of output values.`);
+    for (const [outputIndex, range] of content.example.expectedOutputRanges.entries()) {
+      const value = Number(output[outputIndex]);
+      assert(Number.isFinite(value) && value >= range.min && (range.maxInclusive ? value <= range.max : value < range.max), `${lesson.id} output ${outputIndex + 1} is outside its declared range: ${output[outputIndex]}.`);
+    }
+    for (let trial = 0; trial < 24; trial += 1) {
+      const repeatOutput = [];
+      const repeatRunner = createPseudoLangRunner(content.example.code, content.example.input, content.example.indexBase === 1, { current: repeatOutput });
+      let repeatExecution = repeatRunner.next();
+      let repeatSteps = 0;
+      while (!repeatExecution.done) {
+        if (++repeatSteps > 10000) throw new Error(`${lesson.id} random output trial exceeded the verification step cap.`);
+        repeatExecution = repeatRunner.next();
+      }
+      assert(repeatOutput.length === content.example.expectedOutputRanges.length, `${lesson.id} random trial produced an unexpected output count.`);
+      for (const [outputIndex, range] of content.example.expectedOutputRanges.entries()) {
+        const value = Number(repeatOutput[outputIndex]);
+        assert(Number.isFinite(value) && value >= range.min && (range.maxInclusive ? value <= range.max : value < range.max), `${lesson.id} random trial output ${outputIndex + 1} is out of range.`);
+      }
+    }
+  } else {
+    assert(JSON.stringify(output) === JSON.stringify(content.example.expectedOutput), `${lesson.id} expected ${JSON.stringify(content.example.expectedOutput)} but produced ${JSON.stringify(output)}.`);
+  }
   const verifyAdditionalCase = (code, input, expectedOutput, indexBase, label) => {
     const caseOutput = [];
     const caseRunner = createPseudoLangRunner(code, input ?? '', indexBase === 1, { current: caseOutput });
