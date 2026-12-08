@@ -467,10 +467,10 @@ export const lessonContents: PublishedLessonContent[] = [
   {
     lessonId: 'I27', exampleId: 'I27-EX1',
     sections: [
-      { heading: '到着時刻・開始時刻・終了時刻', paragraphs: ['処理を一つの窓口で順に行うとき、開始時刻は到着時刻と窓口が空く時刻の遅い方です。終了時刻は開始時刻に処理時間を加えます。', '待ち時間は開始時刻から到着時刻を引いた値です。時刻そのものと、時刻どうしの差である経過時間を区別します。'] },
+      { heading: '到着時刻・開始時刻・終了時刻', paragraphs: ['処理を一つの窓口で順に行うとき、開始時刻は到着時刻と窓口が空く時刻の遅い方です。終了時刻は開始時刻に処理時間を加えます。この例の単位は分です。', '待ち時間は開始時刻から到着時刻を引いた値です。時刻そのものと、時刻どうしの差である経過時間を区別します。'] },
       { heading: '直前の終了状態を次へ渡す', paragraphs: ['finishを更新しながら次の到着を処理します。新しい客が到着する前に窓口が空いていれば待ち時間は0、まだ処理中なら終了まで待ちます。'] },
     ],
-    example: { code: 'arrival[0] = 0\narrival[1] = 2\narrival[2] = 5\nduration[0] = 3\nduration[1] = 2\nduration[2] = 1\nfinish = 0\ntotal_wait = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  start = 最大値(arrival[i], finish)\n｜  total_wait = total_wait + start - arrival[i]\n｜  finish = start + duration[i]\n表示する(finish)\n表示する(total_wait)', input: '', expectedOutput: ['6', '1'], predictPrompt: '各客の開始・終了時刻と待ち時間を順に追いましょう。', tryPrompt: '2人目の到着を4へ変え、窓口が空いて待ち時間がなくなるケースと比べます。', indexBase: 0 },
+    example: { code: 'arrival[0] = 0\narrival[1] = 2\narrival[2] = 5\nduration[0] = 3\nduration[1] = 2\nduration[2] = 1\nfinish = 0\ntotal_wait = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  start = 最大値(arrival[i], finish)\n｜  total_wait = total_wait + start - arrival[i]\n｜  finish = start + duration[i]\n表示する(finish)\n表示する(total_wait)', input: '', expectedOutput: ['6', '1'], predictPrompt: '各客の開始・終了時刻と待ち時間を順に追いましょう。', tryPrompt: '2人目の到着を4へ変え、窓口が空いて待ち時間がなくなるケースと比べます。', indexBase: 0, timeAxis: { arrivalArray: 'arrival', startVariable: 'start', finishVariable: 'finish', indexVariable: 'i', indexBase: 0, entityLabel: '客', unit: '分' } },
   },
   {
     lessonId: 'I28', exampleId: 'I28-EX1',
@@ -605,10 +605,10 @@ export const lessonContents: PublishedLessonContent[] = [
   {
     lessonId: 'A16', exampleId: 'A16-EX1',
     sections: [
-      { heading: '到着時刻と処理時間から待ちを求める', paragraphs: ['一つの窓口へ順に到着する客を扱います。開始は到着時刻と直前の終了時刻の大きい方、待ち時間は開始から到着を引いた値です。', '同時刻に到着した客の順序は入力順とするモデルです。並べ替えが必要なら、その規則も仕様に含めます。'] },
+      { heading: '到着時刻と処理時間から待ちを求める', paragraphs: ['一つの窓口へ順に到着する客を扱います。開始は到着時刻と直前の終了時刻の大きい方、待ち時間は開始から到着を引いた値です。この例の単位は分です。', '同時刻に到着した客の順序は入力順とするモデルです。並べ替えが必要なら、その規則も仕様に含めます。'] },
       { heading: '合計待ち時間を更新する', paragraphs: ['各客の待ちを積算し、処理後の終了時刻を次の客へ渡します。到着順に処理する前提と、複数窓口を扱わない制限を読み取ります。'] },
     ],
-    example: { code: 'arrival[0] = 0\narrival[1] = 1\narrival[2] = 2\nduration[0] = 3\nduration[1] = 2\nduration[2] = 1\nfinish = 0\ntotal_wait = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  start = 最大値(arrival[i], finish)\n｜  total_wait = total_wait + start - arrival[i]\n｜  finish = start + duration[i]\n表示する(finish)\n表示する(total_wait)', input: '', expectedOutput: ['6', '5'], predictPrompt: '到着・開始・終了と客ごとの待ち時間を順に求めます。', tryPrompt: '到着時刻を0,3,5へ変え、待ち時間が0になる客を確かめます。', indexBase: 0 },
+    example: { code: 'arrival[0] = 0\narrival[1] = 1\narrival[2] = 2\nduration[0] = 3\nduration[1] = 2\nduration[2] = 1\nfinish = 0\ntotal_wait = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  start = 最大値(arrival[i], finish)\n｜  total_wait = total_wait + start - arrival[i]\n｜  finish = start + duration[i]\n表示する(finish)\n表示する(total_wait)', input: '', expectedOutput: ['6', '5'], predictPrompt: '到着・開始・終了と客ごとの待ち時間を順に求めます。', tryPrompt: '到着時刻を0,3,5へ変え、待ち時間が0になる客を確かめます。', indexBase: 0, timeAxis: { arrivalArray: 'arrival', startVariable: 'start', finishVariable: 'finish', indexVariable: 'i', indexBase: 0, entityLabel: '客', unit: '分' } },
   },
   {
     lessonId: 'A17', exampleId: 'A17-EX1',

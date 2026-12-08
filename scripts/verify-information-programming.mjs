@@ -16,6 +16,7 @@ const { createPseudoLangRunner } = require('../src/lib/pseudoLangRunner.ts');
 const { comprehensiveProblems } = require('../src/data/information-programming/comprehensive.ts');
 const { compareInformationExtrema, compareInformationSearches, compareInformationSorts } = require('../src/lib/informationSortComparison.ts');
 const { getInformationProgrammingOptionOrder } = require('../src/lib/informationProgrammingOptions.ts');
+const { deriveInformationTimeline } = require('../src/lib/informationProgrammingTimeline.ts');
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -192,10 +193,12 @@ for (const lesson of reviewable) {
   }
   const output = [];
   const generator = createPseudoLangRunner(content.example.code, content.example.input, content.example.indexBase === 1, { current: output });
+  const timeAxisFrames = [];
   let execution = generator.next();
   let steps = 0;
   while (!execution.done) {
     assert(Number.isInteger(execution.value.line) && execution.value.line >= 0 && execution.value.line < content.example.code.split('\n').length, `${lesson.id} emitted an invalid zero-based source line.`);
+    if (content.example.timeAxis) timeAxisFrames.push({ line: execution.value.line, variables: structuredClone(execution.value.getVars()) });
     if (++steps > 10000) throw new Error(`${lesson.id} exceeded the verification step cap.`);
     execution = generator.next();
   }
@@ -222,6 +225,36 @@ for (const lesson of reviewable) {
     }
   } else {
     assert(JSON.stringify(output) === JSON.stringify(content.example.expectedOutput), `${lesson.id} expected ${JSON.stringify(content.example.expectedOutput)} but produced ${JSON.stringify(output)}.`);
+  }
+  if (content.example.timeAxis) {
+    const config = content.example.timeAxis;
+    assert(config.unit === '分' && config.entityLabel.trim() && config.indexBase === content.example.indexBase, `${lesson.id} has an incomplete or inconsistent time-axis configuration.`);
+    const rows = deriveInformationTimeline(timeAxisFrames, content.example.code, config);
+    const expected = lesson.id === 'I27'
+      ? [[0, 0, 3], [2, 3, 5], [5, 5, 6]]
+      : lesson.id === 'A16'
+        ? [[0, 0, 3], [1, 3, 5], [2, 5, 6]]
+        : null;
+    assert(expected && JSON.stringify(rows.map(({ arrival, start, finish }) => [arrival, start, finish])) === JSON.stringify(expected), `${lesson.id} timeline does not match actual execution frames.`);
+    const firstTimelineFrame = timeAxisFrames.findIndex((_, index) => deriveInformationTimeline(timeAxisFrames.slice(0, index + 1), content.example.code, config).length === 1);
+    assert(firstTimelineFrame >= 0, `${lesson.id} timeline must reveal entities only as their execution completes.`);
+
+    const changedArrivalCode = content.example.code.replace(/arrival\[1\] = \d+/, 'arrival[1] = 4');
+    const changedOutput = [];
+    const changedRunner = createPseudoLangRunner(changedArrivalCode, content.example.input, content.example.indexBase === 1, { current: changedOutput });
+    const changedFrames = [];
+    let changedExecution = changedRunner.next();
+    while (!changedExecution.done) {
+      changedFrames.push({ line: changedExecution.value.line, variables: structuredClone(changedExecution.value.getVars()) });
+      changedExecution = changedRunner.next();
+    }
+    const changedRows = deriveInformationTimeline(changedFrames, changedArrivalCode, config);
+    const changedExpected = lesson.id === 'I27' ? [[0, 0, 3], [4, 4, 6], [5, 6, 7]] : [[0, 0, 3], [4, 4, 6], [2, 6, 7]];
+    assert(JSON.stringify(changedRows.map(({ arrival, start, finish }) => [arrival, start, finish])) === JSON.stringify(changedExpected), `${lesson.id} timeline did not follow edited input values.`);
+    assert(deriveInformationTimeline(changedFrames, changedArrivalCode.replace(/finish = start \+ duration\[i\]/, 'done = start + duration[i]'), config).length === 0, `${lesson.id} timeline must hide itself when its configured finish value is no longer produced.`);
+    assert(deriveInformationTimeline(changedFrames, changedArrivalCode.replace('start = 最大値(arrival[i], finish)', 'begin = 最大値(arrival[i], finish)'), config).length === 0, `${lesson.id} timeline must not reuse a stale start value.`);
+  } else {
+    assert(content.example.timeAxis === undefined, `${lesson.id} unexpectedly enables a time-axis visualizer.`);
   }
   const verifyAdditionalCase = (code, input, expectedOutput, indexBase, label) => {
     const caseOutput = [];
