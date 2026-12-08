@@ -120,6 +120,19 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
     return () => window.clearInterval(timer);
   }, [advance, isPlaying, speed]);
 
+  useEffect(() => {
+    const pausePlayback = () => setIsPlaying(false);
+    const pauseWhenHidden = () => {
+      if (document.visibilityState === 'hidden') pausePlayback();
+    };
+    document.addEventListener('visibilitychange', pauseWhenHidden);
+    window.addEventListener('pagehide', pausePlayback);
+    return () => {
+      document.removeEventListener('visibilitychange', pauseWhenHidden);
+      window.removeEventListener('pagehide', pausePlayback);
+    };
+  }, []);
+
   const lineCount = Math.max(1, code.split('\n').length);
   const arrayVariables = currentFrame
     ? Object.entries(currentFrame.variables).filter((entry): entry is [string, unknown[]] => Array.isArray(entry[1]) && !entry[1].some(Array.isArray))
