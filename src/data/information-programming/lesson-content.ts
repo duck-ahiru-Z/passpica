@@ -5,7 +5,7 @@ export const lessonContents: PublishedLessonContent[] = [
     lessonId: 'B01',
     exampleId: 'B01-EX1',
     sections: [
-      { heading: 'プログラムは命令の列', paragraphs: ['プログラムは、コンピュータにしてほしいことを順に書いたものです。上から1行ずつ実行し、表示する命令に出会うと、その内容が結果に加わります。', '共通テストのプログラム表記は特定の言語そのものではありません。この練習画面では既存の擬似言語エディタが受け付ける表記を実行します。問題文に独自の約束があるときは、その約束を優先します。'] },
+      { heading: 'プログラムは命令の列', paragraphs: ['プログラムは、コンピュータにしてほしいことを順に書いたものです。上から1行ずつ実行し、表示する命令に出会うと、その内容が結果に加わります。', '共通テストの例では、変数名は英字で始まり、添字は指定がなければ0から数えます。この教材の例もその基本に合わせています。実行器のため制御ブロックなどの表示は一部異なるので、問題冊子に独自の約束があればそちらを優先します。'] },
       { heading: '実行前に予測する', paragraphs: ['次の例は、メッセージを2回表示します。実行前に、表示順と行ごとの内容を声に出して予測してみましょう。', '初級では、まず命令を一つずつ追います。途中の値や結果を紙に書くと、読み違いを見つけやすくなります。'] },
     ],
     example: { code: '表示する("準備をします")\n表示する("記録を始めます")', input: '', expectedOutput: ['準備をします', '記録を始めます'], predictPrompt: '2行の命令はどの順番で実行され、何が表示されるでしょうか。', tryPrompt: '2行の間に「確認します」を表示する命令を加えて、実行結果を確かめましょう。', indexBase: 0 },
@@ -14,37 +14,37 @@ export const lessonContents: PublishedLessonContent[] = [
     lessonId: 'B02',
     exampleId: 'B02-EX1',
     sections: [
-      { heading: '名前を付けて値を覚える', paragraphs: ['変数は、値を入れておく名前付きの場所です。たとえば `人数` という名前に 3 を入れると、後の命令で `人数` を使ってその値を取り出せます。', '変数名と値は別のものです。値を変えると、同じ変数名から新しい値が読めます。'] },
-      { heading: '値の流れを追う', paragraphs: ['例では最初に `人数` に 3 を入れ、次の行でその値を表示します。実行中の変数欄は、このプログラムが実際に持っている値を表示します。'] },
+      { heading: '名前を付けて値を覚える', paragraphs: ['変数は、値を入れておく名前付きの場所です。たとえば `ninzu` という名前に 3 を入れると、後の命令で `ninzu` を使ってその値を取り出せます。', '変数名と値は別のものです。値を変えると、同じ変数名から新しい値が読めます。'] },
+      { heading: '値の流れを追う', paragraphs: ['例ではninzu（人数）に3を入れ、次の行でその値を表示します。実行中の変数欄は、このプログラムが実際に持っている値を表示します。'] },
     ],
-    example: { code: '人数 = 3\n表示する(人数)', input: '', expectedOutput: ['3'], predictPrompt: '表示する命令が読む値は、変数名でしょうか、それとも変数に入っている値でしょうか。', tryPrompt: '最初の値を5に変えて実行し、変数欄と表示結果の両方を確認しましょう。', indexBase: 0 },
+    example: { code: 'ninzu = 3\n表示する(ninzu)', input: '', expectedOutput: ['3'], predictPrompt: '表示する命令が読む値は、変数名でしょうか、それとも変数に入っている値でしょうか。', tryPrompt: '最初の値を5に変えて実行し、変数欄と表示結果の両方を確認しましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B03',
     exampleId: 'B03-EX1',
     sections: [
-      { heading: '代入では右辺を先に計算する', paragraphs: ['代入は、右側の式を計算し、その結果を左側の変数に保存する命令です。`残り = 12 - 4` なら、まず 12 - 4 を計算し、その結果の 8 を `残り` に入れます。', '等号は数学の等式と同じ読み方ではありません。この表記では、左側が保存先、右側が計算する式です。'] },
-      { heading: '計算結果を確かめる', paragraphs: ['代入の後で変数を表示すると、計算した結果が保存されたことを確かめられます。右辺に変数がある場合も、右辺を評価してから左辺を更新します。'] },
+      { heading: '代入では右辺を先に計算する', paragraphs: ['代入は、右側の式を計算し、その結果を左側の変数に保存する命令です。`nokori = 12 - 4` なら、まず 12 - 4 を計算し、その結果の 8 を `nokori` に入れます。', '等号は数学の等式と同じ読み方ではありません。この表記では、左側が保存先、右側が計算する式です。'] },
+      { heading: '計算結果を確かめる', paragraphs: ['代入の後で変数を表示すると、計算した結果が保存されたことを確かめられます。例のnokoriは「残り」を表す変数名です。右辺に変数がある場合も、右辺を評価してから左辺を更新します。'] },
     ],
-    example: { code: '残り = 12 - 4\n表示する(残り)', input: '', expectedOutput: ['8'], predictPrompt: '変数「残り」に保存される値を、表示する前に計算してみましょう。', tryPrompt: '12を自分の好きな数に変え、右辺の計算と保存された値が一致するか確認しましょう。', indexBase: 0 },
+    example: { code: 'nokori = 12 - 4\n表示する(nokori)', input: '', expectedOutput: ['8'], predictPrompt: '変数「残り」に保存される値を、表示する前に計算してみましょう。', tryPrompt: '12を自分の好きな数に変え、右辺の計算と保存された値が一致するか確認しましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B04',
     exampleId: 'B04-EX1',
     sections: [
-      { heading: '今の値を使って更新する', paragraphs: ['点数 = 点数 + 3 は数学の等式を解く式ではありません。右辺を先に計算し、その結果を同じ名前の変数へ入れ直す命令です。', '点数が4なら、右辺の4 + 3を計算して7を保存します。命令の前後で変数の値を書き分けると、更新の意味が見えます。'] },
+      { heading: '今の値を使って更新する', paragraphs: ['tensu（点数）= tensu + 3 は数学の等式を解く式ではありません。右辺を先に計算し、その結果を同じ名前の変数へ入れ直す命令です。', '点数が4なら、右辺の4 + 3を計算して7を保存します。命令の前後で変数の値を書き分けると、更新の意味が見えます。'] },
       { heading: '更新後の値を確認する', paragraphs: ['例では1行目で4を入れ、2行目で3を足した値に更新し、3行目で表示します。実行行を進め、どの行で値が変わるか確認してください。'] },
     ],
-    example: { code: '点数 = 4\n点数 = 点数 + 3\n表示する(点数)', input: '', expectedOutput: ['7'], predictPrompt: '2行目を実行した直後、点数にはいくつが保存されますか。', tryPrompt: '加える数を変え、更新前と更新後の値を変数欄で比べてみましょう。', indexBase: 0 },
+    example: { code: 'tensu = 4\ntensu = tensu + 3\n表示する(tensu)', input: '', expectedOutput: ['7'], predictPrompt: '2行目を実行した直後、点数にはいくつが保存されますか。', tryPrompt: '加える数を変え、更新前と更新後の値を変数欄で比べてみましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B05',
     exampleId: 'B05-EX1',
     sections: [
       { heading: '数値と文字列は型が違う', paragraphs: ['数値の5は計算に使う値です。引用符で囲んだ"5"は文字列で、数字の形をした文字として扱います。見た目が似ていても、役割が異なります。', '文字列を数値へ変換できるかは、問題文や実行環境の仕様を確認します。ここでは数値の加算と文字列の表示を分けて確かめます。'] },
-      { heading: '値を一つずつ確かめる', paragraphs: ['1行目では数値、2行目では文字列を変数に入れます。3行目の加算ができるのは数値の変数です。変数欄の値と、表示された内容を照らし合わせましょう。'] },
+      { heading: '値を一つずつ確かめる', paragraphs: ['kazu（数）には数値を、moji（文字）には文字列を入れます。3行目の加算ができるのは数値の変数です。変数欄の値と、表示された内容を照らし合わせましょう。'] },
     ],
-    example: { code: '数 = 5\n文字 = "5"\n表示する(数 + 1)\n表示する(文字)', input: '', expectedOutput: ['6', '5'], predictPrompt: '3行目の加算に使われるのは数と文字のどちらですか。4行目の表示も予測しましょう。', tryPrompt: '数を別の整数に変え、文字の値は変えずに実行結果を比べましょう。', indexBase: 0 },
+    example: { code: 'kazu = 5\nmoji = "5"\n表示する(kazu + 1)\n表示する(moji)', input: '', expectedOutput: ['6', '5'], predictPrompt: '3行目の加算に使われるのは数と文字のどちらですか。4行目の表示も予測しましょう。', tryPrompt: '数を別の整数に変え、文字の値は変えずに実行結果を比べましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B06',
@@ -53,25 +53,25 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '計算には順序がある', paragraphs: ['括弧がなければ、掛け算・割り算を足し算・引き算より先に計算します。同じ優先順位の演算は、左から順に計算します。', '式を読むときは、先に行う演算を小さく囲むと整理できます。括弧は計算するまとまりを明示します。'] },
       { heading: '括弧の有無を比べる', paragraphs: ['最初の式は2 + (3 × 4)なので14です。次の式は(2 + 3) × 4なので20です。括弧の位置が変わると結果も変わることを実行して確かめます。'] },
     ],
-    example: { code: '先に掛ける = 2 + 3 * 4\n先に足す = (2 + 3) * 4\n表示する(先に掛ける)\n表示する(先に足す)', input: '', expectedOutput: ['14', '20'], predictPrompt: '上の式と括弧付きの式をそれぞれ計算し、結果の違いを予測しましょう。', tryPrompt: '括弧の位置を変えた式を作り、手計算と実行結果を照合しましょう。', indexBase: 0 },
+    example: { code: 'saki_kakeru = 2 + 3 * 4\nsaki_tasu = (2 + 3) * 4\n表示する(saki_kakeru)\n表示する(saki_tasu)', input: '', expectedOutput: ['14', '20'], predictPrompt: '上の式と括弧付きの式をそれぞれ計算し、結果の違いを予測しましょう。', tryPrompt: '括弧の位置を変えた式を作り、手計算と実行結果を照合しましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B07',
     exampleId: 'B07-EX1',
     sections: [
       { heading: '商と余りを分ける', paragraphs: ['17を5で割ると、5が3回入り、2が余ります。整数除算の÷は商の3を、%は余りの2を求めます。', '商と余りは別の情報です。個数のまとまりと、最後に残る数のどちらを問われているか、問題文から見分けましょう。'] },
-      { heading: '割り算の関係を確かめる', paragraphs: ['割る数 × 商 + 余り = 割られる数となります。例では5 × 3 + 2 = 17です。また、余りは0以上で割る数より小さくなります（正の整数どうしの割り算）。'] },
+      { heading: '割り算の関係を確かめる', paragraphs: ['例ではsho（商）が3、amari（余り）が2です。割る数 × 商 + 余り = 割られる数なので、5 × 3 + 2 = 17となります。また、余りは0以上で割る数より小さくなります（正の整数どうしの割り算）。'] },
     ],
-    example: { code: '商 = 17 ÷ 5\n余り = 17 % 5\n表示する(商)\n表示する(余り)', input: '', expectedOutput: ['3', '2'], predictPrompt: '17 ÷ 5 の商と、17 % 5 の余りを別々に予測しましょう。', tryPrompt: '17と5を別の正の整数に変え、商×割る数+余りで元の数に戻るか確認します。', indexBase: 0 },
+    example: { code: 'sho = 17 ÷ 5\namari = 17 % 5\n表示する(sho)\n表示する(amari)', input: '', expectedOutput: ['3', '2'], predictPrompt: '17 ÷ 5 の商と、17 % 5 の余りを別々に予測しましょう。', tryPrompt: '17と5を別の正の整数に変え、商×割る数+余りで元の数に戻るか確認します。', indexBase: 0 },
   },
   {
     lessonId: 'B08',
     exampleId: 'B08-EX1',
     sections: [
       { heading: '入力命令で値を受け取る', paragraphs: ['【整数を入力】は、実行時に与えられた入力を整数として読み取ります。入力が必要な命令に到達すると、入力欄の先頭から値を一つ受け取ります。', 'コメントは#から行末までの説明文で、実行されません。問題文に入力の個数や順番が指定されているときは、その順に与えます。'] },
-      { heading: '入力から出力まで追う', paragraphs: ['この例では入力68を点数に保存してから表示します。入力欄を変え、入力値が変数と表示結果へ反映されることを確かめましょう。'] },
+      { heading: '入力から出力まで追う', paragraphs: ['この例では入力68をtensu（点数）に保存してから表示します。入力欄を変え、入力値が変数と表示結果へ反映されることを確かめましょう。'] },
     ],
-    example: { code: '点数 = 【整数を入力】\n# 入力した点数を表示する\n表示する(点数)', input: '68', expectedOutput: ['68'], predictPrompt: '入力欄の値は、どの変数に保存されてから表示されますか。', tryPrompt: '入力欄を別の整数に変えて実行し、コメント行で値が変化しないことも確認しましょう。', indexBase: 0 },
+    example: { code: 'tensu = 【整数を入力】\n# 入力した点数を表示する\n表示する(tensu)', input: '68', expectedOutput: ['68'], predictPrompt: '入力欄の値は、どの変数に保存されてから表示されますか。', tryPrompt: '入力欄を別の整数に変えて実行し、コメント行で値が変化しないことも確認しましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B09',
@@ -87,18 +87,18 @@ export const lessonContents: PublishedLessonContent[] = [
     exampleId: 'B10-EX1',
     sections: [
       { heading: '条件が真のときだけ進む', paragraphs: ['もし～ならばは、条件を調べ、真のときに限って内側の命令を実行します。条件が偽なら、内側を飛ばして次の行へ進みます。', '字下げされた行が条件に応じて実行される部分です。どの行が内側かを先に確認しましょう。'] },
-      { heading: '条件と実行行を対応させる', paragraphs: ['例では気温が25以上なら「暑い」と表示します。実行行を一つずつ進め、条件判定の後で内側の命令が実行されるか見ます。'] },
+      { heading: '条件と実行行を対応させる', paragraphs: ['例のkionは気温を表す変数です。気温が25以上なら「暑い」と表示します。実行行を一つずつ進め、条件判定の後で内側の命令が実行されるか見ます。'] },
     ],
-    example: { code: '気温 = 27\nもし 気温 >= 25 ならば:\n｜  表示する("暑い")\n表示する("計測終了")', input: '', expectedOutput: ['暑い', '計測終了'], predictPrompt: '条件が真のとき、表示される2つの文の順序はどうなりますか。', tryPrompt: '気温を24に変え、条件内の命令だけが実行されなくなることを確かめましょう。', indexBase: 0 },
+    example: { code: 'kion = 27\nもし kion >= 25 ならば:\n｜  表示する("暑い")\n表示する("計測終了")', input: '', expectedOutput: ['暑い', '計測終了'], predictPrompt: '条件が真のとき、表示される2つの文の順序はどうなりますか。', tryPrompt: '気温を24に変え、条件内の命令だけが実行されなくなることを確かめましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B11',
     exampleId: 'B11-EX1',
     sections: [
       { heading: '二つの経路を選ぶ', paragraphs: ['そうでなければは、直前のもしの条件が偽のときに実行されます。条件が真ならもし側、偽ならそうでなければ側の片方だけを選びます。', '両方のブロックが実行されるわけではありません。最後にブロックの外へ戻ります。'] },
-      { heading: '真と偽を追う', paragraphs: ['例では残りが0なら「満席」、それ以外なら「空きあり」と表示します。0と正の値の両方で試し、選ばれる経路を比べます。'] },
+      { heading: '真と偽を追う', paragraphs: ['例のnokoriは残り冊数です。nokoriが0なら「満席」、それ以外なら「空きあり」と表示します。0と正の値の両方で試し、選ばれる経路を比べます。'] },
     ],
-    example: { code: '残り = 2\nもし 残り == 0 ならば:\n｜  表示する("満席")\nそうでなければ:\n｜  表示する("空きあり")', input: '', expectedOutput: ['空きあり'], predictPrompt: '残りが2なので、もしとそうでなければのどちらが実行されますか。', tryPrompt: '残りを0に変え、もう一方の経路だけが選ばれることを確かめましょう。', indexBase: 0 },
+    example: { code: 'nokori = 2\nもし nokori == 0 ならば:\n｜  表示する("満席")\nそうでなければ:\n｜  表示する("空きあり")', input: '', expectedOutput: ['空きあり'], predictPrompt: '残りが2なので、もしとそうでなければのどちらが実行されますか。', tryPrompt: '残りを0に変え、もう一方の経路だけが選ばれることを確かめましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B12',
@@ -107,16 +107,16 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '上から調べ、最初に合う経路へ', paragraphs: ['もし・そうでなくもし・そうでなければを並べると、条件は上から順に調べられます。最初に真になったブロックだけが実行され、残りの条件は調べません。', '境界が重なる条件では順番が結果を左右します。先に広すぎる条件を書いて後の条件が選ばれなくなっていないか確認します。'] },
       { heading: '条件を上から確かめる', paragraphs: ['点数が80以上ならA、60以上ならB、それ以外ならCです。点数75では最初の条件は偽、次の条件が真となります。'] },
     ],
-    example: { code: '点数 = 75\nもし 点数 >= 80 ならば:\n｜  表示する("A")\nそうでなくもし 点数 >= 60 ならば:\n｜  表示する("B")\nそうでなければ:\n｜  表示する("C")', input: '', expectedOutput: ['B'], predictPrompt: '75は80以上ではありません。次にどの条件を調べるでしょうか。', tryPrompt: '点数を80、60、59に変え、境目ごとに選ばれる結果を確かめましょう。', indexBase: 0 },
+    example: { code: 'tensu = 75\nもし tensu >= 80 ならば:\n｜  表示する("A")\nそうでなくもし tensu >= 60 ならば:\n｜  表示する("B")\nそうでなければ:\n｜  表示する("C")', input: '', expectedOutput: ['B'], predictPrompt: '75は80以上ではありません。次にどの条件を調べるでしょうか。', tryPrompt: '点数を80、60、59に変え、境目ごとに選ばれる結果を確かめましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B13',
     exampleId: 'B13-EX1',
     sections: [
       { heading: '条件を組み合わせる', paragraphs: ['かつ（AND）は左右の条件が両方真のとき真です。または（OR）は少なくとも片方が真なら真です。でない（NOT）は真偽を反転します。', '問題文の「両方」「少なくとも一方」「～ではない」を、それぞれ対応する論理演算に置き換えます。'] },
-      { heading: '表で一つずつ評価する', paragraphs: ['例では会員で、かつ残り冊数があるときだけ貸し出せます。二つの値を一つずつ条件に当てはめ、最後に全体の結果を決めます。'] },
+      { heading: '表で一つずつ評価する', paragraphs: ['例のkaiinは会員かどうか、nokoriは残り冊数を表します。両方の値を一つずつ条件に当てはめ、最後に全体の結果を決めます。'] },
     ],
-    example: { code: '会員 = 1\n残り冊数 = 2\nもし 会員 == 1 かつ 残り冊数 > 0 ならば:\n｜  表示する("貸し出せます")\nそうでなければ:\n｜  表示する("貸し出せません")', input: '', expectedOutput: ['貸し出せます'], predictPrompt: '条件を二つに分け、それぞれ真か偽かを先に予測しましょう。', tryPrompt: '会員または残り冊数の値を変えて、ANDでは両方の条件が必要なことを確認しましょう。', indexBase: 0 },
+    example: { code: 'kaiin = 1\nnokori = 2\nもし kaiin == 1 かつ nokori > 0 ならば:\n｜  表示する("貸し出せます")\nそうでなければ:\n｜  表示する("貸し出せません")', input: '', expectedOutput: ['貸し出せます'], predictPrompt: '条件を二つに分け、それぞれ真か偽かを先に予測しましょう。', tryPrompt: '会員または残り冊数の値を変えて、ANDでは両方の条件が必要なことを確認しましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B14',
@@ -125,7 +125,7 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '境界の値を試す', paragraphs: ['「60点以上」と「60点より大きい」は、60点の扱いが異なります。以上には境界と同じ値が含まれますが、より大きいには含まれません。', '条件の誤りを見つけるには、一般的な値だけでなく、境界値とそのすぐ隣の値を試します。'] },
       { heading: '通過条件を読み取る', paragraphs: ['例は60点以上を合格とします。59、60、61を順に入れ、結果が条件の説明と一致するかを確認します。'] },
     ],
-    example: { code: '点数 = 60\nもし 点数 >= 60 ならば:\n｜  表示する("合格")\nそうでなければ:\n｜  表示する("不合格")', input: '', expectedOutput: ['合格'], predictPrompt: '点数が境界値の60ちょうどの場合、どちらの結果になりますか。', tryPrompt: '59と61でも試し、条件を > に変えた場合との差も比べましょう。', indexBase: 0 },
+    example: { code: 'tensu = 60\nもし tensu >= 60 ならば:\n｜  表示する("合格")\nそうでなければ:\n｜  表示する("不合格")', input: '', expectedOutput: ['合格'], predictPrompt: '点数が境界値の60ちょうどの場合、どちらの結果になりますか。', tryPrompt: '59と61でも試し、条件を > に変えた場合との差も比べましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B15',
@@ -134,7 +134,7 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '条件の中に別の条件を置く', paragraphs: ['分岐の入れ子では、外側の条件を通過した後に内側の条件を調べます。外側が偽なら、内側の条件は実行されません。', '字下げの深さで、どの条件に属する命令かを見分けます。内側のブロックを読む前に外側の条件結果を決めましょう。'] },
       { heading: '外側から内側へ追う', paragraphs: ['例では会員である場合だけ残り冊数を調べます。会員でない人には、残り冊数に関わらず貸し出さない処理になります。'] },
     ],
-    example: { code: '会員 = 1\n残り冊数 = 0\nもし 会員 == 1 ならば:\n｜  もし 残り冊数 > 0 ならば:\n｜  ｜  表示する("貸し出せます")\n｜  そうでなければ:\n｜  ｜  表示する("予約できます")\nそうでなければ:\n｜  表示する("会員登録が必要です")', input: '', expectedOutput: ['予約できます'], predictPrompt: '外側の条件と内側の条件を別々に評価し、実行される表示を予測しましょう。', tryPrompt: '会員を0、残り冊数を2に変え、外側が偽なら内側を調べないことを確認しましょう。', indexBase: 0 },
+    example: { code: 'kaiin = 1\nnokori = 0\nもし kaiin == 1 ならば:\n｜  もし nokori > 0 ならば:\n｜  ｜  表示する("貸し出せます")\n｜  そうでなければ:\n｜  ｜  表示する("予約できます")\nそうでなければ:\n｜  表示する("会員登録が必要です")', input: '', expectedOutput: ['予約できます'], predictPrompt: '外側の条件と内側の条件を別々に評価し、実行される表示を予測しましょう。', tryPrompt: '会員を0、残り冊数を2に変え、外側が偽なら内側を調べないことを確認しましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B16', exampleId: 'B16-EX1',
@@ -150,7 +150,7 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '開始・終了・刻みを読む', paragraphs: ['増える繰り返しでは、各回の値に刻みを足します。減る繰り返しでは刻み分だけ小さくなります。開始値から終了値に到達するまでの値を順に並べます。', '終了値を飛び越すときは、その値を実行するかを問題文と繰り返しの表記で確かめます。'] },
       { heading: '減少する値を追う', paragraphs: ['例は5から1まで1ずつ減らすため、値は5、4、3、2、1です。数直線に並べて、刻みと実行回数を確認します。'] },
     ],
-    example: { code: '残り を 5 から 1 まで 1 ずつ減らしながら繰り返す:\n｜  表示する(残り)', input: '', expectedOutput: ['5', '4', '3', '2', '1'], predictPrompt: '残りが取る値を大きい順に列挙し、表示回数を予測しましょう。', tryPrompt: '刻みを2に変え、実行される値と終了条件を確認しましょう。', indexBase: 0 },
+    example: { code: 'nokori を 5 から 1 まで 1 ずつ減らしながら繰り返す:\n｜  表示する(nokori)', input: '', expectedOutput: ['5', '4', '3', '2', '1'], predictPrompt: '残りが取る値を大きい順に列挙し、表示回数を予測しましょう。', tryPrompt: '刻みを2に変え、実行される値と終了条件を確認しましょう。', indexBase: 0 },
   },
   {
     lessonId: 'B18', exampleId: 'B18-EX1',
@@ -166,7 +166,7 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '合計を少しずつ作る', paragraphs: ['1から4までの和は1+2+3+4です。プログラムでは合計を0で始め、繰り返しのたびに現在の値を足します。', 'Σの範囲と繰り返しの開始・終了を対応させます。合計変数を0に初期化する場所が、繰り返しの外にあることも確かめます。'] },
       { heading: '途中の合計を記録する', paragraphs: ['例では各回のiを合計へ足してから表示します。途中の値は1、3、6、10となり、最後の10が求める和です。'] },
     ],
-    example: { code: '合計 = 0\ni を 1 から 4 まで 1 ずつ増やしながら繰り返す:\n｜  合計 = 合計 + i\n｜  表示する(合計)', input: '', expectedOutput: ['1', '3', '6', '10'], predictPrompt: '各回で合計がどう変わるか、1回目から順に予測しましょう。', tryPrompt: '終了値を5に変え、最後の合計が一つ前の合計に5を足した値になるか確認します。', indexBase: 0 },
+    example: { code: 'goukei = 0\ni を 1 から 4 まで 1 ずつ増やしながら繰り返す:\n｜  goukei = goukei + i\n｜  表示する(goukei)', input: '', expectedOutput: ['1', '3', '6', '10'], predictPrompt: '各回で合計がどう変わるか、1回目から順に予測しましょう。', tryPrompt: '終了値を5に変え、最後の合計が一つ前の合計に5を足した値になるか確認します。', indexBase: 0 },
   },
   {
     lessonId: 'B20', exampleId: 'B20-EX1',
@@ -188,17 +188,17 @@ export const lessonContents: PublishedLessonContent[] = [
     lessonId: 'B22', exampleId: 'B22-EX1',
     sections: [
       { heading: '複数の値を並べて持つ', paragraphs: ['配列は、同じ種類の値を順番に並べて一つの名前で扱う入れ物です。例では3日分の来客数を来客という配列に保存します。', '配列の要素は位置で区別します。位置を指定して値を一つ取り出す方法は次の講で確認します。'] },
-      { heading: '配列と一つの値を区別する', paragraphs: ['来客全体は配列、来客の各要素は個々の数値です。配列名だけを表示する場合の見え方は環境により異なるため、例では位置を指定して一つの値を取り出します。'] },
+      { heading: '配列と一つの値を区別する', paragraphs: ['例のraikyakuは来客数をまとめた配列です。各要素は個々の数値です。配列名だけを表示する場合の見え方は環境により異なるため、位置を指定して一つの値を取り出します。'] },
     ],
-    example: { code: '来客 = [10, 20, 30]\n表示する(来客[0])', input: '', expectedOutput: ['10'], predictPrompt: '配列の中に並んでいる値と、指定して表示する値を予測しましょう。', tryPrompt: '3つの値を変更し、同じ添字に対応する要素が変わることを見ます。', indexBase: 0 },
+    example: { code: 'raikyaku = [10, 20, 30]\n表示する(raikyaku[0])', input: '', expectedOutput: ['10'], predictPrompt: '配列の中に並んでいる値と、指定して表示する値を予測しましょう。', tryPrompt: '3つの値を変更し、同じ添字に対応する要素が変わることを見ます。', indexBase: 0 },
   },
   {
     lessonId: 'B23', exampleId: 'B23-EX1',
     sections: [
       { heading: '添字は位置を示す番号', paragraphs: ['配列の添字は、どの位置の要素を使うかを示します。添字が0から始まる表記では、先頭が0、次が1です。1から始まる表記では先頭が1です。', '問題ごとに添字の起点を確かめます。見た目で決めず、問題文の配列例や明示された約束を使います。'] },
-      { heading: '同じ配列を別の起点で読む', paragraphs: ['この実行例は1始まりの設定で動きます。添字1が先頭の10を指します。0始まりの設定では先頭の添字が0になるため、コードをそのまま混在させないようにします。'] },
+      { heading: '同じ配列を別の起点で読む', paragraphs: ['この実行例は1始まりの設定で動きます。変数atai（値）の添字1が先頭の10を指します。0始まりの設定では先頭の添字が0になるため、コードをそのまま混在させないようにします。'] },
     ],
-    example: { code: '値 = [10, 20, 30]\n表示する(値[1])', input: '', expectedOutput: ['10'], predictPrompt: 'この例は1始まりです。添字1が指す値を予測しましょう。', tryPrompt: '実行環境の配列起点を0に切り替え、同じ添字が指す位置の違いを確かめましょう。', indexBase: 1 },
+    example: { code: 'atai = [10, 20, 30]\n表示する(atai[1])', input: '', expectedOutput: ['10'], predictPrompt: 'この例は1始まりです。添字1が指す値を予測しましょう。', tryPrompt: '実行環境の配列起点を0に切り替え、同じ添字が指す位置の違いを確かめましょう。', indexBase: 1 },
   },
   {
     lessonId: 'B24', exampleId: 'B24-EX1',
@@ -206,7 +206,7 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '指定した位置を取り出し、更新する', paragraphs: ['配列の値を読むときは、配列名と添字を指定します。配列の一要素へ代入すると、その位置の値だけを更新します。', '添字を間違えると別の要素が変わります。更新前の配列を紙に書き、代入先の位置を確認しましょう。'] },
       { heading: '更新した位置を確かめる', paragraphs: ['例は0始まりで、添字1の値だけを99に変えます。表示する添字を変えると、他の位置の値がそのままであることも確認できます。'] },
     ],
-    example: { code: '値 = [10, 20, 30]\n値[1] = 99\n表示する(値[1])', input: '', expectedOutput: ['99'], predictPrompt: '更新されるのは配列の何番目の位置ですか。起点にも注意しましょう。', tryPrompt: '添字0と2を順番に更新し、選んだ場所だけが変わるか確認します。', indexBase: 0 },
+    example: { code: 'atai = [10, 20, 30]\natai[1] = 99\n表示する(atai[1])', input: '', expectedOutput: ['99'], predictPrompt: '更新されるのは配列の何番目の位置ですか。起点にも注意しましょう。', tryPrompt: '添字0と2を順番に更新し、選んだ場所だけが変わるか確認します。', indexBase: 0 },
   },
   {
     lessonId: 'B25', exampleId: 'B25-EX1',
@@ -214,15 +214,15 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '配列の各位置を順に調べる', paragraphs: ['配列のすべての値を処理するには、添字を先頭から最後まで変える繰り返しを使います。0始まりなら、添字は0から要素数−1までです。', '最後の添字は要素数そのものではなく、要素数−1です。配列の範囲を越えないよう、開始値と終了値を確認します。'] },
       { heading: '添字と出力を対応させる', paragraphs: ['例では要素数が3なので、添字0、1、2を一度ずつ使います。それぞれの添字で配列の値を取り出して表示します。'] },
     ],
-    example: { code: '値 = [4, 7, 9]\ni を 0 から 要素数(値) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  表示する(値[i])', input: '', expectedOutput: ['4', '7', '9'], predictPrompt: '繰り返し変数が取りうる添字と、その位置の値を予測しましょう。', tryPrompt: '配列の要素を一つ増やし、要素数と最終添字がどう変わるか確認します。', indexBase: 0 },
+    example: { code: 'atai = [4, 7, 9]\ni を 0 から 要素数(atai) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  表示する(atai[i])', input: '', expectedOutput: ['4', '7', '9'], predictPrompt: '繰り返し変数が取りうる添字と、その位置の値を予測しましょう。', tryPrompt: '配列の要素を一つ増やし、要素数と最終添字がどう変わるか確認します。', indexBase: 0 },
   },
   {
     lessonId: 'B26', exampleId: 'B26-EX1',
     sections: [
       { heading: '行と列で位置を表す', paragraphs: ['二次元配列は、行と列の位置を使って値を並べた表のようなデータです。先に行の添字、次に列の添字を指定します。', '添字の順番を逆にすると、別の値を読むことがあります。問題に示された表と、コードの添字の順を対応させます。'] },
-      { heading: '表の一つのマスを読む', paragraphs: ['例では2行2列のデータを0始まりで表します。値[1][0]は2行目の1列目なので3です。'] },
+      { heading: '表の一つのマスを読む', paragraphs: ['例ではdata（表）に2行2列のデータを0始まりで保存します。data[1][0]は2行目の1列目なので3です。'] },
     ],
-    example: { code: '表 = [[1, 2], [3, 4]]\n表示する(表[1][0])', input: '', expectedOutput: ['3'], predictPrompt: '外側の添字と内側の添字が、それぞれ行と列のどちらかを確認しましょう。', tryPrompt: '表[0][1]など別の位置を表示し、行・列の移動を見比べます。', indexBase: 0 },
+    example: { code: 'data = [[1, 2], [3, 4]]\n表示する(data[1][0])', input: '', expectedOutput: ['3'], predictPrompt: '外側の添字と内側の添字が、それぞれ行と列のどちらかを確認しましょう。', tryPrompt: '表[0][1]など別の位置を表示し、行・列の移動を見比べます。', indexBase: 0 },
   },
   {
     lessonId: 'B27', exampleId: 'B27-EX1',
@@ -230,7 +230,7 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '引数を受け取り、結果を返す', paragraphs: ['関数は、まとまった処理に名前を付けて呼び出す仕組みです。呼び出すときに渡す値を引数、処理後に呼び出し元へ返す値を戻り値といいます。', '問題中で関数の仕様が与えられたら、まず引数と戻り値の意味・範囲を確認します。名前だけで処理内容を決めつけず、定義に従います。'] },
       { heading: '戻り値を変数で受け取る', paragraphs: ['例の最大値関数は4と9を引数として受け取り、大きい方の9を返します。その戻り値を最大という変数に保存して表示します。'] },
     ],
-    example: { code: '最大 = 最大値(4, 9)\n表示する(最大)', input: '', expectedOutput: ['9'], predictPrompt: '関数に渡す二つの引数と、最大値関数が返す値を予測しましょう。', tryPrompt: '引数を変えて実行し、戻り値が代入先の変数に保存されることを確かめます。', indexBase: 0 },
+    example: { code: 'saidai = 最大値(4, 9)\n表示する(saidai)', input: '', expectedOutput: ['9'], predictPrompt: '関数に渡す二つの引数と、最大値関数が返す値を予測しましょう。', tryPrompt: '引数を変えて実行し、戻り値が代入先の変数に保存されることを確かめます。', indexBase: 0 },
   },
   {
     lessonId: 'B28', exampleId: 'B28-EX1',
@@ -238,7 +238,23 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '三つの基本構造を図にする', paragraphs: ['順次は命令を上から順に実行する流れ、分岐は条件で進む道を選ぶ流れ、反復は同じ処理を繰り返す流れです。フローチャートでは処理を四角、条件をひし形で表すのが一般的です。', '図からコードを読むときは、矢印の順に処理を追い、条件の分かれ道と戻り矢印を確認します。'] },
       { heading: 'コードのブロックと対応させる', paragraphs: ['例は順次の代入から始まり、もしによる分岐を通り、その後に繰り返しへ進みます。実行行を進めて、コード上の字下げと流れ図の各経路を対応させましょう。'] },
     ],
-    example: { code: '合計 = 0\nもし 合計 == 0 ならば:\n｜  合計 = 合計 + 1\ni を 1 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  合計 = 合計 + i\n表示する(合計)', input: '', expectedOutput: ['4'], predictPrompt: '順次・分岐・反復がどの行に当たるかを見つけ、最後の合計を予測しましょう。', tryPrompt: '分岐条件を偽にした場合の実行経路と合計を追い直します。', indexBase: 0 },
+    example: { code: 'goukei = 0\nもし goukei == 0 ならば:\n｜  goukei = goukei + 1\ni を 1 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  goukei = goukei + i\n表示する(goukei)', input: '', expectedOutput: ['4'], predictPrompt: '順次・分岐・反復がどの行に当たるかを見つけ、最後の合計を予測しましょう。', tryPrompt: '分岐条件を偽にした場合の実行経路と合計を追い直します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I03', exampleId: 'I03-EX1',
+    sections: [
+      { heading: '最大値は先頭から更新して求める', paragraphs: ['配列の先頭を暫定最大値にし、残りの要素を一つずつ比べます。より大きい値に出会ったときだけ候補を更新すれば、最後に残る値が最大値です。', '最大値を0で初期化すると、配列がすべて負数のときに誤ります。配列が空でない条件を確認し、先頭要素から始めます。'] },
+      { heading: 'トレースで候補の変化を見る', paragraphs: ['例のvaluesは負数だけです。最初の-8を候補にし、次の-3で更新し、最後の-10ではそのままです。配列全体を一度走査し、比較結果が真のときだけmax_valueが変わります。'] },
+    ],
+    example: {
+      code: 'values[0] = -8\nvalues[1] = -3\nvalues[2] = -10\nmax_value = values[0]\ni を 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] > max_value ならば:\n｜  ｜  max_value = values[i]\n表示する(max_value)',
+      input: '', expectedOutput: ['-3'], predictPrompt: '各回の比較後に暫定最大値がどう変わるかを追いましょう。', tryPrompt: '負数1個、同じ値だけ、降順の配列でも実行し、初期値や更新条件が正しいか確かめます。', indexBase: 0,
+      testCases: [
+        { code: 'values[0] = -7\nmax_value = values[0]\ni を 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] > max_value ならば:\n｜  ｜  max_value = values[i]\n表示する(max_value)', input: '', expectedOutput: ['-7'], indexBase: 0 },
+        { code: 'values[0] = 4\nvalues[1] = 4\nvalues[2] = 4\nmax_value = values[0]\ni を 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] > max_value ならば:\n｜  ｜  max_value = values[i]\n表示する(max_value)', input: '', expectedOutput: ['4'], indexBase: 0 },
+        { code: 'values[0] = 9\nvalues[1] = 5\nvalues[2] = 1\nmax_value = values[0]\ni を 1 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] > max_value ならば:\n｜  ｜  max_value = values[i]\n表示する(max_value)', input: '', expectedOutput: ['9'], indexBase: 0 },
+      ],
+    },
   },
 ];
 

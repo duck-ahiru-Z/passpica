@@ -78,6 +78,35 @@ for (const lesson of reviewable) {
     execution = generator.next();
   }
   assert(JSON.stringify(output) === JSON.stringify(content.example.expectedOutput), `${lesson.id} expected ${JSON.stringify(content.example.expectedOutput)} but produced ${JSON.stringify(output)}.`);
+  const verifyAdditionalCase = (code, input, expectedOutput, indexBase, label) => {
+    const caseOutput = [];
+    const caseRunner = createPseudoLangRunner(code, input ?? '', indexBase === 1, { current: caseOutput });
+    let caseExecution = caseRunner.next();
+    let caseSteps = 0;
+    while (!caseExecution.done) {
+      assert(Number.isInteger(caseExecution.value.line) && caseExecution.value.line >= 0 && caseExecution.value.line < code.split('\n').length, `${lesson.id} ${label} emitted an invalid source line.`);
+      if (++caseSteps > 10000) throw new Error(`${lesson.id} ${label} exceeded the verification step cap.`);
+      caseExecution = caseRunner.next();
+    }
+    assert(JSON.stringify(caseOutput) === JSON.stringify(expectedOutput), `${lesson.id} ${label} expected ${JSON.stringify(expectedOutput)} but produced ${JSON.stringify(caseOutput)}.`);
+  };
+  if (content.example.testCases?.length) {
+    for (const [testIndex, testCase] of content.example.testCases.entries()) {
+      verifyAdditionalCase(testCase.code, testCase.input, testCase.expectedOutput, testCase.indexBase, `test ${testIndex + 1}`);
+    }
+  }
+  for (const [testIndex, testCase] of (content.example.testCases ?? []).entries()) {
+    const testOutput = [];
+    const testRunner = createPseudoLangRunner(testCase.code, testCase.input ?? '', testCase.indexBase === 1, { current: testOutput });
+    let testExecution = testRunner.next();
+    let testSteps = 0;
+    while (!testExecution.done) {
+      assert(Number.isInteger(testExecution.value.line) && testExecution.value.line >= 0 && testExecution.value.line < testCase.code.split('\n').length, `${lesson.id} test ${testIndex + 1} emitted an invalid source line.`);
+      if (++testSteps > 10000) throw new Error(`${lesson.id} test ${testIndex + 1} exceeded the verification step cap.`);
+      testExecution = testRunner.next();
+    }
+    assert(JSON.stringify(testOutput) === JSON.stringify(testCase.expectedOutput), `${lesson.id} test ${testIndex + 1} expected ${JSON.stringify(testCase.expectedOutput)} but produced ${JSON.stringify(testOutput)}.`);
+  }
 }
 
 const publishedCount = reviewable.filter((lesson) => lesson.status === 'published').length;
