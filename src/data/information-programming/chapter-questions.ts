@@ -1,6 +1,13 @@
 import type { AssessmentQuestion } from './types';
 
 export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
+  'A-04': [
+    { id: 'A-04-CQ1', prompt: '隣接するn個の値をすべて比較するときの比較数はどれですか。', options: ['n-1', 'n', 'n+1'], answerIndex: 0, explanation: '最後の要素の次は存在しないため比較はn-1回です。' },
+    { id: 'A-04-CQ2', prompt: '探索の誤りを反例で示す入力として適切なのはどれですか。', options: ['仕様の差が出る未発見値', '必ず成功する入力だけ', '入力なし'], answerIndex: 0, explanation: '実装と仕様の差が表れる入力を選びます。' },
+    { id: 'A-04-CQ3', prompt: '「60以上」をコードにする条件はどれですか。', options: ['score >= 60', 'score > 60', 'score == 60だけ'], answerIndex: 0, explanation: '以上は境界値60を含みます。' },
+    { id: 'A-04-CQ4', prompt: '二次元配列の表位置を確かめる方法はどれですか。', options: ['行列見出しと添字を照合', '行と列を常に交換', '値だけを見て判断'], answerIndex: 0, explanation: '添字順と表の行列を対応づけます。' },
+    { id: 'A-04-CQ5', prompt: '長い問題文を解くときの整理として適切なのはどれですか。', options: ['入力・条件・状態更新・出力に分ける', '変数名だけ読む', '条件を最後に無視する'], answerIndex: 0, explanation: '仕様を処理の役割へ分けてから実行を追います。' },
+  ],
   'A-03': [
     { id: 'A-03-CQ1', prompt: '二条件がともに必要な乱数試行の判定はどれですか。', options: ['AかつB', 'AまたはB', 'Aだけ'], answerIndex: 0, explanation: '二つの判定が両方成立したとき成功です。' },
     { id: 'A-03-CQ2', prompt: 'モンテカルロ推定値が試行ごとに変わる主な理由はどれですか。', options: ['乱数標本が異なる', '円の面積が変わる', '計算式が毎回違う'], answerIndex: 0, explanation: '有限回の乱数サンプルが実行ごとに異なります。' },
@@ -78,6 +85,7 @@ export const chapterQuestions: Record<string, AssessmentQuestion[]> = {
 
 export const chapterEndLessonIds: Record<string, string> = {
   'A-03': 'A19',
+  'A-04': 'A27',
   'A-02': 'A13',
   'A-01': 'A06',
   'I-02': 'I16',

@@ -74,15 +74,15 @@ export const courseLessons: CourseLesson[] = [
   { id: "A15", slug: "a15", title: "モンテカルロ法", level: "A", chapterId: "A-03", prerequisiteIds: ["A14"], objective: "試行と近似の関係を説明", visualizer: "グリッド", estimatedMinutes: 10, extension: true, status: "published" },
   { id: "A16", slug: "a16", title: "待ち時間", level: "A", chapterId: "A-03", prerequisiteIds: ["I27"], objective: "到着・開始・終了を区別", visualizer: "時間軸", estimatedMinutes: 10, extension: false, status: "published" },
   { id: "A17", slug: "a17", title: "資源の割り当て", level: "A", chapterId: "A-03", prerequisiteIds: ["A03"], objective: "候補と制約の更新を読む", visualizer: "時間軸", estimatedMinutes: 10, extension: false, status: "published" },
-  { id: "A18", slug: "a18", title: "在庫・状態変化", level: "A", chapterId: "A-03", prerequisiteIds: [], objective: "時系列の増減を追う", visualizer: "時間軸", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "A19", slug: "a19", title: "条件変更の比較", level: "A", chapterId: "A-03", prerequisiteIds: [], objective: "モデルの出力の差を説明", visualizer: "比較", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "A20", slug: "a20", title: "長文の読み方", level: "A", chapterId: "A-04", prerequisiteIds: [], objective: "仕様と変数の意味を整理", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "A21", slug: "a21", title: "表とコードの対応", level: "A", chapterId: "A-04", prerequisiteIds: [], objective: "表の行列と添字を結ぶ", visualizer: "グリッド", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "A22", slug: "a22", title: "効率的な手書きトレース", level: "A", chapterId: "A-04", prerequisiteIds: [], objective: "必要な変数だけを記録", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "A23", slug: "a23", title: "空欄補充", level: "A", chapterId: "A-04", prerequisiteIds: [], objective: "前後の処理から式を決める", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "A24", slug: "a24", title: "選択肢の絞り込み", level: "A", chapterId: "A-04", prerequisiteIds: [], objective: "反例・境界値を使う", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "A25", slug: "a25", title: "誤りの判定", level: "A", chapterId: "A-04", prerequisiteIds: [], objective: "反例で誤ったコードを示す", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "A26", slug: "a26", title: "初見アルゴリズム", level: "A", chapterId: "A-04", prerequisiteIds: [], objective: "仕様と処理を対応させる", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "draft" },
-  { id: "A27", slug: "a27", title: "総合演習への導入", level: "A", chapterId: "A-04", prerequisiteIds: [], objective: "制限時間内で複合問題を解く", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "draft" },];
+  { id: "A18", slug: "a18", title: "在庫・状態変化", level: "A", chapterId: "A-03", prerequisiteIds: ["I28"], objective: "時系列の増減を追う", visualizer: "時間軸", estimatedMinutes: 10, extension: false, status: "published" },
+  { id: "A19", slug: "a19", title: "条件変更の比較", level: "A", chapterId: "A-03", prerequisiteIds: ["A18"], objective: "モデルの出力の差を説明", visualizer: "比較", estimatedMinutes: 10, extension: false, status: "published" },
+  { id: "A20", slug: "a20", title: "長文の読み方", level: "A", chapterId: "A-04", prerequisiteIds: ["A19"], objective: "仕様と変数の意味を整理", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "published" },
+  { id: "A21", slug: "a21", title: "表とコードの対応", level: "A", chapterId: "A-04", prerequisiteIds: ["A20"], objective: "表の行列と添字を結ぶ", visualizer: "グリッド", estimatedMinutes: 10, extension: false, status: "published" },
+  { id: "A22", slug: "a22", title: "効率的な手書きトレース", level: "A", chapterId: "A-04", prerequisiteIds: ["A21"], objective: "必要な変数だけを記録", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "published" },
+  { id: "A23", slug: "a23", title: "空欄補充", level: "A", chapterId: "A-04", prerequisiteIds: ["A22"], objective: "前後の処理から式を決める", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "published" },
+  { id: "A24", slug: "a24", title: "選択肢の絞り込み", level: "A", chapterId: "A-04", prerequisiteIds: ["A23"], objective: "反例・境界値を使う", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "published" },
+  { id: "A25", slug: "a25", title: "誤りの判定", level: "A", chapterId: "A-04", prerequisiteIds: ["A24"], objective: "反例で誤ったコードを示す", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "published" },
+  { id: "A26", slug: "a26", title: "初見アルゴリズム", level: "A", chapterId: "A-04", prerequisiteIds: ["A25"], objective: "仕様と処理を対応させる", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "published" },
+  { id: "A27", slug: "a27", title: "総合演習への導入", level: "A", chapterId: "A-04", prerequisiteIds: ["A26"], objective: "制限時間内で複合問題を解く", visualizer: "トレース", estimatedMinutes: 10, extension: false, status: "published" },];
 
 export const publishedLessonSlugs = new Set(courseLessons.filter((lesson) => lesson.status === 'published').map((lesson) => lesson.slug));
