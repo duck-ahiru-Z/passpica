@@ -352,6 +352,22 @@ export const lessonContents: PublishedLessonContent[] = [
     ],
     example: { code: 'values[0] = 4\nvalues[1] = 1\nvalues[2] = 5\nvalues[3] = 2\nascending = false\ni を 0 から 要素数(values) - 2 まで 1 ずつ増やしながら繰り返す:\n｜  j を 0 から 要素数(values) - i - 2 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  exchange = false\n｜  ｜  もし ascending ならば:\n｜  ｜  ｜  exchange = values[j] > values[j + 1]\n｜  ｜  そうでなければ:\n｜  ｜  ｜  exchange = values[j] < values[j + 1]\n｜  ｜  もし exchange ならば:\n｜  ｜  ｜  temp = values[j]\n｜  ｜  ｜  values[j] = values[j + 1]\n｜  ｜  ｜  values[j + 1] = temp\n表示する(values)', input: '', expectedOutput: ['5,4,2,1'], predictPrompt: 'ascendingがfalseなので、どちら向きの隣接値が交換されるかを追います。', tryPrompt: 'ascendingをtrueへ変えて同じ配列を実行し、比較条件だけで結果が反転することを確認します。', indexBase: 0 },
   },
+  {
+    lessonId: 'I23', exampleId: 'I23-EX1',
+    sections: [
+      { heading: '比較回数と交換回数を分ける', paragraphs: ['比較回数は二つの値の大小を判定した回数です。交換回数は順序を直すため配列要素を入れ替えた回数です。比較しても順序が正しければ交換しません。', '交換を複数の代入で実装する場合、代入文の回数とも異なります。設問が数える対象を先に確認します。'] },
+      { heading: '入力の並びで交換回数が変わる', paragraphs: ['早期終了のない4要素のバブルソートは比較6回です。整列済み入力なら交換0回、逆順なら交換6回になります。入力とコードの両方から数えます。'] },
+    ],
+    example: { code: 'values[0] = 1\nvalues[1] = 2\nvalues[2] = 3\nvalues[3] = 4\ncomparison_count = 0\nswap_count = 0\ni を 0 から 要素数(values) - 2 まで 1 ずつ増やしながら繰り返す:\n｜  j を 0 から 要素数(values) - i - 2 まで 1 ずつ増やしながら繰り返す:\n｜  ｜  comparison_count = comparison_count + 1\n｜  ｜  もし values[j] > values[j + 1] ならば:\n｜  ｜  ｜  temp = values[j]\n｜  ｜  ｜  values[j] = values[j + 1]\n｜  ｜  ｜  values[j + 1] = temp\n｜  ｜  ｜  swap_count = swap_count + 1\n表示する(values)\n表示する(comparison_count)\n表示する(swap_count)', input: '', expectedOutput: ['1,2,3,4', '6', '0'], predictPrompt: '整列済み入力なので交換はない一方、隣接比較は何回でしょうか。', tryPrompt: '初期配列を逆順にし、比較回数と交換回数の違いを確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'I24', exampleId: 'I24-EX1',
+    sections: [
+      { heading: '比較回数だけでなく前提を見る', paragraphs: ['線形探索は未整列データにも使えます。二分探索は比較回数を抑えられますが、配列が整列済みである必要があります。', '探索回数のほか、事前の整列にかかる処理やデータの更新頻度も考えます。整列の比較・交換回数は対象コードで定義を確かめます。'] },
+      { heading: '同じ入力で二つの探索を比べる', paragraphs: ['例では昇順配列と検索値を共通にし、両方の探索が返す位置と要素比較数を表示します。実行トレースで候補の絞り方も比べられます。'] },
+    ],
+    example: { code: 'values[0] = 2\nvalues[1] = 5\nvalues[2] = 8\nvalues[3] = 12\nvalues[4] = 16\nvalues[5] = 23\nvalues[6] = 38\nsearch_value = 16\nlinear_count = 0\nlinear_index = -1\ni = 0\ni < 要素数(values) かつ linear_index == -1 の間繰り返す:\n｜  linear_count = linear_count + 1\n｜  もし values[i] == search_value ならば:\n｜  ｜  linear_index = i\n｜  i = i + 1\nbinary_count = 0\nleft = 0\nright = 要素数(values) - 1\nbinary_index = -1\nleft <= right の間繰り返す:\n｜  mid = (left + right) ÷ 2\n｜  binary_count = binary_count + 1\n｜  もし values[mid] == search_value ならば:\n｜  ｜  binary_index = mid\n｜  ｜  left = right + 1\n｜  そうでなくもし values[mid] < search_value ならば:\n｜  ｜  left = mid + 1\n｜  そうでなければ:\n｜  ｜  right = mid - 1\n表示する(linear_index)\n表示する(linear_count)\n表示する(binary_index)\n表示する(binary_count)', input: '', expectedOutput: ['4', '5', '4', '3'], predictPrompt: '同じ検索値の位置に加え、それぞれが比較する要素数を予測しましょう。', tryPrompt: '先頭や末尾の値を探し、比較回数が位置によって変わることを確認します。', indexBase: 0 },
+  },
 ];
 
 export function getLessonContent(lessonId: string) {
