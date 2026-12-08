@@ -618,6 +618,86 @@ export const lessonContents: PublishedLessonContent[] = [
     ],
     example: { code: 'score[0] = 80\nscore[1] = 65\nscore[2] = 90\nscore[3] = 75\naccepted = 0\ni を 0 から 3 まで 1 ずつ増やしながら繰り返す:\n｜  もし accepted < 2 かつ score[i] >= 70 ならば:\n｜  ｜  accepted = accepted + 1\n｜  ｜  seat[i] = 1\n｜  そうでなければ:\n｜  ｜  seat[i] = 0\n表示する(accepted)\n表示する(seat)', input: '', expectedOutput: ['2', '1,0,1,0'], predictPrompt: '申込順と容量2の制約で、誰に資源が割り当てられるか追います。', tryPrompt: '申込順を入れ替え、同じ基準でも割当対象が変わるかを比べます。', indexBase: 0 },
   },
+  {
+    lessonId: 'A18', exampleId: 'A18-EX1',
+    sections: [
+      { heading: '発注条件と納品時点を分ける', paragraphs: ['在庫モデルでは、販売後の残数を発注点と比べます。発注が起きた日と納品される日を別に管理し、納品前の在庫に注文数を足さないようにします。', '例は発注の翌日に納品される単純なモデルです。発注残orders_dueを状態として持ち、日をまたいで次の処理へ渡します。'] },
+      { heading: '一日ずれた更新を追う', paragraphs: ['初日在庫5から4個売ると残り1個で発注します。翌日に5個が届いて3個を売るため、最後は3個です。'] },
+    ],
+    example: { code: 'stock = 5\norders_due = 0\nsales[0] = 4\nsales[1] = 3\norder_count = 0\ni を 0 から 1 まで 1 ずつ増やしながら繰り返す:\n｜  stock = stock + orders_due\n｜  orders_due = 0\n｜  stock = stock - sales[i]\n｜  もし stock <= 1 ならば:\n｜  ｜  orders_due = 5\n｜  ｜  order_count = order_count + 1\n表示する(stock)\n表示する(order_count)', input: '', expectedOutput: ['3', '1'], predictPrompt: '発注分が翌日に届く順序で、各日の在庫状態を追いましょう。', tryPrompt: '発注条件を stock <= 2 に変え、発注日の変化を確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A19', exampleId: 'A19-EX1',
+    sections: [
+      { heading: '同じ需要で条件だけを変えて比べる', paragraphs: ['モデルの条件変更を比較するときは、入力データと他の規則を固定します。例では同じ販売数を使い、発注点だけを2と4で比べます。', 'この簡略モデルは販売直後に補充します。納品遅延や発注残を含めないため、現実への適用範囲は限定されます。'] },
+      { heading: '出力差を原因へ結びつける', paragraphs: ['発注点が高い条件では早く補充され、最後の在庫が多くなります。発注回数や保管費用も合わせて比較すれば、条件選択の利点と負担を検討できます。'] },
+    ],
+    example: { code: 'sales[0] = 3\nsales[1] = 2\nsales[2] = 4\nstock_low = 6\norders_low = 0\nstock_high = 6\norders_high = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  stock_low = stock_low - sales[i]\n｜  もし stock_low < 2 ならば:\n｜  ｜  stock_low = stock_low + 5\n｜  ｜  orders_low = orders_low + 1\n｜  stock_high = stock_high - sales[i]\n｜  もし stock_high < 4 ならば:\n｜  ｜  stock_high = stock_high + 5\n｜  ｜  orders_high = orders_high + 1\n表示する(stock_low)\n表示する(orders_low)\n表示する(stock_high)\n表示する(orders_high)', input: '', expectedOutput: ['2', '1', '7', '2'], predictPrompt: '同じ販売データで発注点2と4の在庫・発注回数を追います。', tryPrompt: '販売数を一箇所変え、二つの条件の出力差がどの処理から生じたか確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A20', exampleId: 'A20-EX1',
+    sections: [
+      { heading: '文章を入力・処理・出力へ分ける', paragraphs: ['長い問題文は、対象データ、処理の順序、条件、求める出力に分けて読みます。ここでは4日分の利用者数から、条件を満たした日数を数える仕様です。', '配列usersの添字iが日を表し、countは条件成立日数を表すと対応づけます。言葉で書かれた仕様と変数の役割を先に固定してから追います。'] },
+      { heading: '仕様を短い表にする', paragraphs: ['入力は[12, 18, 20, 15]、基準は18人以上、出力は該当日数です。対象範囲は添字0から3までで、境界の18も数えます。'] },
+    ],
+    example: { code: 'users[0] = 12\nusers[1] = 18\nusers[2] = 20\nusers[3] = 15\ncount = 0\ni を 0 から 3 まで 1 ずつ増やしながら繰り返す:\n｜  もし users[i] >= 18 ならば:\n｜  ｜  count = count + 1\n表示する(count)', input: '', expectedOutput: ['2'], predictPrompt: '対象日、基準人数、18ちょうどの扱いを整理してから数えます。', tryPrompt: '基準を19へ変え、境界値の扱いで結果がどう変わるか確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A21', exampleId: 'A21-EX1',
+    sections: [
+      { heading: '表の位置を添字へ写す', paragraphs: ['表の行番号・列番号が1始まりで示されても、配列の添字が0始まりなら、それぞれ1を引いて対応させます。行を表す添字、列を表す添字の順序も確認します。', '例では3行×3列の通行量を二次元配列traffic[row][column]に保存しています。指定された2行目3列目はtraffic[1][2]です。'] },
+      { heading: '指定位置と集計対象を照合する', paragraphs: ['指定セルの値を表示し、さらに2行目の合計を求めます。添字を表の見出しに戻して、別の行や列を参照していないか確認しましょう。'] },
+    ],
+    example: { code: 'traffic = [[2, 4, 3], [5, 1, 6], [7, 2, 4]]\nrow_total = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  row_total = row_total + traffic[1][i]\n表示する(traffic[1][2])\n表示する(row_total)', input: '', expectedOutput: ['6', '12'], predictPrompt: '表の2行目3列目を配列の添字へ変換し、その行の合計も求めましょう。', tryPrompt: '2行目の合計対象を1行目へ変え、添字を表と照合します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A22', exampleId: 'A22-EX1',
+    sections: [
+      { heading: '目的の値だけを記録する', paragraphs: ['長いコードを紙で追うとき、すべての一時値を書く必要はありません。求める値に影響する変数、ループ添字、条件判定を選びます。', 'この例で必要な記録はi、現在の最小値minimum、更新の有無です。配列の各要素を読んだときに最小値がどう変わるかを表にします。'] },
+      { heading: '更新が起きた行を残す', paragraphs: ['初期値9から始め、値が小さいときだけminimumを更新します。比較対象と更新後の値を書けば、最終値を取り違えずに確認できます。'] },
+    ],
+    example: { code: 'value[0] = 7\nvalue[1] = 3\nvalue[2] = 5\nminimum = 9\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  もし value[i] < minimum ならば:\n｜  ｜  minimum = value[i]\n表示する(minimum)', input: '', expectedOutput: ['3'], predictPrompt: '各比較で最小値が変わる場合だけを記録し、最後の値を求めましょう。', tryPrompt: '配列を昇順に並べ替え、最小値が更新される回数を比べます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A23', exampleId: 'A23-EX1',
+    sections: [
+      { heading: '空欄の前後から役割を決める', paragraphs: ['空欄補充では、直前に何が保存され、直後に何を使うかを見ます。合計を要素ごとに足していく処理なら、更新式は現在の合計と対象要素から作ります。', 'この例は欠席数の合計です。配列値を一つずつ加え、最後に合計から出席数を求めます。'] },
+      { heading: '候補式を小さな入力で検算する', paragraphs: ['[1, 0, 2]なら合計は3です。空欄の式がこの結果を作るか、1要素ずつの更新で確かめます。'] },
+    ],
+    example: { code: 'absent[0] = 1\nabsent[1] = 0\nabsent[2] = 2\ntotal_absent = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  total_absent = total_absent + absent[i]\npresent = 10 - total_absent\n表示する(total_absent)\n表示する(present)', input: '', expectedOutput: ['3', '7'], predictPrompt: '合計の初期値、繰り返し内の更新、最後の利用方法を読みます。', tryPrompt: '配列の1要素を0から3に変え、合計と出席数が逆向きに変わるか確かめます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A24', exampleId: 'A24-EX1',
+    sections: [
+      { heading: '境界値で選択肢を減らす', paragraphs: ['複数の候補があるとき、条件が分かれる境界値を入力すると候補を効率よく判定できます。基準と等しい値、基準のすぐ上下を試します。', 'この例は60点以上を合格とする条件です。58、60、61を使うと、不等号の違いを区別できます。'] },
+      { heading: '仕様の「以上」をコードと照らす', paragraphs: ['以上は境界値を含むため、60ちょうどで真になります。より大きい条件との違いを実行結果で確かめます。'] },
+    ],
+    example: { code: 'score[0] = 58\nscore[1] = 60\nscore[2] = 61\npassed = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  もし score[i] >= 60 ならば:\n｜  ｜  passed = passed + 1\n表示する(passed)', input: '', expectedOutput: ['2'], predictPrompt: 'どの入力値が境界そのものかを特定し、合格者数を予測します。', tryPrompt: '>=を>に変えて実行し、境界値が除外されることを確認します。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A25', exampleId: 'A25-EX1',
+    sections: [
+      { heading: '誤りを反例で示す', paragraphs: ['誤りの判定では、正しい仕様を先に確認し、誤った処理が違う結果を出す入力を探します。一つの反例で「すべての入力で正しい」という主張を崩せます。', '例の誤った探索は、見つからない場合にも最後に調べた位置を返します。探す値が配列にない入力を使うと、-1を返すべき仕様との違いが明らかになります。'] },
+      { heading: '誤りの箇所を読む', paragraphs: ['この疑似コードは誤りを含む読み物で、実行器が扱わない構文を含むため実行できません。空欄の初期値が「未発見」を保てず、比較も添字と値を取り違えています。'] },
+    ],
+    example: { code: '仕様: 見つかった位置を返し、見つからないときは -1 を返す\nvalues = [2, 5, 8]\ntarget = 7\nposition = 0\n各要素について:\n｜  もし position == target ならば:\n｜  ｜  position = 現在の添字\n表示する(position)\n\n検討: 初期値、比較対象、未発見時の結果を確認する', input: '', expectedOutput: [], predictPrompt: 'target=7のとき、仕様上の答えと記述された処理が返す値を比べます。', tryPrompt: 'target=5ならどの誤りが隠れるかを考え、反例の選び方を確認します。', indexBase: 0, executionMode: 'read-only', executionNotice: '誤りを含む疑似コードの読解問題です。ランナーで実行せず、反例を使って検討します。' },
+  },
+  {
+    lessonId: 'A26', exampleId: 'A26-EX1',
+    sections: [
+      { heading: '初見の処理を仕様から解く', paragraphs: ['知らない変数名や処理が出ても、初期値、更新、停止条件、出力の順に読みます。変数の名前だけで意味を決めず、値の変化から役割を推測します。', 'この例は隣り合う値を比べ、右側が大きい回数を数えます。配列の長さがnなら比較位置は0からn-2までです。'] },
+      { heading: 'ループ範囲と結果を独立に確かめる', paragraphs: ['配列[3, 5, 4, 8]では比較は3回で、そのうち2回は右側が大きくなります。ループ範囲を配列端からはみ出さないよう確認します。'] },
+    ],
+    example: { code: 'value[0] = 3\nvalue[1] = 5\nvalue[2] = 4\nvalue[3] = 8\nrise_count = 0\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  もし value[i + 1] > value[i] ならば:\n｜  ｜  rise_count = rise_count + 1\n表示する(rise_count)', input: '', expectedOutput: ['2'], predictPrompt: '比較する隣接ペアを列挙し、条件成立数を数えます。', tryPrompt: '要素数が1のとき比較回数が0となる範囲の書き方を考えます。', indexBase: 0 },
+  },
+  {
+    lessonId: 'A27', exampleId: 'A27-EX1',
+    sections: [
+      { heading: '複合問題を分解して解く', paragraphs: ['総合問題は、入力の整理、条件判定、状態更新、出力確認へ分けます。途中で小さな問いを作り、求める量と各変数の意味を固定します。', '例では各日の売上から残高を更新し、残高が0未満にならない範囲で取引を受理します。受理件数と最終残高を別々に求めます。'] },
+      { heading: '更新の順序を守る', paragraphs: ['残高を引いてから0未満かを調べ、負になる取引は元に戻して不受理とします。順序を変えると受理判定が変わるため、仕様の手順通りに追います。'] },
+    ],
+    example: { code: 'balance = 10\naccepted = 0\namount[0] = 6\namount[1] = 5\namount[2] = 3\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  balance = balance - amount[i]\n｜  もし balance >= 0 ならば:\n｜  ｜  accepted = accepted + 1\n｜  そうでなければ:\n｜  ｜  balance = balance + amount[i]\n表示する(accepted)\n表示する(balance)', input: '', expectedOutput: ['2', '1'], predictPrompt: '取引を入力順に処理し、残高不足の取引が取り消される様子を追います。', tryPrompt: '取引順を入れ替え、順序が結果へ影響するか確認します。', indexBase: 0 },
+  },
 ];
 
 export function getLessonContent(lessonId: string) {
