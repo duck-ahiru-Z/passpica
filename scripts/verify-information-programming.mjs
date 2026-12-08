@@ -14,6 +14,7 @@ const { lessonQuestions } = require('../src/data/information-programming/questio
 const { chapterQuestions, chapterEndLessonIds } = require('../src/data/information-programming/chapter-questions.ts');
 const { createPseudoLangRunner } = require('../src/lib/pseudoLangRunner.ts');
 const { comprehensiveProblems } = require('../src/data/information-programming/comprehensive.ts');
+const { compareInformationExtrema, compareInformationSearches, compareInformationSorts } = require('../src/lib/informationSortComparison.ts');
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -79,6 +80,59 @@ for (const [chapterId, questions] of Object.entries(chapterQuestions)) {
   }
 }
 assert(new Set(lessonContents.map((content) => content.exampleId)).size === lessonContents.length, 'Example IDs must be unique.');
+
+for (const values of [[1, 2], [4, 3, 2, 1], [3, -2, 3, 0], [-8, -3, -10], [8, 3, 6, -2, 5, 5, 0, -1]]) {
+  const expected = [...values].sort((left, right) => left - right).join(',');
+  const rows = compareInformationSorts(values);
+  assert(rows.length === 3, 'Sort comparison must execute all three published algorithms.');
+  const bubble = [...values]; let bubbleComparisons = 0; let bubbleSwaps = 0;
+  for (let i = 0; i < bubble.length - 1; i += 1) for (let j = 0; j < bubble.length - i - 1; j += 1) {
+    bubbleComparisons += 1;
+    if (bubble[j] > bubble[j + 1]) { [bubble[j], bubble[j + 1]] = [bubble[j + 1], bubble[j]]; bubbleSwaps += 1; }
+  }
+  const selection = [...values]; let selectionComparisons = 0; let selectionSwaps = 0;
+  for (let i = 0; i < selection.length - 1; i += 1) {
+    let minIndex = i;
+    for (let j = i + 1; j < selection.length; j += 1) { selectionComparisons += 1; if (selection[j] < selection[minIndex]) minIndex = j; }
+    [selection[i], selection[minIndex]] = [selection[minIndex], selection[i]]; selectionSwaps += 1;
+  }
+  const insertion = [...values]; let insertionShifts = 0;
+  for (let i = 1; i < insertion.length; i += 1) {
+    const key = insertion[i]; let j = i - 1;
+    while (j >= 0 && insertion[j] > key) { insertion[j + 1] = insertion[j]; insertionShifts += 1; j -= 1; }
+    insertion[j + 1] = key;
+  }
+  const expectedCounters = [`${bubbleComparisons} / ${bubbleSwaps}`, `${selectionComparisons} / ${selectionSwaps}`, String(insertionShifts)];
+  for (const [index, row] of rows.entries()) {
+    assert(row.sorted === expected, `${row.title} did not sort the shared input ${values.join(',')}: ${row.sorted}.`);
+    assert(row.counters === expectedCounters[index], `${row.title} counter mismatch for ${values.join(',')}: ${row.counters}, expected ${expectedCounters[index]}.`);
+    assert(row.counters && row.steps > 0, `${row.title} did not return execution evidence.`);
+  }
+}
+for (const invalid of [[], [1], Array.from({ length: 9 }, (_, index) => index), [1.5, 2], [Number.MAX_SAFE_INTEGER + 1, 2]]) {
+  let rejected = false;
+  try { compareInformationSorts(invalid); } catch { rejected = true; }
+  assert(rejected, `Sort comparison accepted invalid input ${invalid.join(',')}.`);
+}
+for (const values of [[-8, -3, -10], [4, 4, 4], [7], [5, -2, 8, 1]]) {
+  const rows = compareInformationExtrema(values);
+  assert(rows[0].result === String(Math.max(...values)) && rows[1].result === String(Math.min(...values)), `Extrema comparison returned a wrong result for ${values.join(',')}.`);
+  assert(rows.every((row) => row.comparisons === values.length - 1 && row.steps > 0), `Extrema comparison count mismatch for ${values.join(',')}.`);
+}
+for (const [values, target] of [[[2, 5, 8, 12, 16, 23, 38], 16], [[2, 5, 8, 12], 2], [[2, 5, 8, 12], 12], [[2, 5, 8, 12], 99], [[1, 4, 4, 9], 4]]) {
+  const rows = compareInformationSearches(values, target);
+  const linearExpected = values.lastIndexOf(target);
+  assert((rows[0].result === '未発見') === (linearExpected < 0), `Linear search found status mismatch in ${values.join(',')} for ${target}.`);
+  if (linearExpected >= 0) assert(Number(rows[0].result) === linearExpected && Number(rows[1].result) >= 0 && values[Number(rows[1].result)] === target, `Search result mismatch in ${values.join(',')} for ${target}.`);
+  else assert(rows[1].result === '未発見', `Binary search should not find ${target} in ${values.join(',')}.`);
+  let left = 0; let right = values.length - 1; let expectedBinaryComparisons = 0;
+  while (left <= right) { const middle = Math.floor((left + right) / 2); expectedBinaryComparisons += 1; if (values[middle] === target) break; if (values[middle] < target) left = middle + 1; else right = middle - 1; }
+  assert(rows[0].comparisons === values.length && rows[1].comparisons === expectedBinaryComparisons, `Search comparison count mismatch in ${values.join(',')} for ${target}.`);
+  assert(rows.every((row) => row.steps > 0), 'Search comparison did not return execution evidence.');
+}
+let unsortedSearchRejected = false;
+try { compareInformationSearches([2, 4, 1], 4); } catch { unsortedSearchRejected = true; }
+assert(unsortedSearchRejected, 'Binary-search experiment must reject unsorted values without sorting them.');
 
 const reviewable = courseLessons.filter((lesson) => lesson.status === 'reviewed' || lesson.status === 'published');
 for (const lesson of reviewable) {

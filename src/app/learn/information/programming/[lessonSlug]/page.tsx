@@ -6,6 +6,7 @@ import { getLessonQuestions } from '@/src/data/information-programming/questions
 import { chapterEndLessonIds, chapterQuestions } from '@/src/data/information-programming/chapter-questions';
 import { LessonWorkbench } from '../LessonWorkbench';
 import { LessonCheck } from '../LessonCheck';
+import { AlgorithmComparison, ExtremaComparison, SearchComparison } from '../AlgorithmComparison';
 
 export function generateStaticParams() {
   return [...publishedLessonSlugs].map((lessonSlug) => ({ lessonSlug }));
@@ -40,6 +41,9 @@ export default async function ProgrammingLessonPage({ params }: { params: Promis
         <div className="space-y-6">
           {content.sections.map((section) => <section key={section.heading} className="space-y-2"><h2 className="text-lg font-bold text-slate-900">{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph} className="leading-7 text-slate-800">{paragraph}</p>)}</section>)}
           <LessonWorkbench example={content.example} />
+          {lesson.id === 'I23' && <AlgorithmComparison />}
+          {lesson.id === 'I05' && <ExtremaComparison />}
+          {lesson.id === 'I24' && <SearchComparison />}
           <LessonCheck questions={getLessonQuestions(lesson.id)} />
           {reviewQuestions.length > 0 && <LessonCheck questions={reviewQuestions} heading="章末問題" />}
           <section className="border-t border-slate-300 pt-5">

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPseudoLangRunner } from '@/src/lib/pseudoLangRunner';
 import type { LessonExample } from '@/src/data/information-programming/types';
 
-type TraceFrame = { line: number; variables: Record<string, unknown>; output: string[] };
+type TraceFrame = { line: number; variables: Record<string, unknown>; output: string[]; branch?: boolean };
 
 function copyVariables(variables: Record<string, unknown>) {
   try {
@@ -87,11 +87,12 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
         setIsFinished(true);
         return false;
       }
-      const event = result.value as { line: number; getVars: () => Record<string, unknown> };
+      const event = result.value as { line: number; getVars: () => Record<string, unknown>; branch?: boolean };
       const frame = {
         line: event.line,
         variables: copyVariables(event.getVars()),
         output: [...outputBufferRef.current],
+        ...(event.branch === undefined ? {} : { branch: event.branch }),
       };
       framesRef.current = [...framesRef.current.slice(-199), frame];
       setFrames(framesRef.current);
@@ -169,7 +170,7 @@ export function LessonWorkbench({ example }: { example: LessonExample }) {
         <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">速度<select aria-label="再生速度" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} className="border border-slate-400 bg-white px-2 py-2"><option value={1000}>遅い</option><option value={500}>標準</option><option value={200}>速い</option></select></label>
       </div>
       <label className="flex items-center gap-3 text-sm" htmlFor={tracePositionId}><span>履歴</span><input id={tracePositionId} type="range" min={0} max={Math.max(0, frames.length - 1)} value={Math.max(0, cursor)} disabled={frames.length < 2} onChange={(event) => moveTo(Number(event.target.value))} className="min-w-0 flex-1 accent-blue-700" /><span>{cursor + 1} / {frames.length}</span></label>
-      {frames.length > 0 && <details className="border border-slate-300 bg-white p-3"><summary className="cursor-pointer font-semibold text-slate-900">実行トレース（実際に通った行）</summary><div className="mt-3 max-h-80 overflow-auto"><table className="w-full border-collapse text-left text-sm"><thead className="sticky top-0 bg-slate-100"><tr><th scope="col" className="border border-slate-300 p-2">手順</th><th scope="col" className="border border-slate-300 p-2">行</th><th scope="col" className="border border-slate-300 p-2">変数の変化</th><th scope="col" className="border border-slate-300 p-2">出力</th></tr></thead><tbody>{frames.map((frame, frameIndex) => { const previous = frames[frameIndex - 1]; const changed = Object.entries(frame.variables).filter(([name, value]) => !previous || displayValue(previous.variables[name]) !== displayValue(value)).map(([name, value]) => `${name}=${displayValue(value)}`); const priorOutputCount = previous?.output.length ?? 0; const outputDelta = frame.output.slice(priorOutputCount); return <tr key={frameIndex} aria-current={cursor === frameIndex ? 'step' : undefined} className={cursor === frameIndex ? 'bg-amber-100' : 'hover:bg-gray-50'}><td className="border border-slate-300 p-1"><button type="button" onClick={() => moveTo(frameIndex)} aria-label={`手順${frameIndex + 1}、${frame.line + 1}行目へ移動`} className="min-h-9 min-w-12 underline focus-visible:outline-2">{frameIndex + 1}</button></td><td className="border border-slate-300 p-2">{frame.line + 1}</td><td className="border border-slate-300 p-2 font-mono">{changed.length ? changed.join(', ') : '変化なし'}</td><td className="border border-slate-300 p-2 font-mono">{outputDelta.length ? outputDelta.join(' / ') : '—'}</td></tr>; })}</tbody></table></div><p className="mt-2 text-xs text-slate-600">記録済みの最大200手順を表示します。クリックすると同じ実行履歴の状態へ戻ります。</p></details>}
+      {frames.length > 0 && <details className="border border-slate-300 bg-white p-3"><summary className="cursor-pointer font-semibold text-slate-900">実行トレース（実際に通った行）</summary><div className="mt-3 max-h-80 overflow-auto"><table className="w-full border-collapse text-left text-sm"><thead className="sticky top-0 bg-slate-100"><tr><th scope="col" className="border border-slate-300 p-2">手順</th><th scope="col" className="border border-slate-300 p-2">行</th><th scope="col" className="border border-slate-300 p-2">条件判定</th><th scope="col" className="border border-slate-300 p-2">変数の変化</th><th scope="col" className="border border-slate-300 p-2">出力</th></tr></thead><tbody>{frames.map((frame, frameIndex) => { const previous = frames[frameIndex - 1]; const changed = Object.entries(frame.variables).filter(([name, value]) => !previous || displayValue(previous.variables[name]) !== displayValue(value)).map(([name, value]) => `${name}=${displayValue(value)}`); const priorOutputCount = previous?.output.length ?? 0; const outputDelta = frame.output.slice(priorOutputCount); return <tr key={frameIndex} aria-current={cursor === frameIndex ? 'step' : undefined} className={cursor === frameIndex ? 'bg-amber-100' : 'hover:bg-gray-50'}><td className="border border-slate-300 p-1"><button type="button" onClick={() => moveTo(frameIndex)} aria-label={`手順${frameIndex + 1}、${frame.line + 1}行目へ移動`} className="min-h-9 min-w-12 underline focus-visible:outline-2">{frameIndex + 1}</button></td><td className="border border-slate-300 p-2">{frame.line + 1}</td><td className="border border-slate-300 p-2">{frame.branch === undefined ? '—' : frame.branch ? '成立' : '不成立'}</td><td className="border border-slate-300 p-2 font-mono">{changed.length ? changed.join(', ') : '変化なし'}</td><td className="border border-slate-300 p-2 font-mono">{outputDelta.length ? outputDelta.join(' / ') : '—'}</td></tr>; })}</tbody></table></div><p className="mt-2 text-xs text-slate-600">記録済みの最大200手順を表示します。クリックすると同じ実行履歴の状態へ戻ります。</p></details>}
       <p aria-live="polite" className="text-sm text-slate-700">{error ? `実行エラー：${error}` : isFinished ? '実行が終わりました。' : currentFrame ? `${currentFrame.line + 1}行目を実行しました。` : 'まだ実行していません。'}</p>
       <div className="grid gap-4 md:grid-cols-2">
         <section aria-label="実行位置" className="min-w-0 border border-slate-300 bg-slate-50 p-3">

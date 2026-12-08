@@ -325,7 +325,7 @@ export function createPseudoLangRunner(code: string, programInput: string, isOne
   const codeWithoutStrings = cleanCode.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g, value => ' '.repeat(value.length));
   const identifier = '[a-zA-Z_\\u3040-\\u30ff\\u4e00-\\u9faf][a-zA-Z0-9_\\u3040-\\u30ff\\u4e00-\\u9faf]*';
   const validIdentifier = new RegExp(`^${identifier}$`);
-  const reservedNames = new Set(['if', 'elif', 'else', 'while', 'for', 'and', 'or', 'not', 'かつ', 'または', 'でない', 'sys_len', 'sys_add', 'sys_subtract', 'sys_multiply', 'sys_power', 'sys_get_index', 'sys_set_index', 'sys_arr', 'sys_input', 'sys_int_input', 'sys_print', 'sys_ransuu', 'sys_step', 'sys_int_divide', 'sys_divide', 'sys_modulo', 'sys_loop_bound', 'sys_loop_next', 'sys_maxArrayLength', 'sys_maxTotalArrayElements', 'sys_totalArrayElements', 'sys_arrayTargets', 'sys_wrap_array', 'sys_clone', 'sys_output_text', 'Math', 'MATH_MAX', 'MATH_TRUNC', 'Array', 'Boolean', 'BigInt', 'Date', 'Error', 'Function', 'Infinity', 'JSON', 'Map', 'NaN', 'Number', 'Object', 'Promise', 'Proxy', 'Reflect', 'RegExp', 'Set', 'String', 'Symbol', 'WeakMap', 'WeakSet', 'globalThis', 'print', 'readString', 'readInteger', 'oneBased', 'maxSteps', '__steps', '__pseudo_get_vars', 'do', 'debugger', 'let', 'const', 'var', 'true', 'false', 'null', 'undefined', 'function', 'return', 'new', 'this', 'class', 'delete', 'in', 'instanceof', 'typeof', 'void', 'with', 'yield', 'await', 'switch', 'case', 'break', 'continue', 'try', 'catch', 'finally', 'throw', 'import', 'export', 'default', 'extends', 'super', 'static', 'enum', 'implements', 'interface', 'package', 'private', 'protected', 'public', 'arguments', 'eval']);
+  const reservedNames = new Set(['if', 'elif', 'else', 'while', 'for', 'and', 'or', 'not', 'かつ', 'または', 'でない', 'sys_len', 'sys_add', 'sys_subtract', 'sys_multiply', 'sys_power', 'sys_get_index', 'sys_set_index', 'sys_arr', 'sys_input', 'sys_int_input', 'sys_print', 'sys_ransuu', 'sys_step', 'sys_int_divide', 'sys_divide', 'sys_modulo', 'sys_loop_bound', 'sys_loop_next', 'sys_maxArrayLength', 'sys_maxTotalArrayElements', 'sys_totalArrayElements', 'sys_arrayTargets', 'sys_wrap_array', 'sys_clone', 'sys_output_text', 'Math', 'MATH_MAX', 'MATH_TRUNC', 'Array', 'Boolean', 'BigInt', 'Date', 'Error', 'Function', 'Infinity', 'JSON', 'Map', 'NaN', 'Number', 'Object', 'Promise', 'Proxy', 'Reflect', 'RegExp', 'Set', 'String', 'Symbol', 'WeakMap', 'WeakSet', 'globalThis', 'print', 'readString', 'readInteger', 'oneBased', 'maxSteps', '__steps', '__pseudo_get_vars', '__pseudo_branch', 'do', 'debugger', 'let', 'const', 'var', 'true', 'false', 'null', 'undefined', 'function', 'return', 'new', 'this', 'class', 'delete', 'in', 'instanceof', 'typeof', 'void', 'with', 'yield', 'await', 'switch', 'case', 'break', 'continue', 'try', 'catch', 'finally', 'throw', 'import', 'export', 'default', 'extends', 'super', 'static', 'enum', 'implements', 'interface', 'package', 'private', 'protected', 'public', 'arguments', 'eval']);
 
   const varRegex = /([a-zA-Z_\u3040-\u30ff\u4e00-\u9faf][a-zA-Z0-9_\u3040-\u30ff\u4e00-\u9faf]*)\s*(?:\[[^\]]+\])?\s*=(?!=)/g;
   let match;
@@ -382,7 +382,7 @@ export function createPseudoLangRunner(code: string, programInput: string, isOne
     return `if (++__steps > maxSteps) throw new Error("実行ステップ数が上限を超えました。無限ループの可能性があります。");
     yield { line: ${lineIndex}, getVars: __pseudo_get_vars };\n`;
   };
-  const getYieldExpression = (lineIndex: number) => `((++__steps > maxSteps) ? (() => { throw new Error("実行ステップ数が上限を超えました。無限ループの可能性があります。"); })() : (yield { line: ${lineIndex}, getVars: __pseudo_get_vars }))`;
+  const getDecisionExpression = (lineIndex: number, condition: string) => `((++__steps > maxSteps) ? (() => { throw new Error("実行ステップ数が上限を超えました。無限ループの可能性があります。"); })() : (__pseudo_branch = Boolean(${condition}), yield { line: ${lineIndex}, getVars: __pseudo_get_vars, branch: __pseudo_branch }, __pseudo_branch))`;
 
   const expressionTokenPattern = /\s+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[a-zA-Z_\u3040-\u30ff\u4e00-\u9faf][a-zA-Z0-9_\u3040-\u30ff\u4e00-\u9faf]*|===|!==|<=|>=|&&|\|\||[+\-*\/%()[\],<>!=.]/y;
   const allowedFunctions = new Set(['sys_len', 'sys_add', 'sys_subtract', 'sys_multiply', 'sys_power', 'sys_get_index', 'sys_set_index', 'sys_arr', 'sys_input', 'sys_int_input', 'sys_print', 'sys_ransuu', 'sys_int_divide', 'sys_divide', 'sys_modulo', 'MATH_MAX', 'MATH_TRUNC']);
@@ -1239,12 +1239,12 @@ export function createPseudoLangRunner(code: string, programInput: string, isOne
 
     if (content.startsWith('もし') && content.match(/ならば:?\s*$/)) {
       const cond = validateExpression(content.substring(2).replace(/ならば:?\s*$/, '').trim(), i + 1);
-      parsed = `if ((${getYieldExpression(i)}, ${cond})) {`;
+      parsed = `if (${getDecisionExpression(i, cond)}) {`;
       yieldsInHeader = true;
       opensBlock = true;
     } else if (content.startsWith('そうでなくもし') && content.match(/ならば:?\s*$/)) {
       const cond = validateExpression(content.substring(7).replace(/ならば:?\s*$/, '').trim(), i + 1);
-      parsed = `else if ((${getYieldExpression(i)}, ${cond})) {`;
+      parsed = `else if (${getDecisionExpression(i, cond)}) {`;
       yieldsInHeader = true;
       opensBlock = true;
     } else if (content.match(/^そうでなければ:?\s*$/)) {
@@ -1257,7 +1257,7 @@ export function createPseudoLangRunner(code: string, programInput: string, isOne
       const end = validateExpression(m![3], i + 1);
       const step = validateExpression(m![4], i + 1);
       const [startName, endName, stepName, cursorName] = getLoopTemporaryNames();
-      parsed = `{ const ${startName} = sys_loop_bound((${start}), ${i + 1}); const ${endName} = sys_loop_bound((${end}), ${i + 1}); const ${stepName} = sys_step((${step}), ${i + 1}); for (let ${cursorName} = ${startName}; (${m![1].trim()} = ${cursorName}, ${getYieldExpression(i)}, ${cursorName} <= ${endName}); ${cursorName} = sys_loop_next(${cursorName}, ${stepName}, 1, ${endName}, ${i + 1})) {`;
+      parsed = `{ const ${startName} = sys_loop_bound((${start}), ${i + 1}); const ${endName} = sys_loop_bound((${end}), ${i + 1}); const ${stepName} = sys_step((${step}), ${i + 1}); for (let ${cursorName} = ${startName}; (${m![1].trim()} = ${cursorName}, ${getDecisionExpression(i, `${cursorName} <= ${endName}`)}); ${cursorName} = sys_loop_next(${cursorName}, ${stepName}, 1, ${endName}, ${i + 1})) {`;
       yieldsInHeader = true;
       opensBlock = true;
     } else if (content.match(/^(.+?)\s*を\s*(.+?)\s*から\s*(.+?)\s*まで\s*(.+?)\s*ずつ減らしながら繰り返す:?$/)) {
@@ -1267,13 +1267,13 @@ export function createPseudoLangRunner(code: string, programInput: string, isOne
       const end = validateExpression(m![3], i + 1);
       const step = validateExpression(m![4], i + 1);
       const [startName, endName, stepName, cursorName] = getLoopTemporaryNames();
-      parsed = `{ const ${startName} = sys_loop_bound((${start}), ${i + 1}); const ${endName} = sys_loop_bound((${end}), ${i + 1}); const ${stepName} = sys_step((${step}), ${i + 1}); for (let ${cursorName} = ${startName}; (${m![1].trim()} = ${cursorName}, ${getYieldExpression(i)}, ${cursorName} >= ${endName}); ${cursorName} = sys_loop_next(${cursorName}, ${stepName}, -1, ${endName}, ${i + 1})) {`;
+      parsed = `{ const ${startName} = sys_loop_bound((${start}), ${i + 1}); const ${endName} = sys_loop_bound((${end}), ${i + 1}); const ${stepName} = sys_step((${step}), ${i + 1}); for (let ${cursorName} = ${startName}; (${m![1].trim()} = ${cursorName}, ${getDecisionExpression(i, `${cursorName} >= ${endName}`)}); ${cursorName} = sys_loop_next(${cursorName}, ${stepName}, -1, ${endName}, ${i + 1})) {`;
       yieldsInHeader = true;
       opensBlock = true;
     } else if (content.match(/^(.+?)\s*の間繰り返す:?$/)) {
       const m = content.match(/^(.+?)\s*の間繰り返す:?$/);
       const condition = validateExpression(m![1], i + 1);
-      parsed = `while ((${getYieldExpression(i)}, ${condition})) {`;
+      parsed = `while (${getDecisionExpression(i, condition)}) {`;
       yieldsInHeader = true;
       opensBlock = true;
     } else if (content.match(/^表示する\s*\(/)) {
@@ -1327,6 +1327,7 @@ export function createPseudoLangRunner(code: string, programInput: string, isOne
     "print", "readString", "readInteger", "oneBased", "maxSteps",
     `
     let __steps = 0;
+    let __pseudo_branch;
     ${runtimeHelpers}
     try {
       ${jsCode}
