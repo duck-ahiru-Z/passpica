@@ -372,7 +372,7 @@ export const lessonContents: PublishedLessonContent[] = [
     lessonId: 'I08', exampleId: 'I08-EX1',
     sections: [
       { heading: '見つかったかを状態として持つ', paragraphs: ['フラグは、条件を満たす値を見つけたかなど、状態を真偽値で記録する変数です。探索前にfalseにし、一致したらtrueに変えます。', 'ループの中で毎回falseに戻すと、見つけた状態が次の回で消えてしまいます。初期化は探索の前に一度だけ行います。'] },
-      { heading: '見つかった位置を表示する', paragraphs: ['例は値7を見つけるたびに位置を保存します。最後にflagがtrueなら見つかった位置を表示し、最後までfalseなら未発見と表示します。'] },
+      { heading: '見つかった位置を表示する', paragraphs: ['例は値7を見つけるたびに位置を保存するため、最後の一致位置が残ります。最後にflagがtrueなら位置を表示します。最後までfalseの場合はfound_indexが-1のままなので、未発見時の表示方法も確認しましょう。'] },
     ],
     example: { code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nflag = false\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 7 ならば:\n｜  ｜  flag = true\n｜  ｜  found_index = i\nもし flag ならば:\n｜  表示する(found_index)\nそうでなければ:\n｜  表示する("未発見")', input: '', expectedOutput: ['3'], predictPrompt: '重複する7を全て調べた後、flagとfound_indexに残る値を予測しましょう。', tryPrompt: '一致する値がない配列に変え、flagの初期値と未発見時の出力を確認します。', indexBase: 0 },
   },
@@ -383,7 +383,11 @@ export const lessonContents: PublishedLessonContent[] = [
       { heading: '未発見と添字を分けて扱う', paragraphs: ['found_indexを-1で初期化し、最後まで-1なら未発見と判断します。配列の値が負数でも誤解しにくいよう、要素の値ではなく位置を記録しています。'] },
     ],
     example: { code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 7 ならば:\n｜  ｜  found_index = i\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['3'], predictPrompt: '一致を見つけても探索を続けるため、最後に残る位置を予測しましょう。', tryPrompt: '検索値を配列にない値、先頭だけにある値へ変えて結果を確かめます。', indexBase: 0,
-      testCases: [{ code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 9 ならば:\n｜  ｜  found_index = i\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['未発見'], indexBase: 0 }],
+      testCases: [
+        { code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 7 ならば:\n｜  ｜  found_index = i\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['3'], indexBase: 0 },
+        { code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 4 ならば:\n｜  ｜  found_index = i\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['0'], indexBase: 0 },
+        { code: 'values[0] = 4\nvalues[1] = 7\nvalues[2] = 2\nvalues[3] = 7\nfound_index = -1\ni を 0 から 要素数(values) - 1 まで 1 ずつ増やしながら繰り返す:\n｜  もし values[i] == 9 ならば:\n｜  ｜  found_index = i\nもし found_index == -1 ならば:\n｜  表示する("未発見")\nそうでなければ:\n｜  表示する(found_index)', input: '', expectedOutput: ['未発見'], indexBase: 0 },
+      ],
     },
   },
   {
