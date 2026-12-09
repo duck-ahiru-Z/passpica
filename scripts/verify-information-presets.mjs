@@ -45,7 +45,10 @@ for (const input of ['1.5', '1e2', '12kg', '', '9007199254740992']) {
   assert.equal(parseStrictInteger(input), null, `integer input ${JSON.stringify(input)} should be rejected`);
 }
 const pseudoLangPage = await (await import('node:fs/promises')).readFile(new URL('../src/app/learn/information/pseudo-lang/page.tsx', import.meta.url), 'utf8');
-assert.ok(pseudoLangPage.includes('const parsed = parseStrictInteger(value);'), 'pseudocode integer input must reject decimals rather than truncating them');
-assert.ok(!pseudoLangPage.includes('Number.parseInt(value, 10)'), 'pseudocode integer input must not silently truncate decimal input');
+const pseudoLangRunner = await (await import('node:fs/promises')).readFile(new URL('../src/lib/pseudoLangRunner.ts', import.meta.url), 'utf8');
+assert.ok(pseudoLangPage.includes('createPseudoLangRunner'), 'pseudocode editor must use the shared runtime');
+assert.ok(pseudoLangRunner.includes('import { parseStrictInteger }'), 'pseudocode input must use strict integer parsing in the shared runtime');
+assert.ok(pseudoLangRunner.includes('const parsed = parseStrictInteger(value);'), 'pseudocode integer input must reject decimals rather than truncating them');
+assert.ok(!pseudoLangRunner.includes('Number.parseInt(value, 10)'), 'pseudocode input must not silently truncate decimal input');
 
 console.log('Information I presets and strict pseudocode integer input verified.');

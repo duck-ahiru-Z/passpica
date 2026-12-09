@@ -1,7 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
 import ts from 'typescript';
 
 const require = createRequire(import.meta.url);
@@ -15,6 +13,16 @@ require.extensions['.ts'] = (module, filename) => {
 const { TEMPLATES, TEMPLATE_OPTIONS } = require('../src/data/pseudo-lang/index.ts');
 const { parseStrictInteger } = require('../src/lib/strictInteger.ts');
 const { editIndentationSelection } = require('../src/lib/pseudoLangEditor.ts');
+const pageSource = readFileSync(new URL('../src/app/learn/information/pseudo-lang/page.tsx', import.meta.url), 'utf8');
+const {
+  createPseudoLangRunner,
+  MAX_PSEUDO_CODE_CHARACTERS,
+  MAX_PSEUDO_CODE_LINES,
+  MAX_PROGRAM_INPUT_CHARACTERS,
+} = require('../src/lib/pseudoLangRunner.ts');
+if (!pageSource.includes('createPseudoLangRunner') || !pageSource.includes('createPseudoLangRunner(code, programInput, isOneBased, outputBufferRef)')) {
+  throw new Error('The existing pseudo-language editor must use the shared runner.');
+}
 
 const optionValues = TEMPLATE_OPTIONS.map(option => option.value);
 if (new Set(optionValues).size !== optionValues.length || optionValues.length !== Object.keys(TEMPLATES).length || optionValues.some(value => !(value in TEMPLATES))) {
@@ -34,34 +42,15 @@ for (const [code, start, end, outdent, expectedCode, expectedStart, expectedEnd]
     throw new Error(`Editor indentation edit failed: expected ${JSON.stringify({ code: expectedCode, selectionStart: expectedStart, selectionEnd: expectedEnd })}, received ${JSON.stringify(actual)}`);
   }
 }
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const page = readFileSync(resolve(root, 'src/app/learn/information/pseudo-lang/page.tsx'), 'utf8');
-const runnerStart = page.indexOf('  const createRunner = () => {');
-const runnerEnd = page.indexOf('\n  const handleRunAll', runnerStart);
-if (runnerStart < 0 || runnerEnd < 0) throw new Error('Could not locate the page runner.');
-
-const runnerSource = page.slice(runnerStart, runnerEnd).trim();
-const compiled = ts.transpile(runnerSource, { target: ts.ScriptTarget.ES2022 });
-const runnerLimits = Object.fromEntries(['MAX_PSEUDO_CODE_CHARACTERS', 'MAX_PSEUDO_CODE_LINES', 'MAX_PROGRAM_INPUT_CHARACTERS'].map(name => {
-  const match = page.match(new RegExp(`const ${name} = (\\d+);`));
-  if (!match) throw new Error(`Could not find ${name} in the editor page.`);
-  return [name, Number(match[1])];
-}));
+const runnerLimits = { MAX_PSEUDO_CODE_CHARACTERS, MAX_PSEUDO_CODE_LINES, MAX_PROGRAM_INPUT_CHARACTERS };
 for (const [id, template] of Object.entries(TEMPLATES)) {
   const source = typeof template === 'string' ? template : template.code;
   if (source.length > runnerLimits.MAX_PSEUDO_CODE_CHARACTERS || source.split('\n').length > runnerLimits.MAX_PSEUDO_CODE_LINES) {
     throw new Error(`Preset ${id} exceeds the editor input limits.`);
   }
 }
-const makeRunnerWithLimits = new Function(
-  'code', 'programInput', 'isOneBased', 'outputBufferRef', 'parseStrictInteger',
-  'MAX_PSEUDO_CODE_CHARACTERS', 'MAX_PSEUDO_CODE_LINES', 'MAX_PROGRAM_INPUT_CHARACTERS',
-  `${compiled}\nreturn createRunner();`
-);
-const makeRunner = (code, programInput, isOneBased, outputBufferRef, integerParser) => makeRunnerWithLimits(
-  code, programInput, isOneBased, outputBufferRef, integerParser,
-  runnerLimits.MAX_PSEUDO_CODE_CHARACTERS, runnerLimits.MAX_PSEUDO_CODE_LINES, runnerLimits.MAX_PROGRAM_INPUT_CHARACTERS,
-);
+const makeRunner = (code, programInput, isOneBased, outputBufferRef) =>
+  createPseudoLangRunner(code, programInput, isOneBased, outputBufferRef);
 
 const cases = [
   { id: 'sample_basic', output: ['合計は900円です'] },
@@ -736,6 +725,26 @@ for (const runtimeName of ['Array', 'Number', 'Object', 'Proxy', 'Infinity']) {
     if (!String(error).includes('使用できない変数名です')) throw error;
   }
 }
+try {
+  runCode('__pseudo_branch = true\n');
+  throw new Error('Reserved branch-state name was accepted as a pseudocode variable.');
+} catch (error) {
+  if (!String(error).includes('使用できない変数名です')) throw error;
+}
+
+const traceCode = 'state = 0\nもし state == 0 ならば:\n｜  state = 1\nそうでなければ:\n｜  state = 2\nstate < 3 の間繰り返す:\n｜  state = state + 1\ni を 0 から 1 まで 1 ずつ増やしながら繰り返す:\n｜  表示する(i)\n';
+const traceGenerator = makeRunner(traceCode, '', false, { current: [] }, parseStrictInteger);
+const traceEvents = [];
+let traceStep = traceGenerator.next();
+while (!traceStep.done) { traceEvents.push(traceStep.value); traceStep = traceGenerator.next(); }
+const traceLines = traceCode.split('\n');
+const decisionOutcomes = (source) => {
+  const lineIndex = traceLines.indexOf(source);
+  return traceEvents.filter((event) => event.line === lineIndex).map((event) => event.branch);
+};
+if (JSON.stringify(decisionOutcomes('もし state == 0 ならば:')) !== '[true]') throw new Error('If condition outcome was not attached to the executed source line.');
+if (JSON.stringify(decisionOutcomes('state < 3 の間繰り返す:')) !== '[true,true,false]') throw new Error('While condition outcomes did not include loop termination.');
+if (JSON.stringify(decisionOutcomes('i を 0 から 1 まで 1 ずつ増やしながら繰り返す:')) !== '[true,true,false]') throw new Error('For-loop condition outcomes did not include loop termination.');
 
 function runCode(code, input = '', isOneBased = false, outputBufferRef = { current: [] }) {
   const generator = makeRunner(code, input, isOneBased, outputBufferRef, parseStrictInteger);
