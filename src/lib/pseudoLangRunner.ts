@@ -1322,7 +1322,6 @@ export function createPseudoLangRunner(code: string, programInput: string, isOne
   const maxOutputLines = 1000;
   const maxOutputCharacters = 100000;
   let outputCharacterCount = outputBufferRef.current.reduce((total, line) => total + line.length, 0);
-  
   const makeGen = new GeneratorFunction(
     "print", "readString", "readInteger", "oneBased", "maxSteps",
     `
