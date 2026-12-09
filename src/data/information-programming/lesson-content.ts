@@ -697,7 +697,7 @@ export const lessonContents: PublishedLessonContent[] = [
   {
     lessonId: 'A27', exampleId: 'A27-EX1',
     sections: [
-      { heading: '複合問題を分解して解く', paragraphs: ['総合問題は、入力の整理、条件判定、状態更新、出力確認へ分けます。途中で小さな問いを作り、求める量と各変数の意味を固定します。', '例では各日の売上から残高を更新し、残高が0未満にならない範囲で取引を受理します。受理件数と最終残高を別々に求めます。'] },
+      { heading: '複合問題を分解して解く', paragraphs: ['総合問題は、入力の整理、条件判定、状態更新、出力確認へ分けます。途中で小さな問いを作り、求める量と各変数の意味を固定します。', '例では取引額を残高から引き、残高が0未満にならない取引だけを受理します。受理件数と最終残高を別々に求めます。'] },
       { heading: '更新の順序を守る', paragraphs: ['残高を引いてから0未満かを調べ、負になる取引は元に戻して不受理とします。順序を変えると受理判定が変わるため、仕様の手順通りに追います。'] },
     ],
     example: { code: 'balance = 10\naccepted = 0\namount[0] = 6\namount[1] = 5\namount[2] = 3\ni を 0 から 2 まで 1 ずつ増やしながら繰り返す:\n｜  balance = balance - amount[i]\n｜  もし balance >= 0 ならば:\n｜  ｜  accepted = accepted + 1\n｜  そうでなければ:\n｜  ｜  balance = balance + amount[i]\n表示する(accepted)\n表示する(balance)', input: '', expectedOutput: ['2', '1'], predictPrompt: '取引を入力順に処理し、残高不足の取引が取り消される様子を追います。', tryPrompt: '取引順を入れ替え、順序が結果へ影響するか確認します。', indexBase: 0 },
