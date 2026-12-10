@@ -1,5 +1,6 @@
 import { getMockDatabase } from '@/src/lib/mockExams/database.server';
 import { isFeedbackAdminRequest } from '@/src/lib/mockExams/feedbackAuth.server';
+import { allowFeedbackRequest } from '@/src/lib/mockExams/feedbackRateLimit.server';
 
 export const runtime = 'nodejs';
 
@@ -12,13 +13,20 @@ export async function POST(request: Request) {
   const contentLength = Number(request.headers.get('content-length') ?? 0);
   if (contentLength > 8_192) return json({ error: 'request_too_large' }, 413);
   let body: unknown;
-  try { body = await request.json(); } catch { return json({ error: 'invalid_json' }, 400); }
+  try {
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).byteLength > 8_192) return json({ error: 'request_too_large' }, 413);
+    body = JSON.parse(raw);
+  } catch { return json({ error: 'invalid_json' }, 400); }
   if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'invalid_body' }, 400);
   const record = body as Record<string, unknown>;
   if (typeof record.website === 'string' && record.website.trim()) return json({ submitted: true });
   if (typeof record.message !== 'string') return json({ error: 'message_required' }, 400);
   const message = record.message.trim();
   if (!message || message.length > 2_000) return json({ error: 'invalid_message' }, 400);
+  const allowed = await allowFeedbackRequest(request, 'submit', 5);
+  if (allowed === null) return json({ error: 'storage_unavailable' }, 503);
+  if (!allowed) return json({ error: 'rate_limited' }, 429);
 
   const database = getMockDatabase();
   if (!database) return json({ error: 'storage_unavailable' }, 503);
@@ -50,7 +58,11 @@ export async function GET(request: Request) {
 export async function DELETE(request: Request) {
   if (!isFeedbackAdminRequest(request)) return json({ error: 'unauthorized' }, 401);
   let body: unknown;
-  try { body = await request.json(); } catch { return json({ error: 'invalid_json' }, 400); }
+  try {
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).byteLength > 2_048) return json({ error: 'request_too_large' }, 413);
+    body = JSON.parse(raw);
+  } catch { return json({ error: 'invalid_json' }, 400); }
   const id = body && typeof body === 'object' && 'id' in body ? (body as { id?: unknown }).id : undefined;
   if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id)) return json({ error: 'invalid_id' }, 400);
   const database = getMockDatabase();
