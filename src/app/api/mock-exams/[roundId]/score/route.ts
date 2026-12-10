@@ -51,7 +51,6 @@ export async function POST(request: Request, context: { params: Promise<{ roundI
         const sourceIp = request.headers.get('x-real-ip') ?? 'unknown';
         const ipHash = createHmac('sha256', process.env.DATABASE_URL!).update(sourceIp).digest('hex');
         const sectionScores = Object.fromEntries(score.sections.map((section) => [section.id, section.score]));
-        await database`DELETE FROM mock_exam_attempts WHERE submitted_at < now() - interval '12 months'`;
         await database`DELETE FROM mock_exam_rate_limits WHERE window_started_at < now() - interval '48 hours'`;
         const result = await database`
           WITH allowed_request AS (

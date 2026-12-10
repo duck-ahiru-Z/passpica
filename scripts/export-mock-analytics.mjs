@@ -7,7 +7,7 @@ if (!process.env.DATABASE_URL) {
 }
 const sql = neon(process.env.DATABASE_URL);
 const rounds = JSON.parse(await readFile(new URL('../src/data/mock-exams/keys.json', import.meta.url), 'utf8'));
-const rows = await sql`SELECT round_id, version, answers FROM mock_exam_attempts WHERE submitted_at >= now() - interval '12 months'`;
+const rows = await sql`SELECT round_id, version, answers FROM mock_exam_attempts `;
 const summary = [];
 for (const round of rounds) {
   const attempts = rows.filter((row) => row.round_id === round.id && row.version === round.version);
@@ -31,6 +31,6 @@ for (const round of rounds) {
   }));
   summary.push({ roundId: round.id, version: round.version, attemptCount: attempts.length, units, marks: markStats });
 }
-const output = `${JSON.stringify({ generatedAt: new Date().toISOString(), period: '12 months', rounds: summary }, null, 2)}\n`;
+const output = `${JSON.stringify({ generatedAt: new Date().toISOString(), period: 'all', rounds: summary }, null, 2)}\n`;
 if (process.argv[2]) await writeFile(process.argv[2], output, { flag: 'wx' });
 else process.stdout.write(output);
