@@ -10,7 +10,7 @@
 
 接続文字列は `.env.local` の `DATABASE_URL` に設定します。本番では Vercel の Project Settings → Environment Variables で Production に追加し、プレビュー環境は別の Neon ブランチ/DBを使ってください。値を Git、画面、クライアントコードに含めないでください。
 
-Neon の SQL Editor で `database/migrations/0001_mock_exam_aggregates.sql` の内容を実行します。設定後、`/mock/round01` の統計欄がDB未設定表示から変わり、採点後に統計が記録されることを確認します。DB未設定・障害時も個人採点は利用可能です。
+Neon の SQL Editor で `database/migrations/0001_mock_exam_aggregates.sql` と `database/migrations/0002_mock_exam_feedback.sql` の内容を実行します。Vercel の Environment Variables に `MOCK_FEEDBACK_ADMIN_PASSWORD` を設定してください（16文字以上の推測されにくい値）。設定後、`/mock/round01` の統計欄がDB未設定表示から変わり、採点後に統計が記録されることを確認します。DB未設定・障害時も個人採点は利用可能です。
 
 Neon の公式[Next.js 接続ガイド](https://neon.com/docs/guides/nextjs)に沿って Serverless Driver を使用しています。現行無料枠は更新されるため、運用前に公式プランを確認してください。自動的な常時起動や定期バックアップジョブは追加していません。
 
@@ -28,3 +28,8 @@ Neon の公式[Next.js 接続ガイド](https://neon.com/docs/guides/nextjs)に�
 4. `npm run test:mock-exams`、型チェック、lint、build を実行してから公開します。版を変えると旧版の統計とは分離されます。
 
 採点キーはサーバー側の `keys.json` に置きます。ブラウザーへ渡すのは欄IDと公開PDF URLだけです。
+
+
+## 感想フォームと管理者ページ
+
+模試一覧ページの感想フォームに届いた内容は、サイト上には公開せず、Neon の `mock_exam_feedback` に保存します。フォームには氏名・学校名などを書かないよう案内します。管理者は `/mock/feedback-admin` にアクセスし、`MOCK_FEEDBACK_ADMIN_PASSWORD` でログインして最新500件を確認できます。ログイン状態は8時間で切れ、管理画面から個別に削除できます。感想本文は自動削除しません。公開フォームは同一IP由来で1時間に5件まで、管理者ログインは1時間に10回までです。
