@@ -1,0 +1,16 @@
+import Link from 'next/link';
+import { listMockRounds } from '@/src/lib/mockExams/catalog.server';
+import { MockExamResultsHistory } from './MockExamClient';
+
+export const metadata = { title: '情報Ⅰ 予想模試 | passpica' };
+
+export default function MockExamsPage() {
+  const rounds = listMockRounds();
+  return <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 font-sans text-slate-800">
+    <nav aria-label="パンくずリスト" className="text-xs text-slate-600"><Link href="/">トップ</Link> &gt; 情報Ⅰ 予想模試</nav>
+    <header className="border-b border-gray-300 pb-4"><p className="text-xs font-semibold text-slate-600">共通テスト対策</p><h1 className="my-2 text-2xl font-bold">情報Ⅰ 予想模試</h1><p className="max-w-3xl text-sm leading-6">問題冊子を使って時間を計り、解答を入力して採点できます。問題・マークシート・解答は各回のページから開けます。</p></header>
+    <section aria-labelledby="rounds-heading" className="space-y-3"><h2 id="rounds-heading" className="text-lg font-bold">模試一覧</h2><ol className="divide-y divide-gray-300 border-y border-gray-300">{rounds.map((round) => <li key={round.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><h3 className="font-semibold">第{round.round}回</h3><p className="mt-1 text-xs text-slate-600">全{round.marks}マーク・100点</p></div><Link href={`/mock/${round.id}`} className="text-sm text-blue-800 underline underline-offset-2">問題・解答を見る →</Link></li>)}</ol></section>
+    <section className="border-t border-gray-300 pt-4"><h2 className="font-bold">この端末の成績</h2><p className="mt-1 text-sm text-slate-700">個人成績はこのブラウザーに保存されます。</p><MockExamResultsHistory /></section>
+    <p className="border-t border-gray-300 pt-4 text-xs leading-5 text-slate-600">本機能は大学入試センターが公開する過去問題等をもとにした予想模試です。公式問題ではありません。</p>
+  </main>;
+}
