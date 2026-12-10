@@ -39,6 +39,10 @@ export default function Header() {
           <Link href="/learn/information/pseudo-lang" className="no-underline">
             [情報I 擬似言語]
           </Link>
+          <span className="text-gray-300">|</span>
+          <Link href="/mock" className="no-underline">
+            [情報I 予想模試]
+          </Link>
         </nav>
 
       </div>
