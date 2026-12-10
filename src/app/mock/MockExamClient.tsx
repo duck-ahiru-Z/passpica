@@ -286,13 +286,14 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
                 {section.slots.map((slot) => {
                   const index = allSlots.indexOf(slot);
                   const label = slot.split(':').slice(1).join(':');
+                  const isAnswered = Boolean(answers[slot]);
                   return <button key={slot} ref={(element) => { answerRefs.current[index] = element; }} type="button" aria-label={`${section.label} ${label}の解答 ${answers[slot] ?? '未選択'}`} aria-pressed={activeIndex === index} onClick={() => setActiveIndex(index)} onKeyDown={(event) => {
                     const key = event.key.toLowerCase();
                     if (/^[0-9a-f]$/.test(key)) { event.preventDefault(); updateAnswer(slot, index, key); }
                     else if (event.key === 'Backspace' || event.key === 'Delete') { event.preventDefault(); updateAnswer(slot, index, ''); }
                     else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); moveFocus(index + 1); }
                     else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); moveFocus(index - 1); }
-                  }} className={`flex min-h-12 items-center justify-between gap-2 border-b px-1 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-blue-700 ${activeIndex === index ? 'border-blue-700 bg-blue-50' : 'border-slate-200 bg-white'}`}><span>{label}</span><span className="min-w-8 border border-slate-400 bg-white px-1 text-center font-mono text-lg uppercase text-slate-900">{answers[slot] ?? '—'}</span></button>;
+                  }} className={`flex min-h-12 items-center justify-between gap-2 border-b px-1 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-blue-700 ${activeIndex === index ? 'border-blue-700 bg-blue-50' : isAnswered ? 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100' : 'border-slate-200 bg-white hover:bg-slate-50'}`}><span>{label}</span><span className={`min-w-8 border px-1 text-center font-mono text-lg uppercase ${isAnswered ? 'border-emerald-500 bg-white font-bold text-emerald-900' : 'border-slate-400 bg-white text-slate-600'}`}>{answers[slot] ?? '—'}</span></button>;
                 })}
               </div>
             </fieldset>
@@ -304,7 +305,7 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
         </div>
       )}
       {error && <p role="alert" className="border border-red-700 bg-red-50 p-3 text-sm text-red-900">{error}</p>}
-      <p className="text-xs leading-5 text-slate-600">解答欄を選び、上の記号ボタンを押してください。解答欄にフォーカスして0〜9、a〜fを入力することもできます。選択すると次の欄へ進みます。下書きはこのブラウザー内に保存します。</p>
+      <p className="text-xs leading-5 text-slate-600">解答欄を選んで0〜9、a〜fをキーボードで入力できます。入力すると次の欄へ進みます。上の記号ボタンからも選べます。入力済みの欄は薄い緑色で表示します。下書きはこのブラウザー内に保存します。</p>
     </div>
   );
 }
