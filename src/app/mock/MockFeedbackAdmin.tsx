@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
 type FeedbackItem = { id: string; message: string; submitted_at: string };
 
@@ -10,7 +10,7 @@ export function MockFeedbackAdmin() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       const response = await fetch('/api/mock-feedback', { cache: 'no-store' });
@@ -25,9 +25,9 @@ export function MockFeedbackAdmin() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
-  useEffect(() => { void load(); }, []);
+  useEffect(() => { void load(); }, [load]);
 
   async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
