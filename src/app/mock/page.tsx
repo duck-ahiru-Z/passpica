@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { listMockRounds } from '@/src/lib/mockExams/catalog.server';
 import { MockExamResultsHistory } from './MockExamClient';
+import { MockFeedbackForm } from './MockFeedbackForm';
 
 export const metadata = { title: '情報Ⅰ 予想模試 | passpica' };
 
@@ -15,6 +16,7 @@ export default function MockExamsPage() {
       <p className="mt-1 text-sm leading-6 text-slate-700">問題に書き込みながら時間を計ると、本番に近い練習ができます。USBメモリーなら白黒A4が1枚10円前後のコンビニもあります。</p>
       <Link href="/mock/print-guide" className="mt-2 inline-block text-sm text-blue-800 underline underline-offset-2">USB・スマホからの印刷方法を見る →</Link>
     </section>
+    <MockFeedbackForm />
     <section className="border-t border-gray-300 pt-4"><h2 className="font-bold">この端末の成績</h2><p className="mt-1 text-sm text-slate-700">個人成績はこのブラウザーに保存されます。</p><MockExamResultsHistory /></section>
     <p className="border-t border-gray-300 pt-4 text-xs leading-5 text-slate-600">本機能は大学入試センターが公開する過去問題等をもとにした予想模試です。公式問題ではありません。</p>
   </main>;
