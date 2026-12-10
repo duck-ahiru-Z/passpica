@@ -9,6 +9,8 @@
     "lint": "eslint",
     "test:pseudo-lang": "node --experimental-strip-types scripts/verify-pseudo-lang-runner.mjs",
     "test:information-programming": "node --experimental-strip-types scripts/verify-information-programming.mjs",
+    "test:mock-exams": "node --experimental-strip-types scripts/verify-mock-exams.mjs",
+    "export:mock-analytics": "node scripts/export-mock-analytics.mjs",
     "test:random": "node --experimental-strip-types scripts/verify-balanced-random.mjs",
     "test:symmetric-polynomial": "node --experimental-strip-types scripts/verify-symmetric-polynomial.mjs",
     "test:completing-square": "node --experimental-strip-types scripts/verify-completing-square.mjs",
@@ -115,6 +117,7 @@
     "test:all": "node scripts/verify-all.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@types/katex": "^0.16.8",
     "gray-matter": "^4.0.3",
     "katex": "^0.17.0",
@@ -133,6 +136,7 @@
     "autoprefixer": "^10.5.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
+    "pdfjs-dist": "^6.5.438",
     "postcss": "^8.5.15",
     "tailwindcss": "^3.4.19",
     "typescript": "^5"

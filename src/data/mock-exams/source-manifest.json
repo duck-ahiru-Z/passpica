@@ -1,0 +1,122 @@
+[
+  {
+    "path": "/mock-pdfs/round01-answers.pdf",
+    "sha256": "0b1d76d658aeb6be69e43578d4eb8560ec8efeb77acd21a188d6904c0bb0cad3"
+  },
+  {
+    "path": "/mock-pdfs/round01-marks.pdf",
+    "sha256": "f9d295a8a8997a2c4e13bb620070655b06c3bcc626cd87907f8666849ae89398"
+  },
+  {
+    "path": "/mock-pdfs/round01-exam.pdf",
+    "sha256": "1210129f46e3029e2b5334b97979e495697b722374b7c962321081cd9435710a"
+  },
+  {
+    "path": "/mock-pdfs/round02-answers.pdf",
+    "sha256": "8893ba6d657d8084cea88accaed0f5d08f344fe78875e78ac1f6f61fc736acae"
+  },
+  {
+    "path": "/mock-pdfs/round02-marks.pdf",
+    "sha256": "1f899758d064e40bec45fa06d84d0e45f108971b37fb96605a96843fd33439cb"
+  },
+  {
+    "path": "/mock-pdfs/round02-exam.pdf",
+    "sha256": "b6c9ef7952227c73049b698895001a72a6ba3e691cafc6f4c59fd61e1f2b2db6"
+  },
+  {
+    "path": "/mock-pdfs/round03-answers.pdf",
+    "sha256": "f643518a776583e3304ed92ff2527aae1c27d707cd75a33dd1ff1b0f9be20253"
+  },
+  {
+    "path": "/mock-pdfs/round03-marks.pdf",
+    "sha256": "2fe2e031b333f217d79a3541d3abb595eea6adede7e7bc3538516a33a6974fce"
+  },
+  {
+    "path": "/mock-pdfs/round03-exam.pdf",
+    "sha256": "1caf80916523edbfc71c77075f496fd3b92af621c8a9c06e789c8e634e1f08ab"
+  },
+  {
+    "path": "/mock-pdfs/round04-answers.pdf",
+    "sha256": "5e9cafef16b575cb4c5ac497b4d902b335ca1a61e266ac45217630bb5ba53698"
+  },
+  {
+    "path": "/mock-pdfs/round04-marks.pdf",
+    "sha256": "4d64c4b23bba66b0491f96e4c726a3c87cf71947dc2df9e36b8b4e95b5d7b744"
+  },
+  {
+    "path": "/mock-pdfs/round04-exam.pdf",
+    "sha256": "e045b2046d0896f8d3a97fca1a10c14732e687d11f819d319d3878625eb83a6c"
+  },
+  {
+    "path": "/mock-pdfs/round05-answers.pdf",
+    "sha256": "aedcda3c3679f638bf8b4f0722537cae4699f142b408cb1b79939de679d3770a"
+  },
+  {
+    "path": "/mock-pdfs/round05-marks.pdf",
+    "sha256": "79167dbcf88584f4ed0bddea3aad9305573340a863a6ca812a84089dd4bda938"
+  },
+  {
+    "path": "/mock-pdfs/round05-exam.pdf",
+    "sha256": "5ee4405a617afdb7b4506935db623e247c7ae59474c154c97221d28051947ed0"
+  },
+  {
+    "path": "/mock-pdfs/round06-answers.pdf",
+    "sha256": "aa9f849b40702554234181920f47e9436e6b5a0b40d23ac6c18ebbcaf82a990f"
+  },
+  {
+    "path": "/mock-pdfs/round06-marks.pdf",
+    "sha256": "de8c6301ad287093a13521bfff03e2f1beb0a1618ec0cc0fa3d6738ccbe7d02b"
+  },
+  {
+    "path": "/mock-pdfs/round06-exam.pdf",
+    "sha256": "0c7b4abc1acea17cec53c5a084e2bdae0a23f5bd5c5079b8db0433dcd25dcced"
+  },
+  {
+    "path": "/mock-pdfs/round07-answers.pdf",
+    "sha256": "221d5ab2debf34a4845927c36aabd7b0528fc9d14f9f49319839ac989a1bae0c"
+  },
+  {
+    "path": "/mock-pdfs/round07-marks.pdf",
+    "sha256": "f1e6d515da614bf5b49053bf77046695f1355ef4d80e3b521e58aeb54b9f46a7"
+  },
+  {
+    "path": "/mock-pdfs/round07-exam.pdf",
+    "sha256": "eeda7e89712c15e3596cb947e49c3e9a9f1016cf2edab6e2a0aa2bf5bde5068b"
+  },
+  {
+    "path": "/mock-pdfs/round08-answers.pdf",
+    "sha256": "a1ab3b5d2322dcbbab080d6263442001e9be51878323d753e975d20e905e7dac"
+  },
+  {
+    "path": "/mock-pdfs/round08-marks.pdf",
+    "sha256": "79e2fd239cc8f2bfb57766606028f564463a05df54f9836f1afeb547aaba9934"
+  },
+  {
+    "path": "/mock-pdfs/round08-exam.pdf",
+    "sha256": "c464afc9f1c4b4d9b9b8e28e4f962e39f66c50238dd97f782ced06e68d87575c"
+  },
+  {
+    "path": "/mock-pdfs/round09-answers.pdf",
+    "sha256": "1f099b7e89091b727339062caabfd9cd114f18fd684dea86c3ff0cfd66678e50"
+  },
+  {
+    "path": "/mock-pdfs/round09-marks.pdf",
+    "sha256": "ac926226518cf7a5f8309aa345905adca7462888e8fc54a530feef9eeee9db3b"
+  },
+  {
+    "path": "/mock-pdfs/round09-exam.pdf",
+    "sha256": "2819ed605fee5213da4cad24c2d3fd5adf384690260c3ad9002e4c450d48f37d"
+  },
+  {
+    "path": "/mock-pdfs/round10-answers.pdf",
+    "sha256": "62ebd77bdf25cac363c3a4708d59582df0f726580c21a8f487a0b964442ce78d"
+  },
+  {
+    "path": "/mock-pdfs/round10-marks.pdf",
+    "sha256": "0f6758f78cd92c35a9851942176058768064e8572a17c3ab4e28619f983bb0b4"
+  },
+  {
+    "path": "/mock-pdfs/round10-exam.pdf",
+    "sha256": "68b3d12085890bb2fa91831e6a322c0915e4b3584a6d7c01ed542daff5627481"
+  }
+]
