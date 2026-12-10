@@ -44,7 +44,7 @@ export function isFeedbackAdminRequest(request: Request) {
   const cookie = request.headers.get('cookie') ?? '';
   const entry = cookie.split(';').map((value) => value.trim()).find((value) => value.startsWith(`${MOCK_FEEDBACK_COOKIE}=`));
   if (!entry) return false;
-  return verifyFeedbackAdminToken(decodeURIComponent(entry.slice(MOCK_FEEDBACK_COOKIE.length + 1)));
+  try { return verifyFeedbackAdminToken(decodeURIComponent(entry.slice(MOCK_FEEDBACK_COOKIE.length + 1))); } catch { return false; }
 }
 
 export function feedbackAdminCookie(token: string, secure: boolean) {
