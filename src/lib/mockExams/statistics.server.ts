@@ -6,10 +6,6 @@ type Sql = NeonQueryFunction<false, false>;
 
 export async function getMockStatistics(sql: Sql, roundId: string, version: string, score: number | null) {
   const rows = await sql`
-    WITH expired AS (
-      DELETE FROM mock_exam_attempts
-      WHERE submitted_at < now() - interval '12 months'
-    )
     SELECT
       count(*)::integer AS count,
       coalesce(array_agg(total_score), ARRAY[]::integer[]) AS scores,
@@ -17,7 +13,6 @@ export async function getMockStatistics(sql: Sql, roundId: string, version: stri
     FROM mock_exam_attempts
     WHERE round_id = ${roundId}
       AND version = ${version}
-      AND submitted_at >= now() - interval '12 months'
   `;
   const count = Number(rows[0]?.count ?? 0);
   if (count < 10) return { count, detailed: false as const };
