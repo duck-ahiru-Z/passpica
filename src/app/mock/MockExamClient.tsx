@@ -125,7 +125,7 @@ export function MockExamStatistics({ roundId, version, score }: { roundId: strin
 
 export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
   const allSlots = useMemo(() => round.sections.flatMap((section) => section.slots), [round.sections]);
-  const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
+  const inputRefs = useRef<Array<HTMLSelectElement | null>>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [ready, setReady] = useState(false);
   const [storageWarning, setStorageWarning] = useState(false);
@@ -192,19 +192,6 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
       return next;
     });
     if (mark) moveFocus(index + 1);
-  }
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>, index: number) {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'Enter') {
-      event.preventDefault();
-      moveFocus(index + 1);
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      moveFocus(index - 1);
-    } else if (event.key === 'Backspace' && !answers[allSlots[index]]) {
-      event.preventDefault();
-      moveFocus(index - 1);
-    }
   }
 
   function resetDraft() {
@@ -286,20 +273,16 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
                   return (
                     <label key={slot} className="flex min-h-12 items-center justify-between gap-2 border-b border-slate-200 px-1 py-1.5 text-sm">
                       <span>{label}</span>
-                      <input
+                      <select
                         ref={(element) => { inputRefs.current[index] = element; }}
-                        type="text"
                         value={answers[slot] ?? ''}
-                        maxLength={1}
-                        inputMode="text"
-                        autoCapitalize="none"
-                        autoComplete="off"
-                        spellCheck={false}
                         aria-label={`${section.label} ${label}の解答`}
                         onChange={(event) => updateAnswer(slot, index, event.currentTarget.value)}
-                        onKeyDown={(event) => handleKeyDown(event, index)}
-                        className="h-10 w-12 border border-slate-400 bg-white text-center font-mono text-lg uppercase text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-700"
-                      />
+                        className="h-10 w-16 border border-slate-400 bg-white px-2 text-center font-mono text-lg uppercase text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-700"
+                      >
+                        <option value="">—</option>
+                        {Array.from('0123456789abcdef', (mark) => <option key={mark} value={mark}>{mark}</option>)}
+                      </select>
                     </label>
                   );
                 })}
@@ -313,7 +296,7 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
         </div>
       )}
       {error && <p role="alert" className="border border-red-700 bg-red-50 p-3 text-sm text-red-900">{error}</p>}
-      <p className="text-xs leading-5 text-slate-600">入力は0〜9、a〜f（大文字・全角も可）です。矢印キーで前後に移動し、空欄もそのまま採点できます。下書きはこのブラウザー内に保存します。</p>
+      <p className="text-xs leading-5 text-slate-600">各欄は空欄または0〜9、a〜fから選べます。選択すると次の欄へ進みます。下書きはこのブラウザー内に保存します。</p>
     </div>
   );
 }
