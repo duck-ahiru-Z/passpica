@@ -131,7 +131,6 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [ready, setReady] = useState(false);
   const [storageWarning, setStorageWarning] = useState(false);
-  const [participate, setParticipate] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -213,12 +212,11 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
     setSubmitting(true);
     setError('');
     try {
-      let anonymousId: string | undefined;
-      if (participate) anonymousId = getAnonymousId();
+      const anonymousId = getAnonymousId();
       const response = await fetch(`/api/mock-exams/${round.id}/score`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ version: round.version, answers, participate, ...(anonymousId ? { anonymousId } : {}) }),
+        body: JSON.stringify({ version: round.version, answers, participate: true, anonymousId }),
       });
       const payload = await response.json() as { score?: MockScore; participation?: Participation; error?: string };
       if (!response.ok || !payload.score || !payload.participation) throw new Error(payload.error ?? 'scoring_failed');
@@ -264,14 +262,11 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
         <section aria-labelledby="mock-submit-heading" className="space-y-3 border border-slate-400 bg-gray-50 p-4">
           <h2 id="mock-submit-heading" className="font-bold">採点内容の確認</h2>
           <p className="text-sm">入力済み {answeredCount} 欄、未入力 {emptyCount} 欄です。未入力を含めて採点できます。</p>
-          <p className="text-sm">採点すると結果をこの端末に保存します。集計登録を選ばない場合、解答は採点処理のためサーバーへ送信しますが、集計データベースには登録しません。</p>
-          <fieldset className="space-y-2 border-t border-slate-300 pt-3">
-            <legend className="font-semibold">全体集計への参加（任意）</legend>
-            <label className="flex items-start gap-2 text-sm leading-6">
-              <input type="checkbox" checked={participate} onChange={(event) => setParticipate(event.target.checked)} className="mt-1" />
-              <span>匿名の参考統計に登録します。氏名等は保存しません。保存するのは無作為ID、回と版、解答・得点です。12か月経過後は統計対象から除外し、DB利用時に削除します。この端末から登録分の削除を依頼できます。10人未満の間は人数以外を表示しません。</span>
-            </label>
-          </fieldset>
+          <div role="note" className="space-y-1 border border-slate-400 bg-slate-50 p-3 text-sm leading-6">
+            <h3 className="font-semibold">採点データについて</h3>
+            <p>採点すると、回・版、マーク解答、得点、ランダムID、送信日時を模試の利用状況確認と問題改善のため保存します。保存期限は設けません。氏名やメールアドレスは取得しません。</p>
+            <p>同じ端末からの重複を防ぐためランダムIDを使います。不正利用対策としてIPアドレス由来のハッシュも別に記録します。自分の端末から送信した記録は「匿名集計の登録を削除」から削除できます。</p>
+          </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" disabled={submitting} onClick={submit} className="retro-btn-classic disabled:opacity-50">{submitting ? '採点しています…' : '採点する'}</button>
             <button type="button" disabled={submitting} onClick={() => setReviewing(false)} className="retro-btn-classic">入力へ戻る</button>
