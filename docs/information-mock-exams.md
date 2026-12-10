@@ -2,7 +2,7 @@
 
 ## ローカル起動と機能
 
-`npm install` の後、`npm run dev` で起動して `/mock` を開きます。30個の配布PDFと個人採点はデータベースなしで動きます。下書きと採点結果は利用中のブラウザーの localStorage に保存され、別の端末とは共有されません。統計への参加は初期状態でオフです。
+`npm install` の後、`npm run dev` で起動して `/mock` を開きます。公開中は第1回のみで、問題・マークシート・解答のPDF 3点と個人採点はデータベースなしで動きます。第2〜10回の資料は公開領域に置かず、一覧では準備中と表示します。下書きと採点結果は利用中のブラウザーの localStorage に保存され、別の端末とは共有されません。統計への参加は初期状態でオフです。
 
 ## Neon と Vercel の設定
 
@@ -22,9 +22,9 @@ Neon の公式[Next.js 接続ガイド](https://neon.com/docs/guides/nextjs)に�
 
 ## 模試の追加・改訂
 
-1. 完成版の問題・マークシート・解答PDFを `public/mock-pdfs/` に追加します。
+1. 公開する回の完成版PDFだけを `public/mock-pdfs/` に追加します。準備中の回のPDFは公開領域に置きません。
 2. `src/data/mock-exams/keys.json` に一意の `id` と新しい `version`、欄順、回答文字列、配点を追加します。回答はマーク数と同じ長さの文字列にします。
-3. `source-manifest.json` にPDFの SHA-256 を登録し、ソース資料との一致を確認します。
+3. `src/lib/mockExams/availability.ts` の公開ID一覧に回のIDを追加し、`source-manifest.json` に公開PDFの SHA-256 を登録してソース資料との一致を確認します。
 4. `npm run test:mock-exams`、型チェック、lint、build を実行してから公開します。版を変えると旧版の統計とは分離されます。
 
 採点キーはサーバー側の `keys.json` に置きます。ブラウザーへ渡すのは欄IDと公開PDF URLだけです。

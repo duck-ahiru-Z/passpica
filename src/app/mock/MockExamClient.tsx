@@ -28,6 +28,7 @@ const DRAFT_PREFIX = 'passpica:mock:v1:draft:';
 const RESULT_PREFIX = 'passpica:mock:v1:result:';
 const ANONYMOUS_ID_KEY = 'passpica:mock:v1:anonymous-id';
 const SECTION_LABELS: Record<string, string> = { '1': '第1問', '2A': '第2問A', '2B': '第2問B', '3': '第3問', '4': '第4問' };
+const MARK_CHOICES = '0123456789abcdef';
 
 function getDraftKey(round: PublicRound) {
   return `${DRAFT_PREFIX}${round.id}:${round.version}`;
@@ -125,8 +126,9 @@ export function MockExamStatistics({ roundId, version, score }: { roundId: strin
 
 export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
   const allSlots = useMemo(() => round.sections.flatMap((section) => section.slots), [round.sections]);
-  const inputRefs = useRef<Array<HTMLSelectElement | null>>([]);
+  const answerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [activeIndex, setActiveIndex] = useState(0);
   const [ready, setReady] = useState(false);
   const [storageWarning, setStorageWarning] = useState(false);
   const [participate, setParticipate] = useState(false);
@@ -172,10 +174,14 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
 
   const answeredCount = allSlots.reduce((count, slot) => count + (answers[slot] ? 1 : 0), 0);
   const emptyCount = allSlots.length - answeredCount;
+  const activeSlot = allSlots[activeIndex];
+  const activeSection = round.sections.find((section) => section.slots.includes(activeSlot));
+  const activeLabel = activeSection ? `${activeSection.label} ${activeSlot.split(':').slice(1).join(':')}` : '解答欄';
 
   function moveFocus(index: number) {
     const next = Math.max(0, Math.min(allSlots.length - 1, index));
-    inputRefs.current[next]?.focus();
+    setActiveIndex(next);
+    answerRefs.current[next]?.focus();
   }
 
   function updateAnswer(slot: string, index: number, raw: string) {
@@ -191,12 +197,13 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
       else delete next[slot];
       return next;
     });
-    if (mark) moveFocus(index + 1);
+    if (mark && index < allSlots.length - 1) requestAnimationFrame(() => moveFocus(index + 1));
   }
 
   function resetDraft() {
     if (!window.confirm('この回の端末内の下書きを消します。よろしいですか。')) return;
     setAnswers({});
+    setActiveIndex(0);
     setReviewing(false);
     setError('');
     try { window.localStorage.removeItem(getDraftKey(round)); } catch { setStorageWarning(true); }
@@ -234,12 +241,21 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
 
   return (
     <div className="space-y-5">
-      <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border border-slate-300 bg-white p-3 shadow-sm">
-        <p className="text-sm font-semibold" aria-live="polite">入力済み {answeredCount} / {allSlots.length} 欄</p>
-        <div className="flex gap-2">
-          <button type="button" className="retro-btn-classic" onClick={resetDraft}>下書きを消去</button>
-          {!reviewing && <button type="button" className="retro-btn-classic" onClick={() => setReviewing(true)}>採点前に確認</button>}
+      <div className="sticky top-0 z-10 space-y-2 border border-slate-300 bg-white p-3 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-semibold" aria-live="polite">入力済み {answeredCount} / {allSlots.length} 欄</p>
+          <div className="flex gap-2">
+            <button type="button" className="retro-btn-classic" onClick={resetDraft}>下書きを消去</button>
+            {!reviewing && <button type="button" className="retro-btn-classic" onClick={() => setReviewing(true)}>採点前に確認</button>}
+          </div>
         </div>
+        {!reviewing && activeSlot && <fieldset className="border-t border-slate-300 pt-2">
+          <legend aria-live="polite" className="text-xs font-semibold text-slate-700">{activeLabel} の解答を選択</legend>
+          <div className="grid grid-cols-8 gap-1 sm:grid-cols-[repeat(16,minmax(0,1fr))]" role="group" aria-label={`${activeLabel}の解答記号`}>
+            {Array.from(MARK_CHOICES, (mark) => <button key={mark} type="button" aria-pressed={answers[activeSlot] === mark} aria-label={`解答記号 ${mark}`} onClick={() => updateAnswer(activeSlot, activeIndex, mark)} className={`min-h-9 border px-1 font-mono text-base uppercase focus-visible:outline-2 focus-visible:outline-blue-700 ${answers[activeSlot] === mark ? 'border-blue-700 bg-blue-100 font-bold text-blue-950' : 'border-slate-400 bg-white text-slate-900 hover:bg-slate-100'}`}>{mark}</button>)}
+          </div>
+          <button type="button" onClick={() => updateAnswer(activeSlot, activeIndex, '')} className="mt-1 border border-slate-400 bg-white px-2 py-1 text-xs text-slate-800 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-blue-700">この欄を消去</button>
+        </fieldset>}
       </div>
 
       {storageWarning && <p role="status" className="border border-amber-500 bg-amber-50 p-3 text-sm">この端末ではブラウザー保存を利用できません。ページを閉じる前に採点してください。</p>}
@@ -270,21 +286,13 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
                 {section.slots.map((slot) => {
                   const index = allSlots.indexOf(slot);
                   const label = slot.split(':').slice(1).join(':');
-                  return (
-                    <label key={slot} className="flex min-h-12 items-center justify-between gap-2 border-b border-slate-200 px-1 py-1.5 text-sm">
-                      <span>{label}</span>
-                      <select
-                        ref={(element) => { inputRefs.current[index] = element; }}
-                        value={answers[slot] ?? ''}
-                        aria-label={`${section.label} ${label}の解答`}
-                        onChange={(event) => updateAnswer(slot, index, event.currentTarget.value)}
-                        className="h-10 w-16 border border-slate-400 bg-white px-2 text-center font-mono text-lg uppercase text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-700"
-                      >
-                        <option value="">—</option>
-                        {Array.from('0123456789abcdef', (mark) => <option key={mark} value={mark}>{mark}</option>)}
-                      </select>
-                    </label>
-                  );
+                  return <button key={slot} ref={(element) => { answerRefs.current[index] = element; }} type="button" aria-label={`${section.label} ${label}の解答 ${answers[slot] ?? '未選択'}`} aria-pressed={activeIndex === index} onClick={() => setActiveIndex(index)} onKeyDown={(event) => {
+                    const key = event.key.toLowerCase();
+                    if (/^[0-9a-f]$/.test(key)) { event.preventDefault(); updateAnswer(slot, index, key); }
+                    else if (event.key === 'Backspace' || event.key === 'Delete') { event.preventDefault(); updateAnswer(slot, index, ''); }
+                    else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); moveFocus(index + 1); }
+                    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); moveFocus(index - 1); }
+                  }} className={`flex min-h-12 items-center justify-between gap-2 border-b px-1 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-blue-700 ${activeIndex === index ? 'border-blue-700 bg-blue-50' : 'border-slate-200 bg-white'}`}><span>{label}</span><span className="min-w-8 border border-slate-400 bg-white px-1 text-center font-mono text-lg uppercase text-slate-900">{answers[slot] ?? '—'}</span></button>;
                 })}
               </div>
             </fieldset>
@@ -296,7 +304,7 @@ export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
         </div>
       )}
       {error && <p role="alert" className="border border-red-700 bg-red-50 p-3 text-sm text-red-900">{error}</p>}
-      <p className="text-xs leading-5 text-slate-600">各欄は空欄または0〜9、a〜fから選べます。選択すると次の欄へ進みます。下書きはこのブラウザー内に保存します。</p>
+      <p className="text-xs leading-5 text-slate-600">解答欄を選び、上の記号ボタンを押してください。解答欄にフォーカスして0〜9、a〜fを入力することもできます。選択すると次の欄へ進みます。下書きはこのブラウザー内に保存します。</p>
     </div>
   );
 }
