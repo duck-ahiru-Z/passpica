@@ -1,16 +1,27 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { isMockRoundPublished } from '../src/lib/mockExams/availability.ts';
 import { normalizeAnswers, scoreAnswers, scoreSummary, toPublicRound } from '../src/lib/mockExams/scoring.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rounds = JSON.parse(await readFile(path.join(root, 'src/data/mock-exams/keys.json'), 'utf8'));
 const assets = JSON.parse(await readFile(path.join(root, 'src/data/mock-exams/source-manifest.json'), 'utf8'));
 assert.equal(rounds.length, 10);
-assert.equal(assets.length, 30);
+assert.equal(assets.length, 3);
+assert.deepEqual(rounds.filter((round) => isMockRoundPublished(round.id)).map((round) => round.id), ['round01']);
+const unpublishedRounds = rounds.filter((round) => !isMockRoundPublished(round.id));
+assert.equal(unpublishedRounds.length, 9);
+assert.ok(assets.every((asset) => asset.path.startsWith('/mock-pdfs/round01-')));
+assert.equal(isMockRoundPublished('round10'), false);
+for (const round of unpublishedRounds) {
+  for (const kind of ['answers', 'exam', 'marks']) {
+    await assert.rejects(access(path.join(root, 'public', 'mock-pdfs', `${round.id}-${kind}.pdf`)), { code: 'ENOENT' });
+  }
+}
 assert.equal(rounds.reduce((n, r) => n + r.marks, 0), 544);
 assert.equal(rounds.reduce((n, r) => n + r.sections.reduce((s, x) => s + x.units.length, 0), 0), 519);
 
@@ -20,7 +31,7 @@ for (const asset of assets) {
   assert.equal(contents.subarray(0, 5).toString(), '%PDF-', `${asset.path} PDF header`);
 }
 
-for (const round of rounds) {
+for (const round of rounds.filter((item) => isMockRoundPublished(item.id))) {
   const answerPdf = new Uint8Array(await readFile(path.join(root, 'public', 'mock-pdfs', `${round.id}-answers.pdf`)));
   const document = await getDocument({ data: answerPdf, useSystemFonts: true, isEvalSupported: false }).promise;
   const firstPage = await document.getPage(1);
@@ -78,4 +89,4 @@ const constant = scoreSummary(Array(10).fill(100), 100);
 assert.equal(constant.deviation, null);
 assert.equal(constant.rank, 1);
 
-console.log('Mock exam verification passed: 10 rounds, 30 PDF hashes, 544 marks, 519 units, scoring and statistics.');
+console.log('Mock exam verification passed: 1 published round, 3 PDF hashes, 10 scoring keys, 544 marks, 519 units, scoring and statistics.');
