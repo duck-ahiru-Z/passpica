@@ -14,6 +14,6 @@ export default async function MockExamRoundPage({ params }: { params: Promise<{ 
     <section className="space-y-2"><h2 className="font-bold">問題冊子</h2><ul className="list-disc space-y-1 pl-5 text-sm"><li>{pdfLink(round.pdfs.exam, '問題冊子を開く')}</li><li>{pdfLink(round.pdfs.marks, 'マークシートを開く')}</li></ul><p className="text-xs text-slate-600">PDFは別タブで開きます。採点前に解答を確認したい場合はこちらからどうぞ。</p></section>
     <section className="border-y border-gray-300 py-4"><h2 className="font-bold">解答・解説</h2><p className="mt-1 text-sm">{pdfLink(round.pdfs.answers, '解答・解説を開く')}</p></section>
     <div><Link href={`/mock/${round.id}/answer`} className="retro-btn-classic inline-flex">解答を入力して採点 →</Link></div>
-    <section className="border-t border-gray-300 pt-4"><h2 className="font-bold">参加者の集計</h2><p className="mt-1 text-xs text-slate-600">任意参加の結果を集計しています。10件未満では人数だけを表示し、個人成績や順位は公開しません。</p><MockExamStatistics roundId={round.id} version={round.version} /></section>
+    <section className="border-t border-gray-300 pt-4"><h2 className="font-bold">模試の利用状況</h2><p className="mt-1 text-xs text-slate-600">採点件数と10件以上の場合の中央値だけを公開します。個人別得点、平均点、得点分布は公開しません。</p><MockExamStatistics roundId={round.id} version={round.version} /></section>
   </main>;
 }
