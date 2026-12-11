@@ -11,23 +11,12 @@ type StatsResponse = {
   available: boolean;
   reason?: string;
   count?: number;
-  detailed?: boolean;
-  average?: number;
   median?: number;
-  minimum?: number;
-  maximum?: number;
-  standardDeviation?: number;
-  rank?: number;
-  upperPercent?: number;
-  deviation?: number | null;
-  distribution?: Array<{ label: string; count: number }>;
-  sections?: Array<{ id: string; average: number }>;
 };
 
 const DRAFT_PREFIX = 'passpica:mock:v1:draft:';
 const RESULT_PREFIX = 'passpica:mock:v1:result:';
 const ANONYMOUS_ID_KEY = 'passpica:mock:v1:anonymous-id';
-const SECTION_LABELS: Record<string, string> = { '1': '第1問', '2A': '第2問A', '2B': '第2問B', '3': '第3問', '4': '第4問' };
 const MARK_CHOICES = '0123456789abcdef';
 
 function getDraftKey(round: PublicRound) {
@@ -64,11 +53,10 @@ function LocalResultsReader({ onLoad }: { onLoad: (items: SavedAttempt[]) => voi
   return null;
 }
 
-export function MockExamStatistics({ roundId, version, score }: { roundId: string; version: string; score?: number }) {
+export function MockExamStatistics({ roundId, version }: { roundId: string; version: string }) {
   const [stats, setStats] = useState<StatsResponse | null>(null);
   const [failed, setFailed] = useState(false);
   const query = new URLSearchParams({ version });
-  if (score !== undefined) query.set('score', String(score));
   const queryString = query.toString();
 
   useEffect(() => {
@@ -86,40 +74,13 @@ export function MockExamStatistics({ roundId, version, score }: { roundId: strin
   if (failed) return <p role="status" className="text-sm text-slate-700">全体集計を読み込めませんでした。個人の採点結果には影響しません。</p>;
   if (!stats) return <p role="status" className="text-sm text-slate-600">全体集計を確認しています。</p>;
   if (!stats.available) return <p role="status" className="text-sm text-slate-700">全体集計は準備中です。端末内での下書きと個人採点は利用できます。</p>;
-  if (!stats.detailed) return <p className="text-sm text-slate-700">任意参加の登録者：{stats.count ?? 0}人。10人に達するまでは人数以外の統計を表示しません。</p>;
-
-  const maxBar = Math.max(1, ...(stats.distribution ?? []).map((item) => item.count));
   return (
-    <section aria-labelledby="mock-statistics-heading" className="space-y-3 border-t border-gray-300 pt-4">
-      <h2 id="mock-statistics-heading" className="font-bold text-slate-900">任意参加者の参考統計</h2>
-      <p className="text-xs leading-5 text-slate-600">全国順位ではありません。登録者 {stats.count} 人の過去12か月の参考値です。</p>
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-3">
-        <div><dt className="text-slate-600">平均点</dt><dd className="font-semibold">{stats.average?.toFixed(1)}点</dd></div>
-        <div><dt className="text-slate-600">中央値</dt><dd className="font-semibold">{stats.median?.toFixed(1)}点</dd></div>
-        <div><dt className="text-slate-600">最低〜最高</dt><dd className="font-semibold">{stats.minimum}〜{stats.maximum}点</dd></div>
-        {score !== undefined && <div><dt className="text-slate-600">参考順位</dt><dd className="font-semibold">{stats.rank}位相当 / {stats.count}人</dd></div>}
-        {score !== undefined && <div><dt className="text-slate-600">自分より高得点の登録者割合</dt><dd className="font-semibold">{stats.upperPercent?.toFixed(1)}%</dd></div>}
-        {score !== undefined && stats.deviation !== null && stats.deviation !== undefined && <div><dt className="text-slate-600">偏差値の参考値</dt><dd className="font-semibold">{stats.deviation.toFixed(1)}</dd></div>}
-      </dl>
-      {score !== undefined && <p className="text-xs leading-5 text-slate-600">順位相当は「1＋今回の得点より高い登録者数」、割合は「今回の得点より高い登録者数÷登録者数」です。同点は同順位で、登録済みの実順位ではありません。偏差値は母標準偏差が0でないときのみ表示します。</p>}
-      <div>
-        <h3 className="text-sm font-semibold">得点分布（10点ごと）</h3>
-        <ol className="mt-2 space-y-1">
-          {(stats.distribution ?? []).map((item) => (
-            <li key={item.label} className="grid grid-cols-[4.5rem_1fr_2.5rem] items-center gap-2 text-xs">
-              <span>{item.label}</span>
-              <span className="h-3 border border-slate-300 bg-white" aria-hidden="true"><span className="block h-full bg-slate-500" style={{ width: `${item.count / maxBar * 100}%` }} /></span>
-              <span className="text-right">{item.count}人</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div>
-        <h3 className="text-sm font-semibold">大問別平均点</h3>
-        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {(stats.sections ?? []).map((section) => <li key={section.id}>{SECTION_LABELS[section.id] ?? section.id} {section.average.toFixed(1)}点</li>)}
-        </ul>
-      </div>
+    <section aria-labelledby="mock-statistics-heading" className="space-y-2 border-t border-gray-300 pt-4">
+      <h2 id="mock-statistics-heading" className="font-bold text-slate-900">模試の利用状況</h2>
+      <p className="text-sm text-slate-700">集計対象の受験者：{stats.count ?? 0}人</p>
+      {stats.median !== undefined
+        ? <p className="text-sm text-slate-700">参考中央値：{stats.median.toFixed(1)}点</p>
+        : <p className="text-xs leading-5 text-slate-600">得点の統計は、集計対象が10件以上になった場合に中央値だけを表示します。個々の得点、平均点、得点分布は公開しません。</p>}
     </section>
   );
 }
@@ -399,7 +360,7 @@ export function MockExamResult({ attemptId, roundId }: { attemptId: string; roun
         <h2 id="mock-section-heading" className="font-bold">大問別得点</h2>
         <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">{attempt.sections.map((section) => <li key={section.id}>{section.label} {section.score} / {section.points}点</li>)}</ul>
       </section>
-      <MockExamStatistics roundId={attempt.roundId} version={attempt.version} score={attempt.total} />
+      <MockExamStatistics roundId={attempt.roundId} version={attempt.version} />
       <section aria-labelledby="mock-units-heading" className="space-y-3 border-t border-slate-300 pt-4">
         <h2 id="mock-units-heading" className="font-bold">採点単位ごとの結果</h2>
         {attempt.sections.map((section) => (
