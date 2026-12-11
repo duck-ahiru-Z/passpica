@@ -12,7 +12,7 @@ export async function GET(request: Request, context: { params: Promise<{ roundId
   const url = new URL(request.url);
   const version = url.searchParams.get('version');
   if (version !== round.version) {
-    return Response.json({ error: 'invalid_version_or_score' }, { status: 400 });
+    return Response.json({ error: 'invalid_version' }, { status: 400 });
   }
 
   const database = getMockDatabase();
