@@ -7,12 +7,7 @@ import { normalizeMark } from '@/src/lib/mockExams/scoring';
 
 type Participation = 'not-consented' | 'unavailable' | 'saved' | 'duplicate' | 'rate-limited' | 'error';
 type SavedAttempt = MockScore & { attemptId: string; submittedAt: string; participation: Participation };
-type StatsResponse = {
-  available: boolean;
-  reason?: string;
-  count?: number;
-  median?: number;
-};
+
 
 const DRAFT_PREFIX = 'passpica:mock:v1:draft:';
 const RESULT_PREFIX = 'passpica:mock:v1:result:';
@@ -51,38 +46,6 @@ function LocalResultsReader({ onLoad }: { onLoad: (items: SavedAttempt[]) => voi
     onLoad(items.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt)));
   }, [onLoad]);
   return null;
-}
-
-export function MockExamStatistics({ roundId, version }: { roundId: string; version: string }) {
-  const [stats, setStats] = useState<StatsResponse | null>(null);
-  const [failed, setFailed] = useState(false);
-  const query = new URLSearchParams({ version });
-  const queryString = query.toString();
-
-  useEffect(() => {
-    let active = true;
-    fetch(`/api/mock-exams/${roundId}/stats?${queryString}`)
-      .then(async (response) => {
-        if (!response.ok) throw new Error('stats unavailable');
-        return await response.json() as StatsResponse;
-      })
-      .then((data) => { if (active) setStats(data); })
-      .catch(() => { if (active) setFailed(true); });
-    return () => { active = false; };
-  }, [roundId, queryString]);
-
-  if (failed) return <p role="status" className="text-sm text-slate-700">全体集計を読み込めませんでした。個人の採点結果には影響しません。</p>;
-  if (!stats) return <p role="status" className="text-sm text-slate-600">全体集計を確認しています。</p>;
-  if (!stats.available) return <p role="status" className="text-sm text-slate-700">全体集計は準備中です。端末内での下書きと個人採点は利用できます。</p>;
-  return (
-    <section aria-labelledby="mock-statistics-heading" className="space-y-2 border-t border-gray-300 pt-4">
-      <h2 id="mock-statistics-heading" className="font-bold text-slate-900">模試の利用状況</h2>
-      <p className="text-sm text-slate-700">集計対象の受験者：{stats.count ?? 0}人</p>
-      {stats.median !== undefined
-        ? <p className="text-sm text-slate-700">参考中央値：{stats.median.toFixed(1)}点</p>
-        : <p className="text-xs leading-5 text-slate-600">得点の統計は、集計対象が10件以上になった場合に中央値だけを表示します。個々の得点、平均点、得点分布は公開しません。</p>}
-    </section>
-  );
 }
 
 export function MockExamAnswerSheet({ round }: { round: PublicRound }) {
@@ -360,7 +323,6 @@ export function MockExamResult({ attemptId, roundId }: { attemptId: string; roun
         <h2 id="mock-section-heading" className="font-bold">大問別得点</h2>
         <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">{attempt.sections.map((section) => <li key={section.id}>{section.label} {section.score} / {section.points}点</li>)}</ul>
       </section>
-      <MockExamStatistics roundId={attempt.roundId} version={attempt.version} />
       <section aria-labelledby="mock-units-heading" className="space-y-3 border-t border-slate-300 pt-4">
         <h2 id="mock-units-heading" className="font-bold">採点単位ごとの結果</h2>
         {attempt.sections.map((section) => (
