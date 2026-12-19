@@ -11,11 +11,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rounds = JSON.parse(await readFile(path.join(root, 'src/data/mock-exams/keys.json'), 'utf8'));
 const assets = JSON.parse(await readFile(path.join(root, 'src/data/mock-exams/source-manifest.json'), 'utf8'));
 assert.equal(rounds.length, 10);
-assert.equal(assets.length, 3);
-assert.deepEqual(rounds.filter((round) => isMockRoundPublished(round.id)).map((round) => round.id), ['round01']);
+assert.equal(assets.length, 9);
+assert.deepEqual(rounds.filter((round) => isMockRoundPublished(round.id)).map((round) => round.id), ['round01', 'round02', 'round03']);
 const unpublishedRounds = rounds.filter((round) => !isMockRoundPublished(round.id));
-assert.equal(unpublishedRounds.length, 9);
-assert.ok(assets.every((asset) => asset.path.startsWith('/mock-pdfs/round01-')));
+assert.equal(unpublishedRounds.length, 7);
+assert.ok(assets.every((asset) => /^\/mock-pdfs\/round0[1-3]-(answers|exam|marks)\.pdf$/.test(asset.path)));
+for (const round of rounds.filter((item) => isMockRoundPublished(item.id))) {
+  for (const kind of ['answers', 'exam', 'marks']) assert.ok(assets.some((asset) => asset.path === `/mock-pdfs/${round.id}-${kind}.pdf`));
+}
 assert.equal(isMockRoundPublished('round10'), false);
 for (const round of unpublishedRounds) {
   for (const kind of ['answers', 'exam', 'marks']) {
@@ -89,4 +92,4 @@ const constant = scoreSummary(Array(10).fill(100), 100);
 assert.equal(constant.deviation, null);
 assert.equal(constant.rank, 1);
 
-console.log('Mock exam verification passed: 1 published round, 3 PDF hashes, 10 scoring keys, 544 marks, 519 units, scoring and statistics.');
+console.log('Mock exam verification passed: 3 published rounds, 9 PDF hashes, 10 scoring keys, 544 marks, 519 units, scoring and statistics.');

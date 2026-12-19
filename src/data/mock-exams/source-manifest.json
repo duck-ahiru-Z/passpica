@@ -10,5 +10,29 @@
   {
     "path": "/mock-pdfs/round01-exam.pdf",
     "sha256": "1210129f46e3029e2b5334b97979e495697b722374b7c962321081cd9435710a"
+  },
+  {
+    "path": "/mock-pdfs/round02-answers.pdf",
+    "sha256": "8893ba6d657d8084cea88accaed0f5d08f344fe78875e78ac1f6f61fc736acae"
+  },
+  {
+    "path": "/mock-pdfs/round02-marks.pdf",
+    "sha256": "1f899758d064e40bec45fa06d84d0e45f108971b37fb96605a96843fd33439cb"
+  },
+  {
+    "path": "/mock-pdfs/round02-exam.pdf",
+    "sha256": "b6c9ef7952227c73049b698895001a72a6ba3e691cafc6f4c59fd61e1f2b2db6"
+  },
+  {
+    "path": "/mock-pdfs/round03-answers.pdf",
+    "sha256": "f643518a776583e3304ed92ff2527aae1c27d707cd75a33dd1ff1b0f9be20253"
+  },
+  {
+    "path": "/mock-pdfs/round03-marks.pdf",
+    "sha256": "2fe2e031b333f217d79a3541d3abb595eea6adede7e7bc3538516a33a6974fce"
+  },
+  {
+    "path": "/mock-pdfs/round03-exam.pdf",
+    "sha256": "1caf80916523edbfc71c77075f496fd3b92af621c8a9c06e789c8e634e1f08ab"
   }
 ]
