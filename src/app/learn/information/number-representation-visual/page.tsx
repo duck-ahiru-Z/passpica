@@ -1,98 +1,64 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
-import {
-  type ByteMode,
-} from '@/src/lib/informationNumberRepresentation';
+import { useState } from 'react';
+import type { ByteMode } from '@/src/lib/informationNumberRepresentation';
 
 export default function NumberRepresentationVisualPage() {
-  const [value, setValue] = useState(13);
+  const [width, setWidth] = useState(8);
+  const [raw, setRaw] = useState(13);
   const [mode, setMode] = useState<ByteMode>('unsigned');
-  const [bitWidth, setBitWidth] = useState(8);
-  const unsignedMaximum = 2 ** bitWidth - 1;
-  const signedMinimum = -(2 ** (bitWidth - 1));
-  const signedMaximum = 2 ** (bitWidth - 1) - 1;
+  const modulus = 2 ** width;
+  const half = modulus / 2;
+  const bits = raw.toString(2).padStart(width, '0');
+  const signed = raw >= half ? raw - modulus : raw;
+  const result = mode === 'unsigned' ? raw : signed;
+  const weights = Array.from({ length: width }, (_, i) => mode === 'twos-complement' && i === 0 ? -half : 2 ** (width - i - 1));
+  const active = weights.filter((_, i) => bits[i] === '1');
   const presets = [
-    { label: `${signedMaximum}（最大の正数）`, value: signedMaximum },
-    { label: `${2 ** (bitWidth - 1)}（最小の負数）`, value: 2 ** (bitWidth - 1) },
-    { label: `${unsignedMaximum}（−1）`, value: unsignedMaximum },
+    { label: 'すべて0', value: 0 },
+    { label: '最大の正数', value: half - 1 },
+    { label: '最小の負数', value: half },
+    { label: '−1', value: modulus - 1 },
   ];
-  const bits = value.toString(2).padStart(bitWidth, '0');
-  const weights = Array.from({ length: bitWidth }, (_, index) => mode === 'twos-complement' && index === 0 ? signedMinimum : 2 ** (bitWidth - index - 1));
-  const contributions = [...bits].map((bit, index) => bit === '1' ? weights[index] : 0);
-  const result = mode === 'twos-complement' && value >= 2 ** (bitWidth - 1) ? value - 2 ** bitWidth : value;
 
-  function toggleBit(index: number) {
-    const bitValue = 2 ** (bitWidth - index - 1);
-    setValue((current) => current ^ bitValue);
-  }
-
-  return (
-    <main className="min-h-screen bg-[#f4f7fb] px-4 py-8 text-slate-800 sm:px-8">
-      <div className="mx-auto max-w-4xl space-y-6">
-        <Link href="/learn" className="text-sm font-semibold text-blue-700 underline">← 学習室ポータルへ</Link>
-        <header className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
-          <p className="text-sm font-bold text-blue-700">情報I・デジタル表現</p>
-          <h1 className="mt-2 text-2xl font-black sm:text-3xl">2進数と2の補数を動かして理解</h1>
-          <p className="mt-3 leading-7 text-slate-600">同じビット列でも、符号なし整数か2の補数かで値の読み方が変わります。ビット幅を変えながら、表せる範囲と各ビットの重みを確かめましょう。</p>
-        </header>
-
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <label className="block font-bold" htmlFor="bit-width-slider">ビット幅：{bitWidth} bit<input id="bit-width-slider" aria-label="ビット幅" className="mt-3 w-full accent-blue-700" type="range" min="4" max="16" step="1" value={bitWidth} onChange={event => { const nextWidth = Number(event.target.value); setBitWidth(nextWidth); setValue(current => Math.min(current, 2 ** nextWidth - 1)); }} /></label>
-          <p className="mt-2 text-sm text-slate-600" aria-live="polite">符号なし：0〜{unsignedMaximum}　／　2の補数：{signedMinimum}〜{signedMaximum}</p>
-        </section>
-
-        <section aria-label="表現方法" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <fieldset>
-            <legend className="mb-3 font-bold">読み取り方</legend>
-            <div className="flex flex-wrap gap-3">
-              {([{ id: 'unsigned', label: `符号なし（0〜${unsignedMaximum}）` }, { id: 'twos-complement', label: `2の補数（${signedMinimum}〜${signedMaximum}）` }] as const).map((option) => (
-                <label key={option.id} className={`cursor-pointer rounded-xl border px-4 py-3 font-semibold ${mode === option.id ? 'border-blue-600 bg-blue-50 text-blue-900' : 'border-slate-300'}`}>
-                  <input className="mr-2 accent-blue-700" type="radio" name="byte-mode" value={option.id} checked={mode === option.id} onChange={() => setMode(option.id)} />
-                  {option.label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div><p className="text-sm font-bold text-slate-500">現在のビット列</p><p className="font-mono text-3xl font-black tracking-[0.18em] sm:text-4xl" aria-live="polite">{bits}</p></div>
-            <p className="text-2xl font-black text-blue-800" aria-live="polite">値：{result}</p>
-          </div>
-          <div className="mt-6 grid grid-cols-4 gap-2 sm:grid-cols-8 sm:gap-3">
-            {[...bits].map((bit, index) => (
-              <button key={index} type="button" onClick={() => toggleBit(index)} aria-label={`${bitWidth - index - 1}ビット目を切り替え（現在${bit}、重み${weights[index]}）`} aria-pressed={bit === '1'} className={`rounded-xl border-2 p-3 text-center transition hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-blue-400 ${bit === '1' ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-slate-50 text-slate-800'}`}>
-                <span className="block text-xs opacity-80">2^{bitWidth - index - 1}</span><span className="block font-mono text-2xl font-black">{bit}</span><span className="block text-xs">重み {weights[index]}</span>
-              </button>
-            ))}
-          </div>
-          <label className="mt-7 block font-bold" htmlFor="byte-slider">{mode === 'twos-complement' ? `ビット列の符号なし表現（0〜${unsignedMaximum}）から設定` : `値からビット列を変更（0〜${unsignedMaximum}）`} <span className="font-mono text-blue-800">{value}</span></label>
-          <input id="byte-slider" aria-label={mode === 'twos-complement' ? `ビット列の符号なし表現値（0〜${unsignedMaximum}）` : `符号なしの値（0〜${unsignedMaximum}）`} className="mt-3 w-full accent-blue-700" type="range" min="0" max={unsignedMaximum} value={value} onChange={(event) => setValue(Number(event.target.value))} />
-          <div className="mt-4" aria-label="2の補数の例を試す">
-            <p className="mb-2 text-sm text-slate-600">{mode === 'twos-complement' ? '2の補数の例を試す' : '選ぶと2の補数表示に切り替わります'}</p>
-            <div className="flex flex-wrap gap-2">
-              {presets.map((preset) => <button key={preset.value} type="button" onClick={() => { setMode('twos-complement'); setValue(preset.value); }} className="rounded-full border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100">{preset.label}</button>)}
-            </div>
-          </div>
-        </section>
-
-        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-7" aria-live="polite">
-          <h2 className="text-lg font-black">重みを足して値を読む</h2>
-          <p className="mt-2 break-words font-mono text-lg leading-8">{contributions.filter((n) => n !== 0).join(' + ') || '0'} = <strong>{result}</strong></p>
-          {mode === 'twos-complement' ? <p className="mt-3 text-sm leading-6 text-slate-700">2の補数では左端のビットだけ重みが {signedMinimum} です。負の重みと残りの正の重みを足すと値になります。</p> : <p className="mt-3 text-sm leading-6 text-slate-700">符号なしでは各ビットの重みはすべて正で、左端は {2 ** (bitWidth - 1)} です。{bitWidth}ビットで 0〜{unsignedMaximum} を表します。</p>}
-        </section>
-
-        <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:flex sm:items-center sm:justify-between sm:gap-4">
-          <div>
-            <h2 className="font-black text-emerald-950">動かして理解できたら、問題で確認</h2>
-            <p className="mt-1 text-sm leading-6 text-emerald-900">進数変換・2の補数・ビットの重みを、個別またはランダムで練習できます。</p>
-          </div>
-          <Link href="/learn/information/number-representation-drill" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-700 px-5 py-2 font-bold text-white hover:bg-emerald-800 focus-visible:outline-4 focus-visible:outline-emerald-400 sm:mt-0">演習に進む →</Link>
-        </section>
+  return <main className="mx-auto max-w-5xl space-y-5 px-4 py-8 text-sm text-slate-800">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div><p className="text-xs text-slate-500">情報I / 情報のデジタル表現</p><h1 className="text-xl font-bold md:text-2xl">2進数と2の補数</h1></div>
+      <div className="flex flex-wrap gap-2"><Link className="retro-btn-classic" href="/learn/information/number-representation-drill">数値表現の演習へ →</Link><Link className="retro-btn-classic" href="/learn">学習一覧へ</Link></div>
+    </div>
+    <section className="retro-box space-y-4">
+      <p className="leading-relaxed text-slate-600">ビットを直接切り替え、同じビット列を符号なし整数と2の補数で読み比べます。左端の重みが変わることに注目してください。</p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block space-y-2"><span className="font-bold">ビット幅　{width} bit</span>
+          <input aria-label="ビット幅" type="range" min="4" max="16" step="1" value={width} className="block w-full accent-blue-600" onChange={e => { const n = Number(e.target.value); setWidth(n); setRaw(v => Math.min(v, 2 ** n - 1)); }} />
+          <span className="text-xs text-slate-500">4〜16 bit</span>
+        </label>
+        <fieldset><legend className="mb-2 font-bold">重みの表示</legend>
+          <div className="flex flex-wrap gap-2">{(['unsigned', 'twos-complement'] as const).map(m => <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`border px-3 py-2 font-semibold ${mode === m ? 'border-blue-700 bg-blue-100 text-blue-900' : 'border-slate-300 bg-white'}`}>{m === 'unsigned' ? '符号なし' : '2の補数'}</button>)}</div>
+        </fieldset>
       </div>
-    </main>
-  );
+      <div className="border border-slate-300 bg-slate-50 p-3">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2 className="font-bold">ビット列を操作</h2><button className="retro-btn-classic" onClick={() => setRaw(0)} type="button">全ビットを0にする</button></div>
+        <p className="mb-3 text-xs text-slate-600">各ビットを押すと 0 と 1 が切り替わります。左端は最上位ビットです。</p>
+        <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+          {[...bits].map((bit, i) => <button key={i} type="button" aria-label={`${width - i - 1}桁目のビット`} aria-pressed={bit === '1'} onClick={() => setRaw(v => v ^ (2 ** (width - i - 1)))} className={`min-w-0 border p-2 text-center ${bit === '1' ? 'border-blue-700 bg-blue-100 text-blue-950' : 'border-slate-300 bg-white text-slate-600'} ${i === 0 && mode === 'twos-complement' ? 'border-2 border-amber-600' : ''}`}>
+            <span className="block text-xs">{i === 0 && mode === 'twos-complement' && '−'}2<sup>{width - i - 1}</sup></span><span className="block font-mono text-2xl font-bold">{bit}</span><span className="block text-xs">重み {weights[i].toLocaleString('ja-JP')}</span>
+          </button>)}
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2"><span className="self-center text-xs text-slate-500">例を表示</span>{presets.map(p => <button className="retro-btn-classic" key={p.label} type="button" onClick={() => { setRaw(p.value); setMode('twos-complement'); }}>{p.label}</button>)}</div>
+    </section>
+    <section className="retro-box space-y-3" aria-labelledby="compare-title">
+      <h2 id="compare-title" className="font-bold">同じビット列を読み比べる</h2>
+      <p className="break-all border bg-slate-50 p-3 font-mono text-lg tracking-wider">{bits}</p>
+      <div className="grid gap-3 sm:grid-cols-2" aria-live="polite">
+        <div className="border border-blue-300 bg-blue-50 p-4"><p className="font-bold text-blue-900">符号なし整数</p><p className="text-2xl font-bold">{raw.toLocaleString('ja-JP')}</p><p className="text-xs text-slate-600">範囲 0 ～ {(modulus - 1).toLocaleString('ja-JP')}</p></div>
+        <div className="border border-amber-300 bg-amber-50 p-4"><p className="font-bold text-amber-900">2の補数</p><p className="text-2xl font-bold">{signed.toLocaleString('ja-JP')}</p><p className="text-xs text-slate-600">範囲 {(-half).toLocaleString('ja-JP')} ～ {(half - 1).toLocaleString('ja-JP')}</p></div>
+      </div>
+      <div className="border-l-4 border-blue-500 bg-slate-50 p-3"><p className="font-bold">{mode === 'unsigned' ? '符号なし' : '2の補数'}の計算</p><p className="break-words font-mono text-base">{active.length ? active.map((n, i) => i === 0 ? String(n) : n < 0 ? `− ${-n}` : `+ ${n}`).join(' ') : '0'} = {result}</p></div>
+      <p className="text-xs leading-relaxed text-slate-600">2の補数では最上位ビットの重みが −2<sup>{width - 1}</sup> になります。最上位ビットが1なら、符号なしの値から {modulus.toLocaleString('ja-JP')} を引いても同じ値になります。</p>
+    </section>
+    <section className="retro-box space-y-2 bg-slate-50"><h2 className="font-bold">読み取りのポイント</h2><ul className="list-disc space-y-1 pl-5"><li>ビット幅を増やすと表現できる値の種類が増えます。</li><li>「最小の負数」と「−1」で左端のビットと残りの重みを比べましょう。</li></ul></section>
+  </main>;
 }
