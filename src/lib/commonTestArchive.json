@@ -1,0 +1,1708 @@
+[
+  {
+    "year": 2026,
+    "kind": "本試験",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r8/r8_honshiken_mondai.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r8/r8_honsiken_seikai.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017565.pdf&n=2026_ol_01_kokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006035.pdf&n=R8_%E3%80%90%E5%9B%BD%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006036.pdf&n=R8_%E3%80%90%E5%9B%BD%E8%AA%9E%E3%80%91%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地理総合，地理探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017567.pdf&n=2026_ol_02_chirisougouchiritankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006031.pdf&n=R8_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8C%E5%9C%B0%E7%90%86%E6%8E%A2%E7%A9%B6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，日本史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017563.pdf&n=2026_ol_03_rekishisougounihonshitankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006032.pdf&n=R8_%E3%80%90%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E6%97%A5%E6%9C%AC%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，世界史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017898.pdf&n=2026_ol_04_rekishisougousekaishitankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006033.pdf&n=R8_%E3%80%90%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E4%B8%96%E7%95%8C%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共，倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017562.pdf&n=2026_ol_05_koukyorinri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006030.pdf&n=R8_%E3%80%90%E5%85%AC%E5%85%B1%EF%BC%8C%E5%80%AB%E7%90%86%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共，政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017557.pdf&n=2026_ol_06_koukyoseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006034.pdf&n=R8_%E3%80%90%E5%85%AC%E5%85%B1%EF%BC%8C%E6%94%BF%E6%B2%BB%E7%B5%8C%E6%B8%88%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地理総合",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017568.pdf&n=2026_ol_07_chirisougou.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006029.pdf&n=R8_%E3%80%90%E5%9C%B0%E7%B7%8F%EF%BC%8F%E6%AD%B4%E7%B7%8F%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017556.pdf&n=2026_ol_08_rekishisougou.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006029.pdf&n=R8_%E3%80%90%E5%9C%B0%E7%B7%8F%EF%BC%8F%E6%AD%B4%E7%B7%8F%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017543.pdf&n=2026_ol_09_koukyo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006029.pdf&n=R8_%E3%80%90%E5%9C%B0%E7%B7%8F%EF%BC%8F%E6%AD%B4%E7%B7%8F%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ，数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017544.pdf&n=2026_ol_16_sugaku1A.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006054.pdf&n=R8_%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A0%EF%BC%8C%E6%95%B0%E5%AD%A6A%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017542.pdf&n=2026_ol_17_sugaku1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006053.pdf&n=R8_%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅱ，数学Ｂ，数学Ｃ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017550.pdf&n=2026_ol_18_sugaku2BC.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006056.pdf&n=R8_%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A1%EF%BC%8C%E6%95%B0%E5%AD%A6B%EF%BC%8C%E6%95%B0%E5%AD%A6C%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "物理基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017546.pdf&n=2026_ol_19_butsurikiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006051.pdf&n=R8_%E3%80%90%E5%9F%BA%E7%A4%8E%E7%A7%91%E7%9B%AE%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "化学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017545.pdf&n=2026_ol_20_kagakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006051.pdf&n=R8_%E3%80%90%E5%9F%BA%E7%A4%8E%E7%A7%91%E7%9B%AE%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "生物基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017547.pdf&n=2026_ol_21_seibutsukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006051.pdf&n=R8_%E3%80%90%E5%9F%BA%E7%A4%8E%E7%A7%91%E7%9B%AE%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017561.pdf&n=2026_ol_22_chigakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006051.pdf&n=R8_%E3%80%90%E5%9F%BA%E7%A4%8E%E7%A7%91%E7%9B%AE%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "物理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017552.pdf&n=2026_ol_23_butsuri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006049.pdf&n=R8_%E3%80%90%E7%89%A9%E7%90%86%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "化学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017551.pdf&n=2026_ol_24_kagaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006050.pdf&n=R8_%E3%80%90%E5%8C%96%E5%AD%A6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006052.pdf&n=2026-%E5%8C%96%E5%AD%A6_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "生物",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017553.pdf&n=2026_ol_25_seibutsu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006047.pdf&n=R8_%E3%80%90%E7%94%9F%E7%89%A9%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006046.pdf&n=2026-%E7%94%9F%E7%89%A9_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017555.pdf&n=2026_ol_26_chigaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006048.pdf&n=R8_%E3%80%90%E5%9C%B0%E5%AD%A6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017558.pdf&n=2026_ol_10_reading.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006039.pdf&n=R8_%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リスニング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017559.pdf&n=2026_ol_15_listening.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006037.pdf&n=R8_%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "音量調整用音声",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00006081.mp3&n=20250709_Volume_Check.mp3"
+          },
+          {
+            "label": "音声問題",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00006045.mp3&n=20250709_setL_SD_Track_01.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00006038.pdf&n=R8_%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.pdf"
+          }
+        ]
+      },
+      {
+        "name": "ドイツ語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017560.pdf&n=2026_ol_11_doitsugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006043.pdf&n=R8_%E3%80%90%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "フランス語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017549.pdf&n=2026_ol_12_furansugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006042.pdf&n=R8_%E3%80%90%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "中国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017554.pdf&n=2026_ol_13_chugokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006041.pdf&n=R8_%E3%80%90%E4%B8%AD%E5%9B%BD%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "韓国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017548.pdf&n=2026_ol_14_kankokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006040.pdf&n=R8_%E3%80%90%E9%9F%93%E5%9B%BD%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "情報Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      }
+    ]
+  },
+  {
+    "year": 2026,
+    "kind": "追・再試験",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r8/r8_tuisaishiken_mondai.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r8/r8_tuisaisiken_seikai.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017588.pdf&n=2026_ok_01_kokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006068.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9B%BD%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006078.pdf&n=2026-%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93_%E9%9F%93%E5%9B%BD%E8%AA%9E_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地理総合，地理探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017605.pdf&n=2026_ok_02_chirisougouchiritankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006070.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8C%E5%9C%B0%E7%90%86%E6%8E%A2%E7%A9%B6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，日本史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017600.pdf&n=2026_ok_03_rekishisougounihonshitankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006069.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E6%97%A5%E6%9C%AC%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，世界史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017603.pdf&n=2026_ok_04_rekishisougousekaishitankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006071.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E4%B8%96%E7%95%8C%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共，倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017594.pdf&n=2026_ok_05_koukyorinri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006073.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%85%AC%E5%85%B1%EF%BC%8C%E5%80%AB%E7%90%86%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共，政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017591.pdf&n=2026_ok_06_koukyoseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006072.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%85%AC%E5%85%B1%EF%BC%8C%E6%94%BF%E6%B2%BB%E7%B5%8C%E6%B8%88%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地理総合",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017606.pdf&n=2026_ok_07_chirisougou.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006074.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9C%B0%E7%B7%8F%EF%BC%8F%E6%AD%B4%E7%B7%8F%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017599.pdf&n=2026_ok_08_rekishisougou.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006074.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9C%B0%E7%B7%8F%EF%BC%8F%E6%AD%B4%E7%B7%8F%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017596.pdf&n=2026_ok_09_koukyo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006074.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9C%B0%E7%B7%8F%EF%BC%8F%E6%AD%B4%E7%B7%8F%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ，数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017583.pdf&n=2026_ok_16_sugaku1A.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006096.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A0%EF%BC%8C%E6%95%B0%E5%AD%A6A%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017582.pdf&n=2026_ok_17_sugaku1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006097.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅱ，数学Ｂ，数学Ｃ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017584.pdf&n=2026_ok_18_sugaku2BC.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006098.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A1%EF%BC%8C%E6%95%B0%E5%AD%A6B%EF%BC%8C%E6%95%B0%E5%AD%A6C%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "物理基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017585.pdf&n=2026_ok_19_butsurikiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006091.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9F%BA%E7%A4%8E%E7%A7%91%E7%9B%AE%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "化学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017581.pdf&n=2026_ok_20_kagakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006091.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9F%BA%E7%A4%8E%E7%A7%91%E7%9B%AE%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "生物基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017590.pdf&n=2026_ok_21_seibutsukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006091.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9F%BA%E7%A4%8E%E7%A7%91%E7%9B%AE%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017589.pdf&n=2026_ok_22_chigakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006091.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9F%BA%E7%A4%8E%E7%A7%91%E7%9B%AE%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "物理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017587.pdf&n=2026_ok_23_butsuri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006092.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E7%89%A9%E7%90%86%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "化学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017586.pdf&n=2026_ok_24_kagaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006093.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%8C%96%E5%AD%A6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "生物",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017592.pdf&n=2026_ok_25_seibutsu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006094.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E7%94%9F%E7%89%A9%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017899.pdf&n=2026_ok_26_chigaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006095.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E5%9C%B0%E5%AD%A6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017595.pdf&n=2026_ok_10_reading.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006083.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リスニング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017602.pdf&n=2026_ok_15_listening.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006079.pdf&n=R8%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "音量調整用音声",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00006081.mp3&n=20250709_Volume_Check.mp3"
+          },
+          {
+            "label": "音声問題",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00006082.mp3&n=20250709_setK_SD_Track_01.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00006080.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.pdf"
+          }
+        ]
+      },
+      {
+        "name": "ドイツ語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017598.pdf&n=2026_ok_11_doitsugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006075.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "中国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017601.pdf&n=2026_ok_13_chugokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006077.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E4%B8%AD%E5%9B%BD%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "韓国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017597.pdf&n=2026_ok_14_kankokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006076.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E9%9F%93%E5%9B%BD%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006078.pdf&n=2026-%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93_%E9%9F%93%E5%9B%BD%E8%AA%9E_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "情報Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017593.pdf&n=2026_ok_27_joho1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006099.pdf&n=R8_%E8%BF%BD%E3%83%BB%E5%86%8D%E8%A9%A6%E9%A8%93%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      }
+    ]
+  },
+  {
+    "year": 2025,
+    "kind": "本試験",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r7/r7_honshiken_mondai.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r7/r7_honsiken_seikai.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005949.pdf&n=2025_op_01_kokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005149.pdf&n=R7_%E3%80%90%E5%9B%BD%E8%AA%9E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地理総合，地理探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005974.pdf&n=2025_op_02_chirisougouchiritankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005132.pdf&n=R7_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8C%E5%9C%B0%E7%90%86%E6%8E%A2%E7%A9%B6%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，日本史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00017607.pdf&n=2025_op_03_rekisisougounihonshitankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005136.pdf&n=R7_%E3%80%90%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E6%97%A5%E6%9C%AC%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，世界史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005700.pdf&n=2025_op_04_rekisisougousekaishitankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005134.pdf&n=R7_%E3%80%90%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E4%B8%96%E7%95%8C%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共，倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005695.pdf&n=2025_op_05_koukyorinri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005131.pdf&n=R7_%E3%80%90%E5%85%AC%E5%85%B1%EF%BC%8C%E5%80%AB%E7%90%86%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005137.pdf&n=R7_%E3%80%90%E6%96%B0%E8%AA%B2%E7%A8%8B%E5%9C%B0%E6%AD%B4%E5%85%AC%E6%B0%91%E2%91%A0%EF%BC%9A%E5%85%AC%E5%85%B1%EF%BC%8C%E5%80%AB%E7%90%86%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3%E7%B4%99.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "公共，政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005948.pdf&n=2025_op_06_koukyoseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005130.pdf&n=R7__%E3%80%90%E5%85%AC%E5%85%B1%EF%BC%8C%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005135.pdf&n=R7_%E3%80%90%E6%96%B0%E8%AA%B2%E7%A8%8B%E5%9C%B0%E6%AD%B4%E5%85%AC%E6%B0%91%E2%91%A0%EF%BC%9A%E5%85%AC%E5%85%B1%EF%BC%8C%E6%94%BF%E6%B2%BB%E7%B5%8C%E6%B8%88%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地理総合",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005975.pdf&n=2025_op_07_chirisougou.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005133.pdf&n=R7_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8F%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005129.pdf&n=R7_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "歴史総合",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005690.pdf&n=2025_op_08_rekishisougou.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005133.pdf&n=R7_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8F%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005129.pdf&n=R7_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "公共",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005943.pdf&n=2025_op_09_koukyo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005133.pdf&n=R7_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8F%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005137.pdf&n=R7_%E3%80%90%E6%96%B0%E8%AA%B2%E7%A8%8B%E5%9C%B0%E6%AD%B4%E5%85%AC%E6%B0%91%E2%91%A0%EF%BC%9A%E5%85%AC%E5%85%B1%EF%BC%8C%E5%80%AB%E7%90%86%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3%E7%B4%99.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005135.pdf&n=R7_%E3%80%90%E6%96%B0%E8%AA%B2%E7%A8%8B%E5%9C%B0%E6%AD%B4%E5%85%AC%E6%B0%91%E2%91%A0%EF%BC%9A%E5%85%AC%E5%85%B1%EF%BC%8C%E6%94%BF%E6%B2%BB%E7%B5%8C%E6%B8%88%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005129.pdf&n=R7_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "旧世界史Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005692.pdf&n=2025_op_10_kyuusekaishiA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005146.pdf&n=R7_%E3%80%90%E6%97%A7%E4%B8%96%E7%95%8C%E5%8F%B2A%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧世界史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005701.pdf&n=2025_op_11_kyuusekaishiB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005147.pdf&n=R7_%E3%80%90%E6%97%A7%E4%B8%96%E7%95%8C%E5%8F%B2B%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧日本史Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005970.pdf&n=2025_op_12_kyuunihonshiA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005145.pdf&n=R7_%E3%80%90%E6%97%A7%E6%97%A5%E6%9C%AC%E5%8F%B2A%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧日本史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005973.pdf&n=2025_op_13_kyuunihonshiB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005144.pdf&n=R7_%E3%80%90%E6%97%A7%E6%97%A5%E6%9C%AC%E5%8F%B2B%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧地理Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005977.pdf&n=2025_op_14_kyuuchiriA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005143.pdf&n=R7_%E3%80%90%E6%97%A7%E5%9C%B0%E7%90%86A%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧地理Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005976.pdf&n=2025_op_15_kyuuchiriB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005138.pdf&n=R7_%E3%80%90%E6%97%A7%E5%9C%B0%E7%90%86B%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧現代社会",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005683.pdf&n=2025_op_16_kyuugendaishakai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005140.pdf&n=R7_%E3%80%90%E6%97%A7%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005968.pdf&n=2025_op_17_kyuurinri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005142.pdf&n=R7_%E3%80%90%E6%97%A7%E5%80%AB%E7%90%86%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005148.pdf&n=R7_%E3%80%90%E6%97%A7%E5%80%AB%E7%90%86%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "旧政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005950.pdf&n=2025_op_18_kyuuseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005141.pdf&n=R7_%E3%80%90%E6%97%A7%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧倫理，旧政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005684.pdf&n=2025_op_19_kyuurinriseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005139.pdf&n=R7_%E3%80%90%E6%97%A7%E5%80%AB%E7%90%86%EF%BC%8C%E6%97%A7%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ，数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005956.pdf&n=2025_op_26_sugaku1A.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005167.pdf&n=R7_%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A0%EF%BC%8C%E6%95%B0%E5%AD%A6A%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005954.pdf&n=2025_op_27_sugaku1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005169.pdf&n=R7_%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A0%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧数学Ⅰ・旧数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005953.pdf&n=2025_op_28_kyuusugaku1A.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005168.pdf&n=R7_%E3%80%90%E6%97%A7%E6%95%B0%E5%AD%A6%E2%85%A0%E3%83%BB%E6%97%A7%E6%95%B0%E5%AD%A6A%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧数学Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005963.pdf&n=2025_op_29_kyuusugaku1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005170.pdf&n=R7_%E3%80%90%E6%97%A7%E6%95%B0%E5%AD%A6%E2%85%A0%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅱ，数学Ｂ，数学Ｃ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005945.pdf&n=2025_op_30_sugaku2BC.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005177.pdf&n=R7_%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A1%EF%BC%8C%E6%95%B0%E5%AD%A6B%EF%BC%8C%E6%95%B0%E5%AD%A6C%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧数学Ⅱ・旧数学Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005947.pdf&n=2025_op_31_kyuusugaku2B.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005175.pdf&n=R7_%E3%80%90%E6%97%A7%E6%95%B0%E5%AD%A6%E2%85%A1%E3%83%BB%E6%97%A7%E6%95%B0%E5%AD%A6B%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧数学Ⅱ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005952.pdf&n=2025_op_32_kyuusugaku2.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005174.pdf&n=R7_%E3%80%90%E6%97%A7%E6%95%B0%E5%AD%A6%E2%85%A1%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧簿記・会計",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005959.pdf&n=2025_op_33_kyuubokikaikei.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005176.pdf&n=R7_%E3%80%90%E6%97%A7%E7%B0%BF%E8%A8%98%E3%83%BB%E4%BC%9A%E8%A8%88%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧情報関係基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005961.pdf&n=2025_op_34_kyuujohokankeikiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005178.pdf&n=R7_%E3%80%90%E6%97%A7%E6%83%85%E5%A0%B1%E9%96%A2%E4%BF%82%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "物理基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005946.pdf&n=2025_op_35_butsurikiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005164.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%EF%BC%8F%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005166.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005163.pdf&n=R7_%E3%80%90%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "化学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005962.pdf&n=2025_op_36_kagakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005164.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%EF%BC%8F%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005166.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005163.pdf&n=R7_%E3%80%90%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "生物基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005960.pdf&n=2025_op_37_seibutsukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005164.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%EF%BC%8F%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005166.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005163.pdf&n=R7_%E3%80%90%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005971.pdf&n=2025_op_38_chigakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005164.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%EF%BC%8F%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005166.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005163.pdf&n=R7_%E3%80%90%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "物理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005964.pdf&n=2025_op_39_butsuri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005162.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005166.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005163.pdf&n=R7_%E3%80%90%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "化学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005967.pdf&n=2025_op_40_kagaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005160.pdf&n=R7_%E3%80%90%E5%8C%96%E5%AD%A6%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005166.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005163.pdf&n=R7_%E3%80%90%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "生物",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005966.pdf&n=2025_op_41_seibutsu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005159.pdf&n=R7_%E3%80%90%E7%94%9F%E7%89%A9%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005166.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005163.pdf&n=R7_%E3%80%90%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005972.pdf&n=2025_op_42_chigaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005161.pdf&n=R7_%E3%80%90%E5%9C%B0%E5%AD%A6%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005166.pdf&n=R7_%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005163.pdf&n=R7_%E3%80%90%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005957.pdf&n=2025_op_20_reading.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005150.pdf&n=R7_%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リスニング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005955.pdf&n=2025_op_25_listening.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005155.pdf&n=R7__%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "音量調整用音声",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005157.mp3&n=20240705_Volume_Check.mp3"
+          },
+          {
+            "label": "音声問題",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005158.mp3&n=202407056_setP_SD_Track_01.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005156.pdf&n=R7_%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.pdf"
+          }
+        ]
+      },
+      {
+        "name": "ドイツ語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005694.pdf&n=2025_op_21_doitsugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005153.pdf&n=R7_%E5%A4%96%E5%9B%BD%E8%AA%9E%E3%80%90%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "フランス語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005944.pdf&n=2025_op_22_furansugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005151.pdf&n=R7_%E5%A4%96%E5%9B%BD%E8%AA%9E%E3%80%90%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E8%AA%9E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "中国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005951.pdf&n=2025_op_23_chugokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005152.pdf&n=R7_%E5%A4%96%E5%9B%BD%E8%AA%9E%E3%80%90%E4%B8%AD%E5%9B%BD%E8%AA%9E%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "韓国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005958.pdf&n=2025_op_24_kankokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005154.pdf&n=R7_%E5%A4%96%E5%9B%BD%E8%AA%9E%E3%80%90%E9%9F%93%E5%9B%BD%E8%AA%9E%E3%80%91_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "情報Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005965.pdf&n=2025_op_43_joho1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005172.pdf&n=R7_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧情報",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005969.pdf&n=2025_op_44_kyuujoho.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=740&f=abm00005171.pdf&n=R7_%E3%80%90%E6%97%A7%E6%83%85%E5%A0%B1%E3%80%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      }
+    ]
+  },
+  {
+    "year": 2025,
+    "kind": "追・再試験",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r7/r7_tuisaishiken_mondai.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r7/r7_tuisaisiken_seikai.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005980.pdf&n=2025_on_01_kokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005223.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E5%9B%BD%E8%AA%9E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005234.pdf&n=2025-%E9%9F%93%E5%9B%BD%E8%AA%9E-%E8%BF%BD%E5%86%8D-%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地理総合，地理探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006006.pdf&n=2025_on_02_chirisougouchiritankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005224.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8C%E5%9C%B0%E7%90%86%E6%8E%A2%E7%A9%B6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，日本史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006003.pdf&n=2025_on_03_rekisisougounihonshitankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005219.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E6%97%A5%E6%9C%AC%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005212.pdf&n=2025-%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3%E7%B4%99%28%E8%BF%BD%E5%86%8D%29_%E6%9D%BF%E6%9B%B8%EF%BC%88%E6%96%B0%E8%AA%B2%E7%A8%8B%E5%9C%B0%E7%90%86%E6%AD%B4%E5%8F%B2%EF%BC%8C%E5%85%AC%E6%B0%91%E7%94%A8%EF%BC%89-%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E6%97%A5%E6%9C%AC%E5%8F%B2%E6%8E%A2%E7%A9%B6.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，世界史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006005.pdf&n=2025_on_04_rekisisougousekaishitankyuu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005221.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E4%B8%96%E7%95%8C%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共，倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005743.pdf&n=2025_on_05_koukyorinri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005222.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E5%85%AC%E5%85%B1%EF%BC%8C%E5%80%AB%E7%90%86%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共，政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005740.pdf&n=2025_on_06_koukyoseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005218.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E5%85%AC%E5%85%B1%EF%BC%8C%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地理総合",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006008.pdf&n=2025_on_07_chirisougou.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005225.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8F%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005230.pdf&n=2025-%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88-%E8%BF%BD%E5%86%8D-%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "歴史総合",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005978.pdf&n=2025_on_08_rekishisougou.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005225.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8F%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005212.pdf&n=2025-%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3%E7%B4%99%28%E8%BF%BD%E5%86%8D%29_%E6%9D%BF%E6%9B%B8%EF%BC%88%E6%96%B0%E8%AA%B2%E7%A8%8B%E5%9C%B0%E7%90%86%E6%AD%B4%E5%8F%B2%EF%BC%8C%E5%85%AC%E6%B0%91%E7%94%A8%EF%BC%89-%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E6%97%A5%E6%9C%AC%E5%8F%B2%E6%8E%A2%E7%A9%B6.pdf",
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005230.pdf&n=2025-%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88-%E8%BF%BD%E5%86%8D-%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "公共",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005729.pdf&n=2025_on_09_koukyo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005225.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8F%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8F%E5%85%AC%E5%85%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005230.pdf&n=2025-%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88-%E8%BF%BD%E5%86%8D-%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "旧世界史Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005995.pdf&n=2025_on_10_kyuusekaishiA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005229.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E4%B8%96%E7%95%8C%E5%8F%B2A%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧世界史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005987.pdf&n=2025_on_11_kyuusekaishiB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005228.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E4%B8%96%E7%95%8C%E5%8F%B2B%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧日本史Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005752.pdf&n=2025_on_12_kyuunihonshiA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005226.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E6%97%A5%E6%9C%AC%E5%8F%B2A%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧日本史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005874.pdf&n=2025_on_13_kyuunihonshiB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005227.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E6%97%A5%E6%9C%AC%E5%8F%B2B%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧地理Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005757.pdf&n=2025_on_14_kyuuchiriA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005213.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E5%9C%B0%E7%90%86A%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧地理Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006007.pdf&n=2025_on_15_kyuuchiriB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005214.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E5%9C%B0%E7%90%86B%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧現代社会",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005981.pdf&n=2025_on_16_kyuugendaishakai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005217.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005749.pdf&n=2025_on_17_kyuurinri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005215.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E5%80%AB%E7%90%86%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005999.pdf&n=2025_on_18_kyuuseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005220.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧倫理，旧政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005735.pdf&n=2025_on_19_kyuurinriseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005216.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E6%97%A7%E5%80%AB%E7%90%86%EF%BC%8C%E6%97%A7%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ，数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005982.pdf&n=2025_on_26_sugaku1A.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005240.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A0%EF%BC%8C%E6%95%B0%E5%AD%A6A%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005990.pdf&n=2025_on_27_sugaku1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005241.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧数学Ⅰ・旧数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005998.pdf&n=2025_on_28_kyuusugaku1A.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005239.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E6%97%A7%E6%95%B0%E5%AD%A6%E2%85%A0%E3%83%BB%E6%97%A7%E6%95%B0%E5%AD%A6A%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧数学Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005988.pdf&n=2025_on_29_kyuusugaku1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005242.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E6%97%A7%E6%95%B0%E5%AD%A6%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅱ，数学Ｂ，数学Ｃ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005985.pdf&n=2025_on_30_sugaku2BC.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005250.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E6%95%B0%E5%AD%A6%E2%85%A1%EF%BC%8C%E6%95%B0%E5%AD%A6B%EF%BC%8C%E6%95%B0%E5%AD%A6C%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧数学Ⅱ・旧数学Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005983.pdf&n=2025_on_31_kyuusugaku2B.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005252.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E6%97%A7%E6%95%B0%E5%AD%A6%E2%85%A1%E3%83%BB%E6%97%A7%E6%95%B0%E5%AD%A6B%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧数学Ⅱ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005991.pdf&n=2025_on_32_kyuusugaku2.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005251.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E6%97%A7%E6%95%B0%E5%AD%A6%E2%85%A1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "物理基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005986.pdf&n=2025_on_35_butsurikiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005247.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%EF%BC%8F%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005253.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "化学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005994.pdf&n=2025_on_36_kagakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005247.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%EF%BC%8F%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005253.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "生物基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005996.pdf&n=2025_on_37_seibutsukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005247.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%EF%BC%8F%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005253.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005989.pdf&n=2025_on_38_chigakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005247.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E%EF%BC%8F%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E%EF%BC%8F%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005253.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "物理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006000.pdf&n=2025_on_39_butsuri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005246.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005253.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "化学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006002.pdf&n=2025_on_40_kagaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005244.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E5%8C%96%E5%AD%A6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005253.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "生物",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005997.pdf&n=2025_on_41_seibutsu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005243.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%94%9F%E7%89%A9%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005253.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005756.pdf&n=2025_on_42_chigaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005245.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E5%9C%B0%E5%AD%A6%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005253.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E%E3%80%91%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005993.pdf&n=2025_on_20_reading.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005235.pdf&n=R7%E8%BF%BD%E5%86%8D__%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リスニング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005992.pdf&n=2025_on_25_listening.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005231.pdf&n=R7%E8%BF%BD%E5%86%8D_%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "音量調整用音声",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005237.mp3&n=20240705_Volume_Check.mp3"
+          },
+          {
+            "label": "音声問題",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005238.mp3&n=20240705_Tsuisai_SD_Track_01.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005232.pdf&n=R7%E8%BF%BD%E5%86%8D__%E3%80%90%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%91%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.pdf"
+          }
+        ]
+      },
+      {
+        "name": "ドイツ語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005984.pdf&n=2025_on_21_doitsugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005236.pdf&n=R7%E8%BF%BD%E5%86%8D_%E5%A4%96%E5%9B%BD%E8%AA%9E_%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "韓国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005979.pdf&n=2025_on_24_kankokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005233.pdf&n=R7%E8%BF%BD%E5%86%8D_%E5%A4%96%E5%9B%BD%E8%AA%9E_%E9%9F%93%E5%9B%BD%E8%AA%9E.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005234.pdf&n=2025-%E9%9F%93%E5%9B%BD%E8%AA%9E-%E8%BF%BD%E5%86%8D-%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "情報Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006001.pdf&n=2025_on_43_joho1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005248.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧情報",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006004.pdf&n=2025_on_44_kyuujoho.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005249.pdf&n=R7%E8%BF%BD%E5%86%8D%E3%80%90%E6%97%A7%E6%83%85%E5%A0%B1%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      }
+    ]
+  },
+  {
+    "year": 2024,
+    "kind": "本試験",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r6/r6_honshiken_mondai.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r6/r6_honsiken_seikai.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004691.pdf&n=2024_or_01_kokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004279.pdf&n=R6_%E5%9B%BD%E8%AA%9E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "物理基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004696.pdf&n=2024_or_24_butsurikiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004291.pdf&n=R6_%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "化学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004694.pdf&n=2024_or_25_kagakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004292.pdf&n=R6_%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "生物基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004703.pdf&n=2024_or_26_seibutsukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004290.pdf&n=R6_%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004702.pdf&n=2024_or_27_chigakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004289.pdf&n=R6_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "世界史Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004705.pdf&n=2024_or_02_sekaishiA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004269.pdf&n=R6_%E4%B8%96%E7%95%8C%E5%8F%B2A_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004274.pdf&n=R6_%E4%B8%96%E7%95%8C%E5%8F%B2A_%E5%9C%B0%E7%90%86A_%E5%9C%B0%E7%90%86B_%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "世界史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004711.pdf&n=2024_or_03_sekaishiB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004268.pdf&n=R6_%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "日本史Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004706.pdf&n=2024_or_04_nihonshiA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004271.pdf&n=R6_%E6%97%A5%E6%9C%AC%E5%8F%B2A_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "日本史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004712.pdf&n=2024_or_05_nihonshiB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004272.pdf&n=R6_%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地理Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004714.pdf&n=2024_or_06_chiriA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004273.pdf&n=R6_%E5%9C%B0%E7%90%86A_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004274.pdf&n=R6_%E4%B8%96%E7%95%8C%E5%8F%B2A_%E5%9C%B0%E7%90%86A_%E5%9C%B0%E7%90%86B_%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "地理Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004713.pdf&n=2024_or_07_chiriB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004270.pdf&n=R6_%E5%9C%B0%E7%90%86%EF%BC%A2_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004274.pdf&n=R6_%E4%B8%96%E7%95%8C%E5%8F%B2A_%E5%9C%B0%E7%90%86A_%E5%9C%B0%E7%90%86B_%E6%9C%AC%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "物理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004704.pdf&n=2024_or_28_butsuri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004302.pdf&n=R6_%E7%89%A9%E7%90%86_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "化学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004707.pdf&n=2024_or_29_kagaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004301.pdf&n=R6_%E5%8C%96%E5%AD%A6_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "生物",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004708.pdf&n=2024_or_30_seibutsu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004299.pdf&n=R6_%E7%94%9F%E7%89%A9_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004709.pdf&n=2024_or_31_chigaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004300.pdf&n=R6_%E5%9C%B0%E5%AD%A6_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "現代社会",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004688.pdf&n=2024_or_08_gendaishakai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004275.pdf&n=R6_%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00005495.pdf&n=2024_or_09_rinri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004278.pdf&n=R6_%E5%80%AB%E7%90%86_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004698.pdf&n=2024_or_10_seijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004276.pdf&n=R6_%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "倫理，政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00005496.pdf&n=2024_or_11_rinriseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004277.pdf&n=R6_%E5%80%AB%E7%90%86%EF%BC%8C%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004692.pdf&n=2024_or_12_reading.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004282.pdf&n=R6_%E8%8B%B1%E8%AA%9E%28%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%29_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004687.pdf&n=2024_or_18_sugaku1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004294.pdf&n=R6_%E6%95%B0%E5%AD%A6%E2%85%A0_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ・数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004685.pdf&n=2024_or_19_sugaku1A.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004293.pdf&n=R6_%E6%95%B0%E5%AD%A6%E2%85%A0%E3%83%BB%E6%95%B0%E5%AD%A6A_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リスニング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004701.pdf&n=2024_or_17_listening.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004285.pdf&n=R6_%E8%8B%B1%E8%AA%9E%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "音量調整用音声",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004287.mp3&n=R6_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E9%9F%B3%E9%87%8F%E8%AA%BF%E6%95%B4%E7%94%A8%E9%9F%B3%E5%A3%B0.mp3"
+          },
+          {
+            "label": "音声問題",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004288.mp3&n=R6_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E9%9F%B3%E5%A3%B0%E5%95%8F%E9%A1%8C.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004286.pdf&n=R6_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.pdf"
+          }
+        ]
+      },
+      {
+        "name": "数学Ⅱ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004686.pdf&n=2024_or_20_sugaku2.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004296.pdf&n=R6_%E6%95%B0%E5%AD%A6%E2%85%A1_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅱ・数学Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004690.pdf&n=2024_or_21_sugaku2B.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004295.pdf&n=R6_%E6%95%B0%E5%AD%A6%E2%85%A1%E3%83%BB%E6%95%B0%E5%AD%A6B_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "ドイツ語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004699.pdf&n=2024_or_13_doitsugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004281.pdf&n=R6_%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "フランス語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004697.pdf&n=2024_or_14_furansugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004280.pdf&n=R6_%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E8%AA%9E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "中国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004693.pdf&n=2024_or_15_chugokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004284.pdf&n=R6_%E4%B8%AD%E5%9B%BD%E8%AA%9E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "韓国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004689.pdf&n=2024_or_16_kankokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004283.pdf&n=R6_%E9%9F%93%E5%9B%BD%E8%AA%9E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "簿記・会計",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004684.pdf&n=2024_or_22_bokikaikei.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004297.pdf&n=R6_%E7%B0%BF%E8%A8%98%E3%83%BB%E4%BC%9A%E8%A8%88_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "情報関係基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004695.pdf&n=2024_or_23_johokankeikiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=661&f=abm00004298.pdf&n=R6_%E6%83%85%E5%A0%B1%E9%96%A2%E4%BF%82%E5%9F%BA%E7%A4%8E_%E6%9C%AC%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      }
+    ]
+  },
+  {
+    "year": 2024,
+    "kind": "追・再試験",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r6/r6_tuisaishiken_mondai.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/kakomondai/r6/r6_tuisaisiken_seikai.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004733.pdf&n=2024_oq_01_kokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004337.pdf&n=R6_%E5%9B%BD%E8%AA%9E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "世界史Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004751.pdf&n=2024_oq_02_sekaishiA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004330.pdf&n=R6_%E4%B8%96%E7%95%8C%E5%8F%B2A_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "世界史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004748.pdf&n=2024_oq_03_sekaishiB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004331.pdf&n=R6_%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "日本史Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004752.pdf&n=2024_oq_04_nihonshiA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004328.pdf&n=R6_%E6%97%A5%E6%9C%AC%E5%8F%B2A_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "日本史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004753.pdf&n=2024_oq_05_nihonshiB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004329.pdf&n=R6_%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地理Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004757.pdf&n=2024_oq_06_chiriA.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004326.pdf&n=R6_%E5%9C%B0%E7%90%86A_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地理Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004756.pdf&n=2024_oq_07_chiriB.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004327.pdf&n=R6_%E5%9C%B0%E7%90%86%EF%BC%A2_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "現代社会",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004734.pdf&n=2024_oq_08_gendaishakai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004334.pdf&n=R6_%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004743.pdf&n=2024_oq_09_rinri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004333.pdf&n=R6_%E5%80%AB%E7%90%86_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004336.pdf&n=R6_%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E5%80%AB%E7%90%86%EF%BC%8C%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004736.pdf&n=2024_oq_10_seijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004335.pdf&n=R6_%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004336.pdf&n=R6_%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E5%80%AB%E7%90%86%EF%BC%8C%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "倫理，政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004737.pdf&n=2024_oq_11_rinriseijikeizai.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004332.pdf&n=R6_%E5%80%AB%E7%90%86%EF%BC%8C%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004336.pdf&n=R6_%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E5%80%AB%E7%90%86%EF%BC%8C%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004741.pdf&n=2024_oq_18_sugaku1.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004350.pdf&n=R6_%E6%95%B0%E5%AD%A6%E2%85%A0_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ・数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004730.pdf&n=2024_oq_19_sugaku1A.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004351.pdf&n=R6_%E6%95%B0%E5%AD%A6%E2%85%A0A_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅱ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004729.pdf&n=2024_oq_20_sugaku2.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004358.pdf&n=R6_%E6%95%B0%E5%AD%A6%E2%85%A1_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅱ・数学Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004732.pdf&n=2024_oq_21_sugaku2B.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004357.pdf&n=R6_%E6%95%B0%E5%AD%A6%E2%85%A1%EF%BC%A2_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "簿記・会計",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004735.pdf&n=2024_oq_22_bokikaikei.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004360.pdf&n=R6_%E7%B0%BF%E8%A8%98%E3%83%BB%E4%BC%9A%E8%A8%88_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "情報関係基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004742.pdf&n=2024_oq_23_johokankeikiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004359.pdf&n=R6_%E6%83%85%E5%A0%B1%E9%96%A2%E4%BF%82%E5%9F%BA%E7%A4%8E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "物理基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004739.pdf&n=2024_oq_24_butsurikiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004347.pdf&n=R6_%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "化学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004738.pdf&n=2024_oq_25_kagakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004345.pdf&n=R6_%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004346.pdf&n=R6_%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "生物基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004731.pdf&n=2024_oq_26_seibutsukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004349.pdf&n=R6_%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004747.pdf&n=2024_oq_27_chigakukiso.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004348.pdf&n=R6_%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "物理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004745.pdf&n=2024_oq_28_butsuri.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004356.pdf&n=R6_%E7%89%A9%E7%90%86_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004355.pdf&n=R6_%E7%89%A9%E7%90%86_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "化学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004750.pdf&n=2024_oq_29_kagaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004352.pdf&n=R6_%E5%8C%96%E5%AD%A6_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [
+          "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004346.pdf&n=R6_%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E5%95%8F%E9%A1%8C%E8%A8%82%E6%AD%A3.pdf"
+        ],
+        "audio": []
+      },
+      {
+        "name": "生物",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004749.pdf&n=2024_oq_30_seibutsu.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004353.pdf&n=R6_%E7%94%9F%E7%89%A9_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004755.pdf&n=2024_oq_31_chigaku.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004354.pdf&n=R6_%E5%9C%B0%E5%AD%A6_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004746.pdf&n=2024_oq_12_reading.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004339.pdf&n=R6_%E8%8B%B1%E8%AA%9E%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リスニング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004744.pdf&n=2024_oq_17_listening.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004341.pdf&n=R6_%E8%8B%B1%E8%AA%9E%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "音量調整用音声",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004343.mp3&n=R6_%E8%BF%BD%E8%A9%A6%E9%A8%93_%E9%9F%B3%E9%87%8F%E8%AA%BF%E6%95%B4%E7%94%A8%E9%9F%B3%E5%A3%B0.mp3"
+          },
+          {
+            "label": "音声問題",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004344.mp3&n=R6_%E8%BF%BD%E8%A9%A6%E9%A8%93_%E9%9F%B3%E5%A3%B0%E5%95%8F%E9%A1%8C.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004342.pdf&n=R6_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.pdf"
+          }
+        ]
+      },
+      {
+        "name": "ドイツ語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004754.pdf&n=2024_oq_13_doitsugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004340.pdf&n=R6_%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "中国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004740.pdf&n=2024_oq_15_chugokugo.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=662&f=abm00004338.pdf&n=R6_%E4%B8%AD%E5%9B%BD%E8%AA%9E_%E8%BF%BD%E8%A9%A6%E9%A8%93%E3%81%AE%E6%AD%A3%E8%A7%A3.pdf",
+        "corrections": [],
+        "audio": []
+      }
+    ]
+  },
+  {
+    "year": 2025,
+    "kind": "試作問題",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/kako_shiken_jouhou/r7/r7_kentoujoukyou/r7mondai.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/kako_shiken_jouhou/r7/r7_kentoujoukyou/r7mondai.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003142.pdf&n=1-2_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E5%9B%BD%E8%AA%9E%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003158.pdf&n=1-3_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E5%9B%BD%E8%AA%9E%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地理総合，地理探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003145.pdf&n=2-2-1_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8C%E5%9C%B0%E7%90%86%E6%8E%A2%E7%A9%B6%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003159.pdf&n=2-3-1_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8C%E5%9C%B0%E7%90%86%E6%8E%A2%E7%A9%B6%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，日本史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003199.pdf&n=2-2-2_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E6%97%A5%E6%9C%AC%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003160.pdf&n=2-3-2_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E6%97%A5%E6%9C%AC%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "歴史総合，世界史探究",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003146.pdf&n=2-2-3_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E4%B8%96%E7%95%8C%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003161.pdf&n=2-3-3_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E4%B8%96%E7%95%8C%E5%8F%B2%E6%8E%A2%E7%A9%B6%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共，倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003144.pdf&n=3-2-1_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E5%85%AC%E5%85%B1%EF%BC%8C%E5%80%AB%E7%90%86%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003162.pdf&n=3-3-1_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E5%85%AC%E5%85%B1%EF%BC%8C%E5%80%AB%E7%90%86%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "公共，政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003143.pdf&n=3-2-2_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E5%85%AC%E5%85%B1%EF%BC%8C%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003196.pdf&n=3-3-2_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E5%85%AC%E5%85%B1%EF%BC%8C%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "地理総合，歴史総合，公共",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003148.pdf&n=2-2-4_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8C%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E5%85%AC%E5%85%B1%E3%80%8F%E2%80%BB%E4%BB%A4%E5%92%8C4%E5%B9%B411%E6%9C%8810%E6%97%A5%E4%B8%80%E9%83%A8%E4%BF%AE%E6%AD%A3.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003157.pdf&n=2-3-4_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E5%9C%B0%E7%90%86%E7%B7%8F%E5%90%88%EF%BC%8C%E6%AD%B4%E5%8F%B2%E7%B7%8F%E5%90%88%EF%BC%8C%E5%85%AC%E5%85%B1%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅰ，数学A",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003151.pdf&n=4-2-1_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E6%95%B0%E5%AD%A6%E2%85%A0%EF%BC%8C%E6%95%B0%E5%AD%A6A%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003166.pdf&n=4-3-1_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E6%95%B0%E5%AD%A6%E2%85%A0%EF%BC%8C%E6%95%B0%E5%AD%A6%EF%BC%A1%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "数学Ⅱ，数学B，数学C",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003156.pdf&n=4-2-2_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E6%95%B0%E5%AD%A6%E2%85%A1%EF%BC%8C%E6%95%B0%E5%AD%A6B%EF%BC%8C%E6%95%B0%E5%AD%A6C%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003168.pdf&n=4-3-2_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E6%95%B0%E5%AD%A6%E2%85%A1%EF%BC%8C%E6%95%B0%E5%AD%A6%EF%BC%A2%EF%BC%8C%E6%95%B0%E5%AD%A6%EF%BC%A3%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003152.pdf&n=5-2-1_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003164.pdf&n=5-3-1_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "英語（リスニング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003150.pdf&n=5-2-2_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%8F.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003167.pdf&n=5-3-2_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E8%8B%B1%E8%AA%9E%EF%BC%88%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%89%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "情報Ⅰ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003277.pdf&n=6-2-1_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%8F%E2%80%BB%E4%BB%A4%E5%92%8C4%E5%B9%B412%E6%9C%8823%E6%97%A5%E4%B8%80%E9%83%A8%E4%BF%AE%E6%AD%A3.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003169.pdf&n=6-3-1_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "情報Ⅰ（参考問題）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003154.pdf&n=6-2-2_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%8F%EF%BC%88%E5%8F%82%E8%80%83%E5%95%8F%E9%A1%8C%EF%BC%89.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003170.pdf&n=6-3-2_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%8F%EF%BC%88%E5%8F%82%E8%80%83%E5%95%8F%E9%A1%8C%EF%BC%89.pdf",
+        "corrections": [],
+        "audio": []
+      },
+      {
+        "name": "旧情報（仮）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003278.pdf&n=6-2-3_%E8%A9%A6%E4%BD%9C%E5%95%8F%E9%A1%8C%E3%80%8E%E6%97%A7%E6%83%85%E5%A0%B1%EF%BC%88%E4%BB%AE%EF%BC%89%E3%80%8F%E2%80%BB%E4%BB%A4%E5%92%8C4%E5%B9%B412%E6%9C%8823%E6%97%A5%E4%B8%80%E9%83%A8%E4%BF%AE%E6%AD%A3.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=744&f=abm00003165.pdf&n=6-3-3_%E6%AD%A3%E8%A7%A3%E8%A1%A8%E3%80%8E%E6%97%A7%E6%83%85%E5%A0%B1%EF%BC%88%E4%BB%AE%EF%BC%89%E3%80%8F.pdf",
+        "corrections": [],
+        "audio": []
+      }
+    ]
+  }
+]

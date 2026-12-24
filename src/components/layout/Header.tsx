@@ -20,6 +20,10 @@ export default function Header() {
             [学習室ポータル]
           </Link>
           <span className="text-gray-300">|</span>
+          <Link href="/common-test" className="no-underline">
+            [共通テスト過去問題]
+          </Link>
+          <span className="text-gray-300">|</span>
           <Link href="/ai" className="no-underline">
             [AI学習ツール]
           </Link>
