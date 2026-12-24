@@ -1,0 +1,846 @@
+[
+  {
+    "year": 2017,
+    "kind": "試行調査",
+    "period": "平成29年度",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h29_01.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h29_01.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000463.pdf&n=%E5%9B%BD%E8%AA%9E_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000460.pdf&n=%E5%9B%BD%E8%AA%9E_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000424.pdf&n=%E5%9B%BD%E8%AA%9E_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000453.pdf&n=%E5%9B%BD%E8%AA%9E_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "数学Ⅰ・数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000455.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A0%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A1_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000458.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A0%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A1_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000426.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A0%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A1_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000436.pdf&n=%E6%95%B0%E5%AD%A6_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "数学Ⅱ・数学Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000456.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A1%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A2_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000450.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A1%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000425.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A1%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "世界史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000468.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000444.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000427.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000449.pdf&n=%E6%AD%B4%E5%8F%B2_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "日本史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000470.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000443.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000435.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "地理Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000469.pdf&n=%E5%9C%B0%E7%90%86%EF%BC%A2_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000447.pdf&n=%E5%9C%B0%E7%90%86%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000430.pdf&n=%E5%9C%B0%E7%90%86%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000446.pdf&n=%E5%9C%B0%E7%90%86_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "現代社会",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000462.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000439.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000423.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000441.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "物理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000451.pdf&n=%E7%89%A9%E7%90%86_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000448.pdf&n=%E7%89%A9%E7%90%86_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000431.pdf&n=%E7%89%A9%E7%90%86_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000452.pdf&n=%E7%90%86%E7%A7%91_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "化学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000457.pdf&n=%E5%8C%96%E5%AD%A6_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000442.pdf&n=%E5%8C%96%E5%AD%A6_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000422.pdf&n=%E5%8C%96%E5%AD%A6_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "生物",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000464.pdf&n=%E7%94%9F%E7%89%A9_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000445.pdf&n=%E7%94%9F%E7%89%A9_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000429.pdf&n=%E7%94%9F%E7%89%A9_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "地学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000465.pdf&n=%E5%9C%B0%E5%AD%A6_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000437.pdf&n=%E5%9C%B0%E5%AD%A6_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000428.pdf&n=%E5%9C%B0%E5%AD%A6_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000461.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000410.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000433.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000411.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "英語（リスニング）（バージョンA）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000454.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%88%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%A1%EF%BC%89_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000414.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%88%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%A1%EF%BC%89_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "音声問題",
+            "url": "https://www.dnc.ac.jp/albums/107/abm00000471.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000438.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%88%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%A1%EF%BC%89_%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88_%E5%95%8F%E9%A1%8C_h29.pdf"
+          }
+        ],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000432.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000419.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h29.pdf"
+          }
+        ]
+      },
+      {
+        "name": "英語（リスニング）（バージョンＢ）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000459.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%88%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%A2%EF%BC%89_%E5%95%8F%E9%A1%8C_h29.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000415.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%88%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%A2%EF%BC%89_%E6%AD%A3%E8%A7%A3%E8%A1%A8_h29.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "音声問題",
+            "url": "https://www.dnc.ac.jp/albums/107/abm00000472.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=107&f=abm00000440.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%EF%BC%88%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%A2%EF%BC%89_%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88_%E5%95%8F%E9%A1%8C_h29.pdf"
+          }
+        ],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "year": 2018,
+    "kind": "試行調査",
+    "period": "平成30年度 11月10日",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h30_1110.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h30_1110.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003056.pdf&n=%E5%9B%BD%E8%AA%9E_%E5%95%8F%E9%A1%8C_h30_1110.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003049.pdf&n=%E5%9B%BD%E8%AA%9E_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30_1110.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003034.pdf&n=%E5%9B%BD%E8%AA%9E_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003048.pdf&n=%E5%9B%BD%E8%AA%9E_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          }
+        ]
+      },
+      {
+        "name": "世界史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003064.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C_h30_1110.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003020.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30_1110.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003033.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003051.pdf&n=%E6%AD%B4%E5%8F%B2_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          }
+        ]
+      },
+      {
+        "name": "日本史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003063.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C_h30_1110.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003025.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30_1110.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003037.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003051.pdf&n=%E6%AD%B4%E5%8F%B2_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          }
+        ]
+      },
+      {
+        "name": "地理Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003065.pdf&n=%E5%9C%B0%E7%90%86%EF%BC%A2_%E5%95%8F%E9%A1%8C_h30_1110.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003022.pdf&n=%E5%9C%B0%E7%90%86%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30_1110.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003036.pdf&n=%E5%9C%B0%E7%90%86%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003051.pdf&n=%E6%AD%B4%E5%8F%B2_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          }
+        ]
+      },
+      {
+        "name": "現代社会",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003058.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E5%95%8F%E9%A1%8C_h30_1110.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003030.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30_1110.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003039.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003047.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          }
+        ]
+      },
+      {
+        "name": "倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003062.pdf&n=%E5%80%AB%E7%90%86_%E5%95%8F%E9%A1%8C_h30_1110.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003024.pdf&n=%E5%80%AB%E7%90%86_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30_1110.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003038.pdf&n=%E5%80%AB%E7%90%86_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003047.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          }
+        ]
+      },
+      {
+        "name": "政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003060.pdf&n=%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E5%95%8F%E9%A1%8C_h30_1110.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003023.pdf&n=%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30_1110.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003035.pdf&n=%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003047.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          }
+        ]
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003057.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E5%95%8F%E9%A1%8C_h30_1110.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003027.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30_1110.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003045.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003046.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          }
+        ]
+      },
+      {
+        "name": "英語（リスニング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003059.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E5%95%8F%E9%A1%8C_h30_1110.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003026.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30_1110.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "確認音声",
+            "url": "https://www.dnc.ac.jp/albums/109/abm00003052.mp3"
+          },
+          {
+            "label": "問題音声",
+            "url": "https://www.dnc.ac.jp/albums/109/abm00003061.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003032.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88_%E5%95%8F%E9%A1%8C_h30_1110.pdf"
+          }
+        ],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003041.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=109&f=abm00003044.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30_1110.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2018,
+    "kind": "試行調査",
+    "period": "平成30年度 11月11日",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h30_1111.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h30_1111.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000568.pdf&n=%E5%9B%BD%E8%AA%9E_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000556.pdf&n=%E5%9B%BD%E8%AA%9E_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000540.pdf&n=%E5%9B%BD%E8%AA%9E_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000557.pdf&n=%E5%9B%BD%E8%AA%9E_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "数学Ⅰ・数学Ａ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000579.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A0%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A1_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000503.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A0%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A1_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000547.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A0%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A1_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000563.pdf&n=%E6%95%B0%E5%AD%A6_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "数学Ⅱ・数学Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000567.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A1%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A2_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000489.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A1%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000536.pdf&n=%E6%95%B0%E5%AD%A6%E2%85%A1%E3%83%BB%E6%95%B0%E5%AD%A6%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "世界史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000594.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000504.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000550.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000588.pdf&n=%E6%AD%B4%E5%8F%B2_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "日本史Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000592.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000511.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000555.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000588.pdf&n=%E6%AD%B4%E5%8F%B2_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "地理Ｂ",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000595.pdf&n=%E5%9C%B0%E7%90%86%EF%BC%A2_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000509.pdf&n=%E5%9C%B0%E7%90%86%EF%BC%A2_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000554.pdf&n=%E5%9C%B0%E7%90%86%EF%BC%A2_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000588.pdf&n=%E6%AD%B4%E5%8F%B2_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "現代社会",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000573.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000498.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000544.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000541.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "倫理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000593.pdf&n=%E5%80%AB%E7%90%86_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000585.pdf&n=%E5%80%AB%E7%90%86_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000586.pdf&n=%E5%80%AB%E7%90%86_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000541.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "政治・経済",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000575.pdf&n=%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000520.pdf&n=%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000542.pdf&n=%E6%94%BF%E6%B2%BB%E3%83%BB%E7%B5%8C%E6%B8%88_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000541.pdf&n=%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "物理基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000565.pdf&n=%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000522.pdf&n=%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000539.pdf&n=%E7%89%A9%E7%90%86%E5%9F%BA%E7%A4%8E_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000559.pdf&n=%E7%90%86%E7%A7%91_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "化学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000566.pdf&n=%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000496.pdf&n=%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000529.pdf&n=%E5%8C%96%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000559.pdf&n=%E7%90%86%E7%A7%91_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "生物基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000570.pdf&n=%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000513.pdf&n=%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000528.pdf&n=%E7%94%9F%E7%89%A9%E5%9F%BA%E7%A4%8E_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000559.pdf&n=%E7%90%86%E7%A7%91_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "地学基礎",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000576.pdf&n=%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000514.pdf&n=%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000546.pdf&n=%E5%9C%B0%E5%AD%A6%E5%9F%BA%E7%A4%8E_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000559.pdf&n=%E7%90%86%E7%A7%91_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "物理",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000571.pdf&n=%E7%89%A9%E7%90%86_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000505.pdf&n=%E7%89%A9%E7%90%86_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000543.pdf&n=%E7%89%A9%E7%90%86_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "化学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000572.pdf&n=%E5%8C%96%E5%AD%A6_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000495.pdf&n=%E5%8C%96%E5%AD%A6_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000535.pdf&n=%E5%8C%96%E5%AD%A6_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "生物",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000584.pdf&n=%E7%94%9F%E7%89%A9_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000521.pdf&n=%E7%94%9F%E7%89%A9_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000545.pdf&n=%E7%94%9F%E7%89%A9_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "地学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000577.pdf&n=%E5%9C%B0%E5%AD%A6_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000501.pdf&n=%E5%9C%B0%E5%AD%A6_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000551.pdf&n=%E5%9C%B0%E5%AD%A6_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "英語（リーディング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000569.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000492.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000531.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000534.pdf&n=%E8%8B%B1%E8%AA%9E_%E7%AD%86%E8%A8%98%EF%BC%BB%E3%83%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%BD_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "英語（リスニング）",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000574.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E5%95%8F%E9%A1%8C_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000491.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E6%AD%A3%E8%A7%A3%E7%AD%89_h30.pdf",
+        "corrections": [],
+        "audio": [
+          {
+            "label": "確認音声",
+            "url": "https://www.dnc.ac.jp/albums/110/abm00000599.mp3"
+          },
+          {
+            "label": "問題音声",
+            "url": "https://www.dnc.ac.jp/albums/110/abm00000600.mp3"
+          },
+          {
+            "label": "スクリプト",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000525.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88_%E5%95%8F%E9%A1%8C_h30.pdf"
+          }
+        ],
+        "resources": [
+          {
+            "label": "問題のねらい・正答率",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000537.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          },
+          {
+            "label": "思考力・判断力・表現力の資料",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000538.pdf&n=%E8%8B%B1%E8%AA%9E_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0_%E4%BD%9C%E5%95%8F%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84_h30.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2018,
+    "kind": "参考問題",
+    "period": "平成30年度 試行調査参考問題",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h30_1111.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h30_1111.html",
+    "entries": [
+      {
+        "name": "国語",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000530.pdf&n=%E5%9B%BD%E8%AA%9E%EF%BC%88%E5%95%8F%E9%A1%8C%EF%BC%89_%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%8F%82%E8%80%83%E5%95%8F%E9%A1%8C%E4%BE%8Bh30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000552.pdf&n=%E5%9B%BD%E8%AA%9E%EF%BC%88%E6%AD%A3%E7%AD%94%E3%81%AE%E6%9D%A1%E4%BB%B6%E7%AD%89%EF%BC%89_%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%8F%82%E8%80%83%E5%95%8F%E9%A1%8C%E4%BE%8Bh30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000524.pdf&n=%E5%9B%BD%E8%AA%9E%EF%BC%88%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84%EF%BC%89_%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%8F%82%E8%80%83%E5%95%8F%E9%A1%8C%E4%BE%8Bh30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "数学",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000533.pdf&n=%E6%95%B0%E5%AD%A6%EF%BC%88%E5%95%8F%E9%A1%8C%EF%BC%89_%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%8F%82%E8%80%83%E5%95%8F%E9%A1%8C%E4%BE%8Bh30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000487.pdf&n=%E6%95%B0%E5%AD%A6%EF%BC%88%E6%AD%A3%E8%A7%A3%EF%BC%89_%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%8F%82%E8%80%83%E5%95%8F%E9%A1%8C%E4%BE%8Bh30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000515.pdf&n=%E6%95%B0%E5%AD%A6%EF%BC%88%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84%EF%BC%89_%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%8F%82%E8%80%83%E5%95%8F%E9%A1%8C%E4%BE%8Bh30.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2018,
+    "kind": "参考問題",
+    "period": "平成30年度 試行調査参考問題",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h30_1111.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/pre-test/pre-test_h30_1111.html",
+    "entries": [
+      {
+        "name": "世界史A",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000589.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2A%EF%BC%88%E5%95%8F%E9%A1%8C%EF%BC%89_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000490.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2A%EF%BC%88%E6%AD%A3%E8%A7%A3%EF%BC%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000519.pdf&n=%E4%B8%96%E7%95%8C%E5%8F%B2A%EF%BC%88%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84%EF%BC%89_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "日本史A",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000578.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2A%EF%BC%88%E5%95%8F%E9%A1%8C%EF%BC%89_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000488.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2A%EF%BC%88%E6%AD%A3%E8%A7%A3%EF%BC%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000510.pdf&n=%E6%97%A5%E6%9C%AC%E5%8F%B2A%EF%BC%88%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84%EF%BC%89_h30.pdf"
+          }
+        ]
+      },
+      {
+        "name": "地理A",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000590.pdf&n=%E5%9C%B0%E7%90%86A%EF%BC%88%E5%95%8F%E9%A1%8C%EF%BC%89_h30.pdf",
+        "answer": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000494.pdf&n=%E5%9C%B0%E7%90%86A%EF%BC%88%E6%AD%A3%E8%A7%A3%EF%BC%89_h30.pdf",
+        "corrections": [],
+        "audio": [],
+        "resources": [
+          {
+            "label": "問題のねらい",
+            "url": "https://www.dnc.ac.jp/albums/abm.php?d=110&f=abm00000516.pdf&n=%E5%9C%B0%E7%90%86A%EF%BC%88%E5%95%8F%E9%A1%8C%E3%81%AE%E3%81%AD%E3%82%89%E3%81%84%EF%BC%89_h30.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2017,
+    "kind": "モデル問題",
+    "period": "平成29年 公表資料",
+    "questionPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/model.html",
+    "answerPage": "https://www.dnc.ac.jp/kyotsu/daigakunyugakukibousyagakuryokuhyoka/model.html",
+    "entries": [
+      {
+        "name": "「大学入学共通テスト」マークシート式問題のモデル問題例",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=105&f=abm00000396.pdf&n=%E3%80%8C%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E3%80%8D%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%B7%E3%83%BC%E3%83%88%E5%BC%8F%E5%95%8F%E9%A1%8C%E3%81%AE%E3%83%A2%E3%83%87%E3%83%AB%E5%95%8F%E9%A1%8C%E4%BE%8B_%E5%B9%B3%E6%88%9029%E5%B9%B47%E6%9C%8813%E6%97%A5%E5%85%AC%E8%A1%A8.pdf",
+        "answer": null,
+        "corrections": [],
+        "audio": [],
+        "resources": []
+      },
+      {
+        "name": "「大学入学共通テスト（仮称）」記述式問題のモデル問題",
+        "question": "https://www.dnc.ac.jp/albums/abm.php?d=105&f=abm00000395.pdf&n=%E3%80%8C%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%EF%BC%88%E4%BB%AE%E7%A7%B0%EF%BC%89%E3%80%8D%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%95%8F%E9%A1%8C%E3%81%AE%E3%83%A2%E3%83%87%E3%83%AB%E5%95%8F%E9%A1%8C_%E5%B9%B3%E6%88%9029%E5%B9%B45%E6%9C%8816%E6%97%A5%E5%85%AC%E8%A1%A8.pdf",
+        "answer": null,
+        "corrections": [],
+        "audio": [],
+        "resources": []
+      }
+    ]
+  }
+]
