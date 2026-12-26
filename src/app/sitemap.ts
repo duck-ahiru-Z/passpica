@@ -1,14 +1,17 @@
 import type { MetadataRoute } from "next";
 import { getAllArticlesMeta } from "../lib/markdown";
 
+import { getLearningRoutes } from "../lib/learningRoutes";
+
 const baseUrl = "https://passpica.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
-    "/learn",
+    ...getLearningRoutes(),
     "/common-test",
     "/drill",
+    "/mock",
     "/articles",
   ];
 

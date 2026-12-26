@@ -3,7 +3,11 @@ import { listMockRounds } from '@/src/lib/mockExams/catalog.server';
 import { MockExamResultsHistory } from './MockExamClient';
 import { MockFeedbackForm } from './MockFeedbackForm';
 
-export const metadata = { title: '情報Ⅰ 予想模試 | passpica' };
+export const metadata = {
+  title: '情報Ⅰ 予想模試 | 共通テスト対策 | passpica',
+  description: '情報Iの共通テスト対策用予想模試。問題冊子を解いてマーク解答を入力し、オンラインで採点できます。',
+  alternates: { canonical: '/mock' },
+};
 
 export default function MockExamsPage() {
   const rounds = listMockRounds();

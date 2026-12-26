@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { courseLessons, publishedLessonSlugs } from '@/src/data/information-programming/course';
@@ -10,6 +11,15 @@ import { AlgorithmComparison, ExtremaComparison, SearchComparison } from '../Alg
 
 export function generateStaticParams() {
   return [...publishedLessonSlugs].map((lessonSlug) => ({ lessonSlug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ lessonSlug: string }> }): Promise<Metadata> {
+  const { lessonSlug } = await params;
+  const lesson = courseLessons.find((item) => item.slug === lessonSlug && item.status === 'published');
+  if (!lesson) notFound();
+  const url = `/learn/information/programming/${lesson.slug}`;
+  const title = `${lesson.title} | 情報I プログラミング | passpica`;
+  return { title, description: lesson.objective, alternates: { canonical: url }, openGraph: { title, url } };
 }
 
 export default async function ProgrammingLessonPage({ params }: { params: Promise<{ lessonSlug: string }> }) {

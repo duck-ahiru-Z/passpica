@@ -10,16 +10,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://passpica.vercel.app"),
   title: "passpica | 大学受験の学習室ポータル",
   description: "大学受験生のための自習用ポータル。数学・化学などの学習シミュレータと予定管理ツールを設置しています。",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
+openGraph: {
     type: "website",
     locale: "ja_JP",
     siteName: "passpica",
     title: "passpica | 大学受験の学習室ポータル",
     description: "大学受験生のための自習用ポータル。数学・化学などの学習シミュレータと予定管理ツールを設置しています。",
-    url: "/",
   },
   robots: {
     index: true,
